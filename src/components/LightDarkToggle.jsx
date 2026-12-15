@@ -18,7 +18,7 @@ export default function LightDarkToggle() {
   return (
     <button
       onClick={() => setIsDark(!isDark)}
-      className="w-12 h-12 rounded-xl bg-gray-100 dark:bg-dark-elevated hover:bg-gray-200 dark:hover:bg-dark-border transition-colors flex items-center justify-center"
+      className="min-h-[44px] min-w-[44px] w-11 h-11 sm:w-12 sm:h-12 rounded-xl bg-gray-100 dark:bg-dark-elevated hover:bg-gray-200 dark:hover:bg-dark-border transition-colors flex items-center justify-center"
       aria-label="Toggle theme"
     >
       {isDark ? (

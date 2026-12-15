@@ -12,10 +12,11 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: hidden;
 }
 
 body {
-  @apply bg-white dark:bg-dark-bg text-gray-900 dark:text-white transition-colors;
+  @apply bg-white dark:bg-dark-bg text-gray-900 dark:text-white transition-colors overflow-x-hidden;
   font-family: 'Inter', system-ui, sans-serif;
 }
 

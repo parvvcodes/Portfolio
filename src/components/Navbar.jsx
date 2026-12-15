@@ -16,7 +16,7 @@ function BrandLogo({ className = 'w-12 h-12' }) {
         height="62"
         rx="16"
         strokeWidth="2"
-        className="fill-white stroke-[#E2E8F0] dark:fill-[#13161B] dark:stroke-[#2A2F3A] transition-colors"
+        className="fill-[#13161B] stroke-[#2A2F3A] dark:fill-white dark:stroke-[#E2E8F0] transition-colors"
       />
       <text
         x="50%"
@@ -27,7 +27,7 @@ function BrandLogo({ className = 'w-12 h-12' }) {
         fontWeight="800"
         fontSize="28"
         letterSpacing="-1.5"
-        className="fill-[#0F1115] dark:fill-white transition-colors"
+        className="fill-white dark:fill-[#0F1115] transition-colors"
       >
         PS
       </text>
