@@ -64,7 +64,7 @@ export default function Navbar() {
       if (e.key === 'Escape') setMobileMenuOpen(false);
     };
     const handleResize = () => {
-      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+      if (window.innerWidth >= 768) setMobileMenuOpen(false);
     };
 
     window.addEventListener('keydown', handleKeyDown);
@@ -132,24 +132,24 @@ export default function Navbar() {
   return (
     <>
       {/* Desktop Sidebar */}
-      <nav className="hidden lg:flex fixed left-0 top-0 h-screen w-20 bg-white dark:bg-dark-surface border-r border-gray-200 dark:border-dark-border flex-col items-center py-8 z-50">
+      <nav className="hidden md:flex fixed left-0 top-0 h-screen w-16 bg-white dark:bg-dark-surface border-r border-gray-200 dark:border-dark-border flex-col items-center py-6 z-50">
         <a
           href="#hero"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('hero');
           }}
-          className="mb-12 group"
+          className="mb-10 group"
         >
-          <BrandLogo className="w-12 h-12 group-hover:scale-110 transition-transform" />
+          <BrandLogo className="w-10 h-10 group-hover:scale-110 transition-transform" />
         </a>
 
-        <div className="flex-1 flex flex-col gap-6">
+        <div className="flex-1 flex flex-col gap-5">
           {navItems.map((item) => (
             <button
               key={item.id}
               onClick={() => handleNavClick(item.id)}
-              className={`relative group flex items-center justify-center w-12 h-12 rounded-xl transition-all ${activeSection === item.id
+              className={`relative group flex items-center justify-center w-10 h-10 rounded-xl transition-all ${activeSection === item.id
                 ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
                 : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-dark-elevated'
                 }`}
@@ -171,8 +171,8 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Header */}
-      <nav className="lg:hidden fixed top-0 left-0 right-0 bg-white/95 dark:bg-dark-surface/95 backdrop-blur-xl border-b border-gray-200 dark:border-dark-border z-50">
-        <div className="flex items-center justify-between px-4 sm:px-6 py-3">
+      <nav className="md:hidden fixed top-0 left-0 right-0 bg-white/95 dark:bg-dark-surface/95 backdrop-blur-xl border-b border-gray-200 dark:border-dark-border z-50">
+        <div className="flex items-center justify-between px-5 py-3">
           <a
             href="#hero"
             onClick={(e) => {

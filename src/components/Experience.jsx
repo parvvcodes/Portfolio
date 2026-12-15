@@ -26,24 +26,24 @@ export default function Experience() {
   });
 
   return (
-    <section id="experience" ref={ref} className="min-h-screen flex items-center py-16 sm:py-20 lg:py-24 bg-light-bg dark:bg-dark-bg">
-      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20">
-        <animated.div style={fadeIn} className="max-w-5xl">
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+    <section id="experience" ref={ref} className="min-h-screen flex items-center py-16 sm:py-20 bg-light-bg dark:bg-dark-bg">
+      <div className="w-full max-w-[1180px] px-5 sm:px-12 md:pl-20 md:pr-12">
+        <animated.div style={fadeIn}>
+          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-gray-900 dark:text-white">
             Work <span className="text-gray-600 dark:text-gray-400">Experience</span>
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10 sm:mb-16">
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10">
             Hands-on experience building machine learning pipelines and predictive models
           </p>
 
           <div className="relative">
-            <div className="hidden md:block absolute left-8 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-dark-border" />
+            <div className="hidden md:block absolute left-4 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-dark-border" />
 
             {experiences.map((exp, idx) => (
-              <div key={idx} className="relative mb-8 last:mb-0 md:ml-20">
-                <div className="hidden md:block absolute -left-[4.5rem] top-8 w-4 h-4 bg-gray-900 dark:bg-white rounded-full border-4 border-white dark:border-dark-bg" />
+              <div key={idx} className="relative mb-8 last:mb-0 md:ml-12">
+                <div className="hidden md:block absolute -left-[2.25rem] top-8 w-3.5 h-3.5 bg-gray-900 dark:bg-white rounded-full border-4 border-white dark:border-dark-bg" />
 
-                <div className="p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-surface rounded-2xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors shadow-sm hover:shadow-xl">
+                <div className="w-full p-6 sm:p-8 bg-white dark:bg-dark-surface rounded-2xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors shadow-sm hover:shadow-xl">
                   <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-5 sm:mb-6">
                     <div className="min-w-0">
                       <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white break-words">

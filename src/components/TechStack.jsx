@@ -50,55 +50,55 @@ export default function TechStack() {
   });
 
   return (
-    <section id="tech" ref={ref} className="min-h-screen py-16 sm:py-20 lg:py-24 bg-light-bg dark:bg-dark-bg">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20">
+    <section id="tech" ref={ref} className="min-h-screen py-16 sm:py-20 bg-light-bg dark:bg-dark-bg">
+      <div className="w-full max-w-[960px] mx-auto px-5 sm:px-10">
         <animated.div style={headerSpring}>
-          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 dark:text-white">
             Technologies <span className="text-gray-600 dark:text-gray-400">I Work With</span>
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10 sm:mb-16">
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mt-2">
             Technologies and tools I use to build amazing products
           </p>
         </animated.div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12">
-        {Object.entries(skillsData).map(([category, skills], idx) => (
-          <SkillCategory 
-            key={category} 
-            category={category} 
-            skills={skills} 
-            delay={idx * 100}
-            inView={inView}
-          />
-        ))}
-      </div>
-
-      <animated.div 
-        style={useSpring({
-          opacity: inView ? 1 : 0,
-          transform: inView ? 'translateY(0px)' : 'translateY(30px)',
-          delay: 600,
-          config: { tension: 200, friction: 30 }
-        })}
-        className="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl p-5 sm:p-8 shadow-sm hover:border-gray-900 dark:hover:border-white transition-colors"
-      >
-        <div className="flex items-center gap-3 mb-4 sm:mb-6">
-          <svg className="w-6 h-6 shrink-0 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-          </svg>
-          <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-mono">Relevant Coursework</h3>
-        </div>
-        <div className="flex flex-wrap gap-2.5 sm:gap-3">
-          {['Data Structures & Algorithms', 'Database Management System', 'Advanced Calculus'].map(course => (
-            <span 
-              key={course} 
-              className="px-3.5 py-2 sm:px-4 bg-gray-50 dark:bg-dark-elevated text-gray-700 dark:text-gray-300 rounded-lg font-mono text-xs sm:text-sm border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors"
-            >
-              {course}
-            </span>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mt-8">
+          {Object.entries(skillsData).map(([category, skills], idx) => (
+            <SkillCategory 
+              key={category} 
+              category={category} 
+              skills={skills} 
+              delay={idx * 100}
+              inView={inView}
+            />
           ))}
         </div>
-      </animated.div>
+
+        <animated.div 
+          style={useSpring({
+            opacity: inView ? 1 : 0,
+            transform: inView ? 'translateY(0px)' : 'translateY(30px)',
+            delay: 600,
+            config: { tension: 200, friction: 30 }
+          })}
+          className="mt-6 w-full bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl p-6 shadow-sm hover:border-gray-900 dark:hover:border-white transition-colors"
+        >
+          <div className="flex items-center gap-3 mb-4">
+            <svg className="w-5 h-5 shrink-0 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+            </svg>
+            <h3 className="text-lg font-bold text-gray-900 dark:text-white font-mono">Relevant Coursework</h3>
+          </div>
+          <div className="flex flex-wrap gap-2.5">
+            {['Data Structures & Algorithms', 'Database Management System', 'Advanced Calculus'].map(course => (
+              <span 
+                key={course} 
+                className="px-3.5 py-1.5 bg-gray-50 dark:bg-dark-elevated text-gray-700 dark:text-gray-300 rounded-lg font-mono text-xs border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors"
+              >
+                {course}
+              </span>
+            ))}
+          </div>
+        </animated.div>
       </div>
     </section>
   );
@@ -113,22 +113,22 @@ function SkillCategory({ category, skills, delay, inView }) {
   });
 
   return (
-    <div className="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl p-4 sm:p-6 hover:border-gray-900 dark:hover:border-white transition-all duration-300 group shadow-sm hover:shadow-md">
-      <div className="flex items-center gap-2 mb-4 sm:mb-6 pb-3 border-b border-gray-200 dark:border-dark-border">
+    <div className="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl p-6 hover:border-gray-900 dark:hover:border-white transition-all duration-300 group shadow-sm hover:shadow-md">
+      <div className="flex items-center gap-2 pb-3 mb-4 border-b border-gray-200 dark:border-dark-border">
         <div className="w-2 h-2 bg-gray-900 dark:bg-white rounded-full group-hover:animate-pulse"></div>
-        <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white font-mono">
+        <h3 className="text-base font-bold text-gray-900 dark:text-white font-mono">
           {category}
         </h3>
       </div>
       
-      <div className="grid grid-cols-2 gap-3 sm:gap-4">
+      <div className="grid grid-cols-2 gap-3.5">
         {trail.map((style, idx) => (
           <animated.div
             key={skills[idx].name}
             style={style}
-            className="flex flex-col items-center p-3 rounded-lg bg-gray-50 dark:bg-dark-elevated hover:bg-gray-100 dark:hover:bg-dark-border transition-all group/item cursor-pointer"
+            className="rounded-xl py-4 px-3 flex flex-col items-center justify-center gap-2 bg-gray-50 dark:bg-dark-elevated hover:bg-gray-100 dark:hover:bg-dark-border transition-all group/item cursor-pointer"
           >
-            <div className="w-10 h-10 sm:w-12 sm:h-12 mb-2 flex items-center justify-center group-hover/item:scale-110 transition-transform">
+            <div className="w-8 h-8 flex items-center justify-center group-hover/item:scale-110 transition-transform">
               <img
                 src={skills[idx].logo}
                 alt={skills[idx].name}
