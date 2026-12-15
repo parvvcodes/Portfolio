@@ -12,9 +12,9 @@ import './App.css';
 
 function App() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-light-bg dark:bg-dark-bg transition-colors duration-300">
+    <div className="min-h-screen bg-light-bg dark:bg-dark-bg transition-colors duration-300">
       <Navbar />
-      <main className="pt-16 lg:pt-0 lg:pl-20">
+      <main className="lg:pl-20">
         <Hero />
         <AboutMe />
         <TechStack />
