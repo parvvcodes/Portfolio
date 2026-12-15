@@ -1,6 +1,8 @@
 import { useState, useEffect } from 'react';
 
-export default function LightDarkToggle() {
+export default function LightDarkToggle({
+  className = 'w-10 h-10 rounded-xl bg-gray-100 dark:bg-dark-elevated hover:bg-gray-200 dark:hover:bg-dark-border transition-colors flex items-center justify-center',
+}) {
   const [isDark, setIsDark] = useState(() => {
     return localStorage.getItem('theme') === 'dark';
   });
@@ -18,7 +20,7 @@ export default function LightDarkToggle() {
   return (
     <button
       onClick={() => setIsDark(!isDark)}
-      className="w-10 h-10 rounded-xl bg-gray-100 dark:bg-dark-elevated hover:bg-gray-200 dark:hover:bg-dark-border transition-colors flex items-center justify-center"
+      className={className}
       aria-label="Toggle theme"
     >
       {isDark ? (
