@@ -1,4 +1,4 @@
-import { useState, useRef } from 'react';
+import { useState, useRef, useEffect } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { useSpring, animated } from '@react-spring/web';
 import Modal from 'react-modal';
@@ -232,7 +232,76 @@ export default function Projects() {
   const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeSlide, setActiveSlide] = useState(0);
   const scrollContainerRef = useRef(null);
+  const dotsContainerRef = useRef(null);
+  const rafIdRef = useRef(null);
+
+  useEffect(() => {
+    return () => {
+      if (rafIdRef.current !== null) {
+        cancelAnimationFrame(rafIdRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const dotsContainer = dotsContainerRef.current;
+    if (!dotsContainer) return;
+    const activeDot = dotsContainer.children[activeSlide];
+    if (!activeDot) return;
+
+    if (dotsContainer.scrollWidth > dotsContainer.clientWidth) {
+      const targetLeft =
+        activeDot.offsetLeft - dotsContainer.clientWidth / 2 + activeDot.offsetWidth / 2;
+      dotsContainer.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+    }
+  }, [activeSlide]);
+
+  const handleCarouselScroll = () => {
+    if (rafIdRef.current !== null) {
+      cancelAnimationFrame(rafIdRef.current);
+    }
+
+    rafIdRef.current = requestAnimationFrame(() => {
+      const container = scrollContainerRef.current;
+      if (!container) return;
+
+      const cards = Array.from(container.children);
+      if (!cards.length) return;
+
+      const containerCenter = container.scrollLeft + container.clientWidth / 2;
+      let closestIndex = 0;
+      let minDistance = Infinity;
+
+      cards.forEach((card, index) => {
+        const cardCenter = card.offsetLeft + card.offsetWidth / 2;
+        const distance = Math.abs(containerCenter - cardCenter);
+        if (distance < minDistance) {
+          minDistance = distance;
+          closestIndex = index;
+        }
+      });
+
+      setActiveSlide((prev) => (prev !== closestIndex ? closestIndex : prev));
+      rafIdRef.current = null;
+    });
+  };
+
+  const scrollToSlide = (index) => {
+    const container = scrollContainerRef.current;
+    if (!container) return;
+    const card = container.children[index];
+    if (!card) return;
+
+    const targetLeft =
+      card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+    container.scrollTo({
+      left: Math.max(0, targetLeft),
+      behavior: 'smooth'
+    });
+    setActiveSlide(index);
+  };
 
   const fadeIn = useSpring({
     opacity: inView ? 1 : 0,
@@ -272,13 +341,14 @@ export default function Projects() {
           <div className="md:hidden relative">
             <div 
               ref={scrollContainerRef}
-              className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2"
+              onScroll={handleCarouselScroll}
+              className="relative flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {projects.map((project, idx) => (
                 <div
                   key={idx}
-                  className="flex-shrink-0 w-[84vw] max-w-[380px] snap-center"
+                  className="shrink-0 w-[84vw] max-w-[380px] snap-center"
                   onClick={() => {
                     setSelectedProject(project);
                     setModalIsOpen(true);
@@ -349,13 +419,34 @@ export default function Projects() {
               ))}
             </div>
 
-            <div className="flex justify-center gap-2 mt-6">
-              {projects.map((_, idx) => (
-                <div
-                  key={idx}
-                  className="w-2 h-2 rounded-full bg-gray-300 dark:bg-dark-border"
-                />
-              ))}
+            <div
+              ref={dotsContainerRef}
+              className="relative mx-auto w-fit max-w-full flex items-center gap-1 overflow-x-auto scrollbar-hide px-2 py-1 mt-5"
+              role="tablist"
+              aria-label="Project slides"
+            >
+              {projects.map((project, idx) => {
+                const isActive = activeSlide === idx;
+                return (
+                  <button
+                    key={idx}
+                    type="button"
+                    onClick={() => scrollToSlide(idx)}
+                    aria-label={`Go to project ${idx + 1}: ${project.title}`}
+                    aria-selected={isActive}
+                    role="tab"
+                    className="shrink-0 p-1.5 min-h-[28px] flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white"
+                  >
+                    <span
+                      className={`block h-2 rounded-full transition-all duration-300 ${
+                        isActive
+                          ? 'w-6 bg-gray-900 dark:bg-white'
+                          : 'w-2 bg-gray-300 dark:bg-dark-border hover:bg-gray-500 dark:hover:bg-gray-500'
+                      }`}
+                    />
+                  </button>
+                );
+              })}
             </div>
           </div>
         </animated.div>
