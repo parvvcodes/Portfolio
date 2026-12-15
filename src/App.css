@@ -1,0 +1,61 @@
+/* Hide scrollbar for horizontal scroll on mobile */
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Animation for wave emoji */
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  75% { transform: rotate(-10deg); }
+}
+
+.animate-wave {
+  animation: wave 2s ease-in-out infinite;
+  transform-origin: 70% 70%;
+  display: inline-block;
+}
+
+/* Slick carousel custom styling */
+.projects-carousel .slick-slide {
+  transition: all 0.3s ease;
+}
+
+.projects-carousel .slick-center {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.projects-carousel .slick-slide:not(.slick-center) {
+  transform: scale(0.9);
+  opacity: 0.5;
+}
+
+.slick-dots li button:before {
+  color: #81B29A !important;
+  opacity: 0.25;
+}
+
+.slick-dots li.slick-active button:before {
+  color: #D97757 !important;
+  opacity: 1;
+}
+
+/* Dark mode dots */
+.dark .slick-dots li button:before {
+  color: #9AC3AD !important;
+}
+
+.dark .slick-dots li.slick-active button:before {
+  color: #E8956F !important;
+}
