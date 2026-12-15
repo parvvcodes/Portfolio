@@ -57,6 +57,25 @@ export default function Navbar() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') setMobileMenuOpen(false);
+    };
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) setMobileMenuOpen(false);
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    window.addEventListener('resize', handleResize);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', handleKeyDown);
+      window.removeEventListener('resize', handleResize);
+    };
+  }, [mobileMenuOpen]);
+
   const handleNavClick = (sectionId) => {
     setMobileMenuOpen(false);
     const element = document.getElementById(sectionId);
@@ -152,24 +171,27 @@ export default function Navbar() {
       </nav>
 
       {/* Mobile Header */}
-      <nav className="lg:hidden fixed top-0 left-0 right-0 bg-white/90 dark:bg-dark-surface/90 backdrop-blur-xl border-b border-gray-200 dark:border-dark-border z-50">
-        <div className="flex items-center justify-between px-6 py-4">
+      <nav className="lg:hidden fixed top-0 left-0 right-0 bg-white/95 dark:bg-dark-surface/95 backdrop-blur-xl border-b border-gray-200 dark:border-dark-border z-50">
+        <div className="flex items-center justify-between px-4 sm:px-6 py-3">
           <a
             href="#hero"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('hero');
             }}
-            className="flex items-center"
+            className="min-h-[44px] min-w-[44px] flex items-center"
+            aria-label="Go to home section"
           >
             <BrandLogo className="w-10 h-10" />
           </a>
 
-          <div className="flex items-center gap-4">
+          <div className="flex items-center gap-2 sm:gap-3">
             <LightDarkToggle />
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-dark-elevated"
+              className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 rounded-xl hover:bg-gray-100 dark:hover:bg-dark-elevated transition-colors"
+              aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileMenuOpen}
             >
               {mobileMenuOpen ? (
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -185,12 +207,12 @@ export default function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="border-t border-gray-200 dark:border-dark-border">
+          <div className="border-t border-gray-200 dark:border-dark-border max-h-[calc(100vh-4.25rem)] overflow-y-auto bg-white dark:bg-dark-surface">
             {navItems.map((item) => (
               <button
                 key={item.id}
                 onClick={() => handleNavClick(item.id)}
-                className={`w-full flex items-center gap-4 px-6 py-4 transition-colors ${activeSection === item.id
+                className={`w-full min-h-[48px] flex items-center gap-4 px-5 sm:px-6 py-3.5 transition-colors ${activeSection === item.id
                   ? 'bg-gray-900 dark:bg-white text-white dark:text-gray-900'
                   : 'hover:bg-gray-50 dark:hover:bg-dark-elevated text-gray-900 dark:text-white'
                   }`}

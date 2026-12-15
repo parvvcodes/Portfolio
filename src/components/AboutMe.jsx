@@ -13,16 +13,16 @@ export default function AboutMe() {
 
   return (
     <section id="about" ref={ref} className="min-h-screen flex items-center bg-gray-50 dark:bg-dark-surface">
-      <div className="w-full px-6 md:px-12 lg:pl-28 lg:pr-24 py-20">
+      <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20 py-16 sm:py-20 lg:py-24">
         <animated.div style={fadeIn}>
-          <h2 className="text-4xl md:text-5xl font-bold mb-12 text-gray-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-8 sm:mb-12 text-gray-900 dark:text-white">
             About <span className="text-gray-600 dark:text-gray-400">Me</span>
           </h2>
 
-          <div className="grid lg:grid-cols-5 gap-8 items-start">
+          <div className="grid grid-cols-1 lg:grid-cols-5 gap-8 items-start">
             {/* Image - Smaller column */}
             <div className="lg:col-span-2">
-              <div className="relative group max-w-sm mx-auto">
+              <div className="relative group w-full max-w-xs sm:max-w-sm mx-auto">
                 <div className="absolute inset-0 bg-gray-900 dark:bg-white opacity-10 rounded-2xl blur-xl group-hover:blur-2xl transition-all pointer-events-none"></div>
                 <div className="relative aspect-square rounded-2xl overflow-hidden border-2 border-gray-200 dark:border-dark-border shadow-lg">
                   <img
@@ -33,12 +33,12 @@ export default function AboutMe() {
                 </div>
 
                 {/* Social Links */}
-                <div className="flex items-center justify-center gap-3 mt-4 relative z-10">
+                <div className="flex flex-wrap items-center justify-center gap-3 mt-4 relative z-10">
                   <a
                     href="https://github.com/parvvcodes"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 bg-white dark:bg-dark-elevated rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all border border-gray-200 dark:border-dark-border cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 bg-white dark:bg-dark-elevated rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all border border-gray-200 dark:border-dark-border cursor-pointer"
                     aria-label="GitHub Profile"
                   >
                     <svg className="w-5 h-5 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
@@ -49,7 +49,7 @@ export default function AboutMe() {
                     href="https://www.linkedin.com/in/parv-shah-778872305/"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="p-2.5 bg-white dark:bg-dark-elevated rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all border border-gray-200 dark:border-dark-border cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 bg-white dark:bg-dark-elevated rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all border border-gray-200 dark:border-dark-border cursor-pointer"
                     aria-label="LinkedIn Profile"
                   >
                     <svg className="w-5 h-5 pointer-events-none" fill="currentColor" viewBox="0 0 24 24">
@@ -58,7 +58,7 @@ export default function AboutMe() {
                   </a>
                   <a
                     href="mailto:shahparv100@gmail.com"
-                    className="p-2.5 bg-white dark:bg-dark-elevated rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all border border-gray-200 dark:border-dark-border cursor-pointer"
+                    className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2.5 bg-white dark:bg-dark-elevated rounded-lg hover:bg-gray-900 hover:text-white dark:hover:bg-white dark:hover:text-gray-900 transition-all border border-gray-200 dark:border-dark-border cursor-pointer"
                     aria-label="Email"
                   >
                     <svg className="w-5 h-5 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -72,10 +72,10 @@ export default function AboutMe() {
             {/* Content - Larger column */}
             <div className="lg:col-span-3 space-y-5">
               <div>
-                <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-2">
+                <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-2">
                   Hi, I'm Parv
                 </h3>
-                <p className="text-base text-gray-600 dark:text-gray-400 leading-relaxed">
+                <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 leading-relaxed">
                   A computer science student passionate about creating things that live on the internet.
                 </p>
               </div>
@@ -83,10 +83,10 @@ export default function AboutMe() {
               {/* Education Cards - Compact */}
               <div className="space-y-3">
                 {/* BTech */}
-                <div className="p-4 bg-white dark:bg-dark-elevated rounded-xl border-l-4 border-gray-900 dark:border-white">
-                  <div className="flex items-start justify-between gap-4">
+                <div className="p-4 sm:p-5 bg-white dark:bg-dark-elevated rounded-xl border-l-4 border-gray-900 dark:border-white">
+                  <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1.5 sm:gap-4">
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-bold text-gray-900 dark:text-white text-base">BTech in Computer Science and Engineering</h4>
+                      <h4 className="font-bold text-gray-900 dark:text-white text-sm sm:text-base">BTech in Computer Science and Engineering</h4>
                       <p className="text-gray-600 dark:text-gray-400 text-xs mt-0.5">LJ Institute of Engineering and Technology</p>
                       <p className="text-gray-900 dark:text-white font-semibold text-sm mt-2">SPI: 8.04 / 10.0 <span className="text-xs font-normal text-gray-600 dark:text-gray-400">(up to 4th sem)</span></p>
                     </div>
@@ -95,10 +95,10 @@ export default function AboutMe() {
                 </div>
 
                 {/* Class 12 & 10 - Side by side on larger screens */}
-                <div className="grid md:grid-cols-2 gap-3">
-                  <div className="p-4 bg-white dark:bg-dark-elevated rounded-xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                  <div className="p-4 sm:p-5 bg-white dark:bg-dark-elevated rounded-xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors">
+                    <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                      <div className="min-w-0">
                         <h4 className="font-bold text-gray-900 dark:text-white text-sm">Class 12 - GSEB</h4>
                         <p className="text-gray-600 dark:text-gray-400 text-xs mt-0.5">Navkar Public School</p>
                       </div>
@@ -107,9 +107,9 @@ export default function AboutMe() {
                     <span className="inline-block px-2.5 py-1 bg-gray-100 dark:bg-dark-surface rounded text-xs font-medium text-gray-900 dark:text-white">Grade B2</span>
                   </div>
 
-                  <div className="p-4 bg-white dark:bg-dark-elevated rounded-xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors">
-                    <div className="flex items-start justify-between gap-2 mb-2">
-                      <div>
+                  <div className="p-4 sm:p-5 bg-white dark:bg-dark-elevated rounded-xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors">
+                    <div className="flex flex-wrap items-start justify-between gap-2 mb-2">
+                      <div className="min-w-0">
                         <h4 className="font-bold text-gray-900 dark:text-white text-sm">Class 10 - GSEB</h4>
                         <p className="text-gray-600 dark:text-gray-400 text-xs mt-0.5">Nirman High School</p>
                       </div>

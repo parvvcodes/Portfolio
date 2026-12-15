@@ -50,18 +50,18 @@ export default function TechStack() {
   });
 
   return (
-    <section id="tech" ref={ref} className="min-h-screen py-24 bg-light-bg dark:bg-dark-bg">
-      <div className="px-6 md:px-12 lg:pl-28 lg:pr-24">
+    <section id="tech" ref={ref} className="min-h-screen py-16 sm:py-20 lg:py-24 bg-light-bg dark:bg-dark-bg">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20">
         <animated.div style={headerSpring}>
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
             Technologies <span className="text-gray-600 dark:text-gray-400">I Work With</span>
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-16 text-lg">
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10 sm:mb-16">
             Technologies and tools I use to build amazing products
           </p>
         </animated.div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 mb-10 sm:mb-12">
         {Object.entries(skillsData).map(([category, skills], idx) => (
           <SkillCategory 
             key={category} 
@@ -80,19 +80,19 @@ export default function TechStack() {
           delay: 600,
           config: { tension: 200, friction: 30 }
         })}
-        className="bg-gradient-to-br from-light-card to-light-elevated dark:from-dark-card dark:to-dark-elevated border border-accent-primary/20 dark:border-accent-primaryDark/20 rounded-2xl p-8 shadow-lg hover:shadow-accent-primary/10 transition-all"
+        className="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-2xl p-5 sm:p-8 shadow-sm hover:border-gray-900 dark:hover:border-white transition-colors"
       >
-        <div className="flex items-center gap-3 mb-6">
-          <svg className="w-6 h-6 text-accent-primary dark:text-accent-primaryDark" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="flex items-center gap-3 mb-4 sm:mb-6">
+          <svg className="w-6 h-6 shrink-0 text-gray-900 dark:text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
           </svg>
-          <h3 className="text-xl font-bold text-accent-primary dark:text-accent-primaryDark font-mono">Relevant Coursework</h3>
+          <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white font-mono">Relevant Coursework</h3>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-2.5 sm:gap-3">
           {['Data Structures & Algorithms', 'Database Management System', 'Advanced Calculus'].map(course => (
             <span 
               key={course} 
-              className="px-4 py-2 bg-light-elevated dark:bg-dark-bg/60 text-textLight-secondary dark:text-text-secondary rounded-lg font-mono text-sm border border-border-light dark:border-border-dark hover:border-accent-primary dark:hover:border-accent-primaryDark hover:text-accent-primary dark:hover:text-accent-primaryDark transition-all"
+              className="px-3.5 py-2 sm:px-4 bg-gray-50 dark:bg-dark-elevated text-gray-700 dark:text-gray-300 rounded-lg font-mono text-xs sm:text-sm border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors"
             >
               {course}
             </span>
@@ -113,29 +113,29 @@ function SkillCategory({ category, skills, delay, inView }) {
   });
 
   return (
-    <div className="bg-light-card dark:bg-dark-card border border-border-light dark:border-border-dark rounded-xl p-6 hover:border-accent-primary dark:hover:border-accent-primaryDark/30 transition-all duration-300 group shadow-sm hover:shadow-md">
-      <div className="flex items-center gap-2 mb-6 pb-3 border-b border-border-light dark:border-border-dark">
-        <div className="w-2 h-2 bg-accent-primary dark:bg-accent-primaryDark rounded-full group-hover:animate-pulse"></div>
-        <h3 className="text-lg font-bold text-textLight-heading dark:text-text-heading font-mono">
+    <div className="bg-white dark:bg-dark-surface border border-gray-200 dark:border-dark-border rounded-xl p-4 sm:p-6 hover:border-gray-900 dark:hover:border-white transition-all duration-300 group shadow-sm hover:shadow-md">
+      <div className="flex items-center gap-2 mb-4 sm:mb-6 pb-3 border-b border-gray-200 dark:border-dark-border">
+        <div className="w-2 h-2 bg-gray-900 dark:bg-white rounded-full group-hover:animate-pulse"></div>
+        <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white font-mono">
           {category}
         </h3>
       </div>
       
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4">
         {trail.map((style, idx) => (
           <animated.div
             key={skills[idx].name}
             style={style}
-            className="flex flex-col items-center p-3 rounded-lg bg-light-elevated dark:bg-dark-bg/40 hover:bg-light-bg dark:hover:bg-dark-elevated transition-all group/item cursor-pointer"
+            className="flex flex-col items-center p-3 rounded-lg bg-gray-50 dark:bg-dark-elevated hover:bg-gray-100 dark:hover:bg-dark-border transition-all group/item cursor-pointer"
           >
-            <div className="w-12 h-12 mb-2 flex items-center justify-center group-hover/item:scale-110 transition-transform">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 mb-2 flex items-center justify-center group-hover/item:scale-110 transition-transform">
               <img
                 src={skills[idx].logo}
                 alt={skills[idx].name}
                 className="w-full h-full object-contain transition-all"
               />
             </div>
-            <span className="text-textLight-secondary dark:text-text-secondary text-xs font-mono text-center group-hover/item:text-accent-primary dark:group-hover/item:text-accent-primaryDark transition-colors">
+            <span className="text-gray-700 dark:text-gray-300 text-xs font-mono text-center break-words">
               {skills[idx].name}
             </span>
           </animated.div>

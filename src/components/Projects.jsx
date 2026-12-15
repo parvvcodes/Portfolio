@@ -171,34 +171,34 @@ function ProjectCard({ project, index, onOpenModal }) {
             <div className="absolute inset-0 bg-gradient-to-r from-gray-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
           </div>
 
-          <div className="md:w-3/5 p-8">
-            <h3 className="text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-gray-600 dark:group-hover:text-gray-400 transition-colors">
+          <div className="md:w-3/5 p-5 sm:p-6 lg:p-8">
+            <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-gray-600 dark:group-hover:text-gray-400 transition-colors break-words">
               {project.title}
             </h3>
-            <p className="text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+            <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
               {project.shortDesc}
             </p>
 
             <div className="flex flex-wrap gap-2 mb-6">
               {project.tech.slice(0, 4).map(tech => (
-                <span key={tech} className="px-3 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded-lg text-sm font-mono border border-gray-200 dark:border-dark-border">
+                <span key={tech} className="px-3 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded-lg text-xs sm:text-sm font-mono border border-gray-200 dark:border-dark-border">
                   {tech}
                 </span>
               ))}
               {project.tech.length > 4 && (
-                <span className="px-3 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded-lg text-sm font-mono border border-gray-200 dark:border-dark-border">
+                <span className="px-3 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded-lg text-xs sm:text-sm font-mono border border-gray-200 dark:border-dark-border">
                   +{project.tech.length - 4}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-4">
+            <div className="flex flex-wrap items-center gap-4">
               <a 
                 href={project.github}
                 onClick={(e) => e.stopPropagation()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
+                className="min-h-[44px] inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -211,7 +211,7 @@ function ProjectCard({ project, index, onOpenModal }) {
                   onClick={(e) => e.stopPropagation()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
+                  className="min-h-[44px] inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -241,13 +241,13 @@ export default function Projects() {
   });
 
   return (
-    <section id="projects" ref={ref} className="min-h-screen py-24 bg-gray-50 dark:bg-dark-surface">
-      <div className="px-6 md:px-12 lg:pl-28 lg:pr-24">
+    <section id="projects" ref={ref} className="min-h-screen py-16 sm:py-20 lg:py-24 bg-gray-50 dark:bg-dark-surface">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-10 lg:px-14 xl:px-20">
         <animated.div style={fadeIn}>
-          <h2 className="text-5xl md:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 text-gray-900 dark:text-white">
             Featured <span className="text-gray-600 dark:text-gray-400">Projects</span>
           </h2>
-          <p className="text-gray-600 dark:text-gray-400 mb-16 text-lg">
+          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10 sm:mb-16">
             A collection of {projects.length} projects showcasing my skills in full-stack development
           </p>
 
@@ -272,20 +272,20 @@ export default function Projects() {
           <div className="md:hidden relative">
             <div 
               ref={scrollContainerRef}
-              className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide px-2 py-2"
+              className="flex gap-4 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-2"
               style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
             >
               {projects.map((project, idx) => (
                 <div
                   key={idx}
-                  className="flex-shrink-0 w-[85vw] snap-center"
+                  className="flex-shrink-0 w-[84vw] max-w-[380px] snap-center"
                   onClick={() => {
                     setSelectedProject(project);
                     setModalIsOpen(true);
                   }}
                 >
-                  <div className="bg-white dark:bg-dark-elevated rounded-2xl overflow-hidden border border-gray-200 dark:border-dark-border shadow-lg h-full">
-                    <div className="relative h-48 overflow-hidden">
+                  <div className="bg-white dark:bg-dark-elevated rounded-2xl overflow-hidden border border-gray-200 dark:border-dark-border shadow-lg h-full flex flex-col">
+                    <div className="relative h-44 sm:h-48 overflow-hidden">
                       <img 
                         src={project.image}
                         alt={project.title}
@@ -293,8 +293,8 @@ export default function Projects() {
                       />
                     </div>
                     
-                    <div className="p-6">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                    <div className="p-4 sm:p-6 flex-1 flex flex-col">
+                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 break-words">
                         {project.title}
                       </h3>
                       <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
@@ -314,13 +314,13 @@ export default function Projects() {
                         )}
                       </div>
 
-                      <div className="flex items-center gap-3 text-sm">
+                      <div className="flex flex-wrap items-center gap-4 text-sm mt-auto">
                         <a 
                           href={project.github}
                           onClick={(e) => e.stopPropagation()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-1 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                          className="min-h-[44px] inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium"
                         >
                           <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
                             <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -333,7 +333,7 @@ export default function Projects() {
                             onClick={(e) => e.stopPropagation()}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white"
+                            className="min-h-[44px] inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium"
                           >
                             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
@@ -365,16 +365,17 @@ export default function Projects() {
       <Modal
         isOpen={modalIsOpen}
         onRequestClose={() => setModalIsOpen(false)}
-        className="max-w-5xl mx-auto mt-10 mb-10 p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90vh] overflow-y-auto"
-        overlayClassName="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center px-4"
+        className="w-full max-w-5xl mx-auto my-4 sm:my-10 p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90vh] overflow-y-auto"
+        overlayClassName="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
       >
         {selectedProject && (
           <div>
-            <div className="flex justify-between items-start mb-6">
-              <h2 className="text-3xl font-bold text-gray-900 dark:text-white">{selectedProject.title}</h2>
+            <div className="flex justify-between items-start gap-4 mb-5 sm:mb-6">
+              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white break-words">{selectedProject.title}</h2>
               <button
                 onClick={() => setModalIsOpen(false)}
-                className="p-2 hover:bg-gray-100 dark:hover:bg-dark-surface rounded-lg transition-colors"
+                aria-label="Close project details"
+                className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 hover:bg-gray-100 dark:hover:bg-dark-surface rounded-lg transition-colors shrink-0"
               >
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -390,15 +391,16 @@ export default function Projects() {
                     className="absolute top-0 left-0 w-full h-full"
                     allow="autoplay"
                     allowFullScreen
+                    title={`${selectedProject.title} demo video`}
                   />
                 </div>
               </div>
             )}
 
-            <p className="text-gray-600 dark:text-gray-400 text-lg mb-6 leading-relaxed">{selectedProject.description}</p>
+            <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg mb-6 leading-relaxed">{selectedProject.description}</p>
 
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Key Features</h3>
-            <ul className="space-y-2 mb-6">
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">Key Features</h3>
+            <ul className="space-y-2 mb-6 text-sm sm:text-base">
               {selectedProject.features.map((feature, idx) => (
                 <li key={idx} className="flex items-start">
                   <span className="text-gray-900 dark:text-white mr-3 mt-1">▹</span>
@@ -407,10 +409,10 @@ export default function Projects() {
               ))}
             </ul>
 
-            <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-4">Technologies</h3>
+            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">Technologies</h3>
             <div className="flex flex-wrap gap-2 mb-6">
               {selectedProject.tech.map(tech => (
-                <span key={tech} className="px-4 py-2 bg-gray-100 dark:bg-dark-surface rounded-lg text-gray-700 dark:text-gray-300 font-mono border border-gray-200 dark:border-dark-border">
+                <span key={tech} className="px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-100 dark:bg-dark-surface rounded-lg text-xs sm:text-sm text-gray-700 dark:text-gray-300 font-mono border border-gray-200 dark:border-dark-border">
                   {tech}
                 </span>
               ))}
@@ -420,7 +422,7 @@ export default function Projects() {
               href={selectedProject.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all"
+              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
@@ -430,16 +432,6 @@ export default function Projects() {
           </div>
         )}
       </Modal>
-
-      <style jsx>{`
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
     </section>
   );
 }
