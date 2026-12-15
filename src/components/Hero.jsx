@@ -58,7 +58,7 @@ export default function Hero() {
                 }`}
               >
                 <a
-                  href="/Parv_Shah_Resume.pdf"
+                  href={`${import.meta.env.BASE_URL}Parv_Shah_Resume.pdf`}
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setResumeOpen(false)}
@@ -67,7 +67,7 @@ export default function Hero() {
                   View Resume
                 </a>
                 <a
-                  href="/Parv_Shah_Resume.pdf"
+                  href={`${import.meta.env.BASE_URL}Parv_Shah_Resume.pdf`}
                   download="Parv_Shah_Resume.pdf"
                   onClick={() => setResumeOpen(false)}
                   className="min-h-[44px] flex items-center px-5 py-3 hover:bg-gray-50 dark:hover:bg-dark-surface rounded-b-xl transition-colors text-sm sm:text-base"

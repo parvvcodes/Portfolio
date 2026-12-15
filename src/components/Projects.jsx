@@ -18,7 +18,7 @@ const projects = [
     tech: ['React.js', 'Django', 'JWT', 'REST API', 'PostgreSQL'],
     github: 'https://github.com/nishimshah/Polyglo',
     video: 'https://drive.google.com/file/d/1ANNsJ-HGQOLoP2a2ts5FlIsuZNgDsc1B/preview',
-    image: '/polygloss.png'
+    image: `${import.meta.env.BASE_URL}polygloss.png`
   },
   {
     title: 'SkillSwap - P2P Learning Platform',
@@ -34,7 +34,7 @@ const projects = [
     tech: ['React.js', 'Django', 'WebSockets', 'JWT', 'REST API'],
     github: 'https://github.com/nishimshah/Skillswap',
     video: 'https://drive.google.com/file/d/1fu7ukEa2lqPzuYN2wg0orEYdHWj1hAdS/preview',
-    image: '/skillswapss.png'
+    image: `${import.meta.env.BASE_URL}skillswapss.png`
   },
   {
     title: 'ResumeXpert - ML Resume Scoring Tool',
@@ -50,7 +50,7 @@ const projects = [
     tech: ['React.js', 'Django', 'Machine Learning', 'Scikit-learn', 'JWT'],
     github: 'https://github.com/nishimshah/ResumeExpert',
     video: 'https://drive.google.com/file/d/1TZwOOsa_b9wsj5IBnCP0MNMOSu9pWnI6/preview',
-    image: '/resumepertss.png'
+    image: `${import.meta.env.BASE_URL}resumepertss.png`
   },
   {
     title: 'Rewear - Community Clothing Exchange',
@@ -66,7 +66,7 @@ const projects = [
     tech: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind'],
     github: 'https://github.com/s-dudhiya/Rewear-Community-Clothing-Exchange',
     video: 'https://drive.google.com/file/d/1OVqaqqY-sF02d4YlqxA8_YCBm5jhnRdi/preview',
-    image: '/rewearss.jpg'
+    image: `${import.meta.env.BASE_URL}rewearss.jpg`
   },
   {
     title: 'InstaBuzz - Social Media Platform',
@@ -82,7 +82,7 @@ const projects = [
     tech: ['HTML', 'CSS', 'Python', 'JavaScript'],
     github: 'https://github.com/nishimshah/InstaBuzz',
     video: 'https://drive.google.com/file/d/1yximGaeJIwm9dBiCTHAX4tT-aObEMMRA/preview',
-    image: '/instabuzzss.jpg'
+    image: `${import.meta.env.BASE_URL}instabuzzss.jpg`
   },
   {
     title: 'Ethereal-Co - E-Commerce Platform',
@@ -98,7 +98,7 @@ const projects = [
     tech: ['React', 'Django', 'PostgreSQL', 'Tailwind CSS'],
     github: 'https://github.com/nishimshah/Ethereal-Co',
     video: 'https://drive.google.com/file/d/1LJDOm0e2HTxTPOyxzIuHV1FXEWwOG2vd/preview',
-    image: '/etherealss.jpg'
+    image: `${import.meta.env.BASE_URL}etherealss.jpg`
   },
   {
     title: 'Learno - Learning Management System',
@@ -114,7 +114,7 @@ const projects = [
     tech: ['HTML', 'Python', 'CSS', 'Django'],
     github: 'https://github.com/nishimshah/Learno',
     video: 'https://drive.google.com/file/d/18RXoh_xZU8kvrN5VAqGG6OEoWVFA-Ou3/preview',
-    image: '/learnoss.png'
+    image: `${import.meta.env.BASE_URL}learnoss.png`
   },
   {
     title: 'Weather Application',
@@ -130,7 +130,7 @@ const projects = [
     tech: ['Python', 'Django', 'Weather API', 'Machine Learning'],
     github: 'https://github.com/nishimshah/Weather-tkinter',
     video: 'https://drive.google.com/file/d/1Y2BxlRVb6ufQrDTkcgHdFUhVpLbU8Zsr/preview',
-    image: '/weatherss.jpg'
+    image: `${import.meta.env.BASE_URL}weatherss.jpg`
   }
 ];
 
