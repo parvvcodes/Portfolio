@@ -410,7 +410,7 @@ export default function Projects() {
       <Modal
         isOpen={isModalOpen}
         onRequestClose={closeModal}
-        className="w-full max-w-5xl mx-auto my-4 sm:my-10 p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y"
+        className="w-full max-w-5xl mx-auto my-4 sm:my-10 p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y"
         overlayClassName="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       >
         {selectedProject && (
