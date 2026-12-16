@@ -15,10 +15,10 @@ const projects = [
       'Pluggable LLM support (LM Studio, Claude, OpenAI, Gemini) with optional offline mode',
       'FastAPI backend with background jobs, MongoDB/PostgreSQL storage, and React + Recharts UI'
     ],
-    tech: ['Python', 'FastAPI', 'React', 'Tailwind CSS', 'MongoDB', 'PostgreSQL'],
+    tech: ['Python', 'FastAPI', 'React', 'MongoDB', 'XGBoost', 'LLM'],
     github: 'https://github.com/parvvcodes/RepoLens',
     video: 'https://drive.google.com/file/d/1aSdpGYktbHd1W1OKkJOQ-o5WhjoDVb1m/preview',
-    image: `${import.meta.env.BASE_URL}repolens.jpg`
+    image: './projects/repolens.jpg'
   },
   {
     title: 'CSV DataLens - CSV Analytics Dashboard',
@@ -31,12 +31,14 @@ const projects = [
       'Interactive Plotly charts (Line, Scatter, Bar, Histogram, Pie, Correlation Heatmap)',
       'Composite Data Completeness Score (0–100) & automated ReportLab PDF report export'
     ],
-    tech: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'Matplotlib', 'ReportLab'],
+    tech: ['Python', 'Streamlit', 'Pandas', 'Plotly'],
     github: 'https://github.com/parvvcodes/csv-datalens',
     video: 'https://drive.google.com/file/d/14MpC9Yx4vQOMjrwFLI42NxiXq_1NO1dZ/preview',
-    image: `${import.meta.env.BASE_URL}csvdatalens.jpg`
+    image: './projects/csvdatalens.jpg'
   }
 ];
+
+const hasDemo = (video) => Boolean(video && video !== 'NONE');
 
 Modal.setAppElement('#root');
 
@@ -108,7 +110,7 @@ function ProjectCard({ project, index, onOpenModal }) {
               </svg>
               Code
             </a>
-            {project.video && (
+            {hasDemo(project.video) && (
               <a 
                 href={project.video}
                 onClick={(e) => e.stopPropagation()}
@@ -299,7 +301,7 @@ export default function Projects() {
                           </svg>
                           Code
                         </a>
-                        {project.video && (
+                        {hasDemo(project.video) && (
                           <a 
                             href={project.video}
                             onClick={(e) => e.stopPropagation()}
@@ -376,7 +378,7 @@ export default function Projects() {
               </button>
             </div>
 
-            {selectedProject.video && (
+            {hasDemo(selectedProject.video) && (
               <div className="mb-6 rounded-xl overflow-hidden border border-gray-200 dark:border-dark-border">
                 <div className="relative" style={{ paddingBottom: '56.25%', height: 0 }}>
                   <iframe 
