@@ -141,6 +141,56 @@ export default function Projects() {
   const dotsContainerRef = useRef(null);
   const rafIdRef = useRef(null);
 
+  const isModalOpen = Boolean(modalIsOpen && selectedProject);
+
+  const closeModal = () => {
+    setModalIsOpen(false);
+    setSelectedProject(null);
+  };
+
+  useEffect(() => {
+    if (!isModalOpen) return;
+
+    const scrollY = window.scrollY || window.pageYOffset || 0;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevHtmlScrollBehavior = document.documentElement.style.scrollBehavior;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevBodyPosition = document.body.style.position;
+    const prevBodyTop = document.body.style.top;
+    const prevBodyLeft = document.body.style.left;
+    const prevBodyRight = document.body.style.right;
+    const prevBodyWidth = document.body.style.width;
+    const prevBodyPaddingRight = document.body.style.paddingRight;
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    document.body.style.position = 'fixed';
+    document.body.style.top = `-${scrollY}px`;
+    document.body.style.left = '0';
+    document.body.style.right = '0';
+    document.body.style.width = '100%';
+    if (scrollbarWidth > 0) {
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.body.style.position = prevBodyPosition;
+      document.body.style.top = prevBodyTop;
+      document.body.style.left = prevBodyLeft;
+      document.body.style.right = prevBodyRight;
+      document.body.style.width = prevBodyWidth;
+      document.body.style.paddingRight = prevBodyPaddingRight;
+
+      document.documentElement.style.scrollBehavior = 'auto';
+      window.scrollTo(0, scrollY);
+      document.documentElement.style.scrollBehavior = prevHtmlScrollBehavior;
+    };
+  }, [isModalOpen]);
+
   useEffect(() => {
     return () => {
       if (rafIdRef.current !== null) {
@@ -358,17 +408,17 @@ export default function Projects() {
 
       {/* Modal */}
       <Modal
-        isOpen={modalIsOpen}
-        onRequestClose={() => setModalIsOpen(false)}
-        className="w-full max-w-5xl mx-auto my-4 sm:my-10 p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90vh] overflow-y-auto"
-        overlayClassName="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4"
+        isOpen={isModalOpen}
+        onRequestClose={closeModal}
+        className="w-full max-w-5xl mx-auto my-4 sm:my-10 p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90vh] max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y"
+        overlayClassName="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       >
         {selectedProject && (
           <div>
             <div className="flex justify-between items-start gap-4 mb-5 sm:mb-6">
               <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white break-words">{selectedProject.title}</h2>
               <button
-                onClick={() => setModalIsOpen(false)}
+                onClick={closeModal}
                 aria-label="Close project details"
                 className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 hover:bg-gray-100 dark:hover:bg-dark-surface rounded-lg transition-colors shrink-0"
               >
