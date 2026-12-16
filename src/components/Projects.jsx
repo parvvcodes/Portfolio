@@ -5,132 +5,36 @@ import Modal from 'react-modal';
 
 const projects = [
   {
-    title: 'PolyGlo - Language Learning App',
-    shortDesc: 'Gamified platform for learning multiple languages with progressive levels.',
-    description: 'Built a comprehensive language learning platform featuring gamified progression, user authentication with Django REST Framework & JWT, progressive course unlocking system, interactive vocabulary and grammar exercises, and a streak tracking system to boost engagement.',
+    title: 'RepoLens - GitHub Repository Intelligence Platform',
+    shortDesc: 'Health scanner for software projects that analyzes Git history for bug hotspots, PR risks, and developer insights.',
+    description: 'A health scanner for software projects. RepoLens analyzes Git history to predict bug hotspots, assess PR risks, profile developer skillsets, and audit commit quality—turning repository data into clear, explainable insights through an interactive CLI, FastAPI backend, and React dashboard.',
     features: [
-      'User authentication & profiles with Django REST Framework & JWT',
-      'Progressive language courses with level-based unlocking',
-      'Interactive exercises & quizzes',
-      'Progress tracking & streak system',
-      'Responsive React.js frontend with DRF APIs'
+      'Recency-weighted Bug Hotspot Predictor with plain-English risk explanations',
+      'Commit Message Quality Analyzer & per-user Developer Skill Profiler',
+      'PR Review Assistant with diff-similarity engine & GitHub webhook integration',
+      'Pluggable LLM support (LM Studio, Claude, OpenAI, Gemini) with optional offline mode',
+      'FastAPI backend with background jobs, MongoDB/PostgreSQL storage, and React + Recharts UI'
     ],
-    tech: ['React.js', 'Django', 'JWT', 'REST API', 'PostgreSQL'],
-    github: 'https://github.com/nishimshah/Polyglo',
-    video: 'https://drive.google.com/file/d/1ANNsJ-HGQOLoP2a2ts5FlIsuZNgDsc1B/preview',
-    image: `${import.meta.env.BASE_URL}polygloss.png`
+    tech: ['Python', 'FastAPI', 'React', 'Tailwind CSS', 'MongoDB', 'PostgreSQL'],
+    github: 'https://github.com/parvvcodes/RepoLens',
+    video: 'https://drive.google.com/file/d/1aSdpGYktbHd1W1OKkJOQ-o5WhjoDVb1m/preview',
+    image: `${import.meta.env.BASE_URL}repolens.jpg`
   },
   {
-    title: 'SkillSwap - P2P Learning Platform',
-    shortDesc: 'Platform for users to exchange skills and collaborate in real-time.',
-    description: 'Developed a comprehensive skill exchange platform enabling users to trade knowledge and expertise with real-time communication and advanced search.',
+    title: 'CSV DataLens - CSV Analytics Dashboard',
+    shortDesc: 'Interactive CSV analytics dashboard built with Streamlit for data exploration, visualization, cleaning, and PDF report generation.',
+    description: 'An interactive, dark-themed CSV analytics dashboard built with Streamlit that transforms raw CSV files into actionable insights—featuring dataset preview, summary statistics, live search, one-click data cleaning, interactive Plotly visualizations, a composite data completeness score, and automated ReportLab PDF reports.',
     features: [
-      'User authentication with Django REST & JWT',
-      'Real-time chat using WebSockets',
-      'Skill listing & search system',
-      'Swap proposal system',
-      'Responsive React.js frontend'
+      'Dataset preview & summary statistics (row/column counts, missing values, duplicates, memory usage)',
+      'Live dataset search with real-time highlighted results',
+      'One-click data cleaning (drop nulls, remove duplicates, smart imputation, IQR outlier removal)',
+      'Interactive Plotly charts (Line, Scatter, Bar, Histogram, Pie, Correlation Heatmap)',
+      'Composite Data Completeness Score (0–100) & automated ReportLab PDF report export'
     ],
-    tech: ['React.js', 'Django', 'WebSockets', 'JWT', 'REST API'],
-    github: 'https://github.com/nishimshah/Skillswap',
-    video: 'https://drive.google.com/file/d/1fu7ukEa2lqPzuYN2wg0orEYdHWj1hAdS/preview',
-    image: `${import.meta.env.BASE_URL}skillswapss.png`
-  },
-  {
-    title: 'ResumeXpert - ML Resume Scoring Tool',
-    shortDesc: 'AI-powered platform to score and generate resumes using ML.',
-    description: 'Built an AI-powered resume analysis platform that leverages machine learning to evaluate candidate profiles with GitHub, LinkedIn, and LeetCode integration.',
-    features: [
-      'ML-based scoring system',
-      'Auto-resume generator from GitHub/LeetCode',
-      'Company dashboard for job posting',
-      'Advanced filtering by skills',
-      'Django REST API with JWT'
-    ],
-    tech: ['React.js', 'Django', 'Machine Learning', 'Scikit-learn', 'JWT'],
-    github: 'https://github.com/nishimshah/ResumeExpert',
-    video: 'https://drive.google.com/file/d/1TZwOOsa_b9wsj5IBnCP0MNMOSu9pWnI6/preview',
-    image: `${import.meta.env.BASE_URL}resumepertss.png`
-  },
-  {
-    title: 'Rewear - Community Clothing Exchange',
-    shortDesc: 'Sustainable fashion platform for community clothing exchange.',
-    description: 'Community-driven platform promoting sustainable fashion through clothing exchange and donation.',
-    features: [
-      'User authentication and profiles',
-      'Clothing listing with images',
-      'Search and filter system',
-      'Exchange request system',
-      'Community impact dashboard'
-    ],
-    tech: ['React', 'Node.js', 'MongoDB', 'Express', 'Tailwind'],
-    github: 'https://github.com/s-dudhiya/Rewear-Community-Clothing-Exchange',
-    video: 'https://drive.google.com/file/d/1OVqaqqY-sF02d4YlqxA8_YCBm5jhnRdi/preview',
-    image: `${import.meta.env.BASE_URL}rewearss.jpg`
-  },
-  {
-    title: 'InstaBuzz - Social Media Platform',
-    shortDesc: 'Full-featured social media platform for content sharing and engagement.',
-    description: 'InstaBuzz is a full-featured social media platform that enables users to share content, interact with posts, and connect with others. Built with modern web technologies including Python backend and responsive frontend design.',
-    features: [
-      'User authentication and profile management',
-      'Post creation with image and text content',
-      'Like, comment, and share functionality',
-      'Responsive design for mobile and desktop',
-      'Real-time content feed and updates'
-    ],
-    tech: ['HTML', 'CSS', 'Python', 'JavaScript'],
-    github: 'https://github.com/nishimshah/InstaBuzz',
-    video: 'https://drive.google.com/file/d/1yximGaeJIwm9dBiCTHAX4tT-aObEMMRA/preview',
-    image: `${import.meta.env.BASE_URL}instabuzzss.jpg`
-  },
-  {
-    title: 'Ethereal-Co - E-Commerce Platform',
-    shortDesc: 'Modern e-commerce platform with shopping cart and product catalog.',
-    description: 'Ethereal-Co is a comprehensive e-commerce solution featuring product browsing, shopping cart functionality, secure checkout, and order management. Built with responsive design principles for seamless shopping experience.',
-    features: [
-      'Product catalog with search and filtering',
-      'Shopping cart and checkout system',
-      'User authentication and order history',
-      'Admin panel for product management',
-      'Responsive design for all devices'
-    ],
-    tech: ['React', 'Django', 'PostgreSQL', 'Tailwind CSS'],
-    github: 'https://github.com/nishimshah/Ethereal-Co',
-    video: 'https://drive.google.com/file/d/1LJDOm0e2HTxTPOyxzIuHV1FXEWwOG2vd/preview',
-    image: `${import.meta.env.BASE_URL}etherealss.jpg`
-  },
-  {
-    title: 'Learno - Learning Management System',
-    shortDesc: 'Educational platform for course management and online learning.',
-    description: 'Learno is a learning management system designed to facilitate online education. Features include course creation, student enrollment, progress tracking, and interactive learning materials.',
-    features: [
-      'Course creation and management',
-      'Student enrollment and progress tracking',
-      'Interactive learning materials and quizzes',
-      'Instructor dashboard for course monitoring',
-      'Responsive interface for learning on any device'
-    ],
-    tech: ['HTML', 'Python', 'CSS', 'Django'],
-    github: 'https://github.com/nishimshah/Learno',
-    video: 'https://drive.google.com/file/d/18RXoh_xZU8kvrN5VAqGG6OEoWVFA-Ou3/preview',
-    image: `${import.meta.env.BASE_URL}learnoss.png`
-  },
-  {
-    title: 'Weather Application',
-    shortDesc: 'Desktop weather app with real-time weather information.',
-    description: 'A desktop weather application that provides real-time weather information using Python tkinter GUI. Features weather forecasts, current conditions, and location-based weather data.',
-    features: [
-      'Real-time weather data fetching',
-      'Location-based weather search',
-      'Current conditions and forecasts',
-      'Clean and intuitive GUI',
-      'Temperature, humidity, and wind information'
-    ],
-    tech: ['Python', 'Django', 'Weather API', 'Machine Learning'],
-    github: 'https://github.com/nishimshah/Weather-tkinter',
-    video: 'https://drive.google.com/file/d/1Y2BxlRVb6ufQrDTkcgHdFUhVpLbU8Zsr/preview',
-    image: `${import.meta.env.BASE_URL}weatherss.jpg`
+    tech: ['Python', 'Streamlit', 'Pandas', 'Plotly', 'Matplotlib', 'ReportLab'],
+    github: 'https://github.com/parvvcodes/csv-datalens',
+    video: 'https://drive.google.com/file/d/14MpC9Yx4vQOMjrwFLI42NxiXq_1NO1dZ/preview',
+    image: `${import.meta.env.BASE_URL}csvdatalens.jpg`
   }
 ];
 
