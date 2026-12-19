@@ -1,7 +1,8 @@
 {
-  "name": "nishi-portfolio-warm",
+  "name": "parv-portfolio",
   "private": true,
   "version": "1.0.0",
+  "author": "Parv Shah",
   "type": "module",
   "scripts": {
     "dev": "vite",
