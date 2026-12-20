@@ -79,8 +79,8 @@
 
 @media (max-width: 1023px) {
   .hero-screen-fit {
-    min-height: calc(100vh - 4rem);
-    min-height: calc(100lvh - 4rem);
+    min-height: calc(100vh + 4rem);
+    min-height: calc(100lvh + 4rem);
   }
 }
 

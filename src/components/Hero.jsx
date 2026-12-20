@@ -97,7 +97,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero-screen-fit w-full flex items-center pt-4 pb-14 sm:pt-10 sm:pb-16 lg:min-h-[calc(100vh-4rem)] lg:py-16"
+      className="hero-screen-fit w-full flex flex-col justify-center pt-4 pb-36 sm:pt-8 sm:pb-32 lg:flex-row lg:items-center lg:min-h-[calc(100vh-4rem)] lg:py-16"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 hero-enter">
         <div className="flex flex-col items-center text-center gap-3 sm:gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:text-left">
@@ -197,7 +197,7 @@ export default function Hero() {
           </div>
 
           {/* Right: Interactive Vintage CRT Television */}
-          <div className="order-4 lg:order-none lg:col-span-7 w-full max-w-[270px] sm:max-w-[360px] mx-auto my-1 sm:my-2 lg:max-w-none lg:my-0">
+          <div className="order-4 lg:order-none lg:col-span-7 w-full h-auto max-w-[350px] sm:max-w-[420px] md:max-w-[460px] mx-auto px-3 sm:px-0 my-1 sm:my-2 lg:max-w-none lg:px-0 lg:my-0">
             <RetroCRT prefersReducedMotion={prefersReducedMotion} />
           </div>
         </div>
