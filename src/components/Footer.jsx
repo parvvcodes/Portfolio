@@ -1,10 +1,39 @@
 export default function Footer() {
   return (
-    <footer className="py-6 sm:py-8 border-t border-gray-200 dark:border-dark-border">
-      <div className="w-full px-5 sm:px-12 md:pl-20 md:pr-12 text-center text-gray-600 dark:text-gray-400">
-        <p className="font-mono text-xs sm:text-sm leading-relaxed break-words">
-          © 2026 Parv Shah. Built with <span className="text-primary dark:text-white">React</span> & <span className="text-primary dark:text-white">Tailwind</span>
-        </p>
+    <footer className="w-full py-8 border-t border-light-border dark:border-dark-border">
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted dark:text-ink-dark-muted">
+        <p className="tabular-nums">© 2026 Parv Shah</p>
+
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-5">
+          <a
+            href="https://github.com/parvvcodes"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#181717] dark:hover:text-[#FFFFFF] transition-colors duration-200"
+          >
+            GitHub
+          </a>
+          <a
+            href="https://www.linkedin.com/in/parv-shah-778872305/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#0A66C2] transition-colors duration-200"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="mailto:shahparv100@gmail.com"
+            className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#EA4335] transition-colors duration-200"
+          >
+            Email
+          </a>
+          <a
+            href="#hero"
+            className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-200"
+          >
+            Top
+          </a>
+        </div>
       </div>
     </footer>
   );

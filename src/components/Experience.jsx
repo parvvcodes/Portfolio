@@ -1,5 +1,4 @@
-import { useInView } from 'react-intersection-observer';
-import { useSpring, animated } from '@react-spring/web';
+import { MapPinIcon } from './Icons.jsx';
 
 const experiences = [
   {
@@ -10,88 +9,92 @@ const experiences = [
     highlights: [
       'Built and evaluated churn prediction and loan default prediction models using Logistic Regression, Decision Tree, Random Forest, and XGBoost, comparing model performance across approaches.',
       'Performed market basket analysis to uncover product association patterns, applying data preprocessing and feature engineering to prepare real-world datasets for modelling.',
-      'Applied the end-to-end machine learning pipeline — data preprocessing, feature selection, model training, and evaluation — across multiple classification and prediction tasks using Python and Scikit-learn.'
+      'Applied the end-to-end machine learning pipeline — data preprocessing, feature selection, model training, and evaluation — across multiple classification and prediction tasks using Python and Scikit-learn.',
     ],
-    skills: ['Python', 'Scikit-learn', 'XGBoost', 'Logistic Regression', 'Decision Tree', 'Random Forest', 'Market Basket Analysis']
-  }
+    skills: [
+      'Python',
+      'Scikit-learn',
+      'XGBoost',
+      'Logistic Regression',
+      'Decision Tree',
+      'Random Forest',
+      'Market Basket Analysis',
+    ],
+  },
 ];
 
 export default function Experience() {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
-
-  const fadeIn = useSpring({
-    opacity: inView ? 1 : 0,
-    transform: inView ? 'translateY(0px)' : 'translateY(40px)',
-    config: { tension: 200, friction: 30 }
-  });
-
   return (
-    <section id="experience" ref={ref} className="min-h-screen flex items-center py-16 sm:py-20 bg-light-bg dark:bg-dark-bg">
-      <div className="w-full max-w-[1180px] px-5 sm:px-12 md:pl-20 md:pr-12">
-        <animated.div style={fadeIn}>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-gray-900 dark:text-white">
-            Work <span className="text-gray-600 dark:text-gray-400">Experience</span>
+    <section
+      id="experience"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t border-light-border dark:border-dark-border"
+    >
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="mb-8 sm:mb-10">
+          <p className="text-xs font-mono text-ink-muted dark:text-ink-dark-muted mb-2 tabular-nums">
+            04 / Experience
+          </p>
+          <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary dark:text-ink-dark-primary">
+            Work experience
           </h2>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10">
+          <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary mt-2 max-w-[36rem]">
             Hands-on experience building machine learning pipelines and predictive models
           </p>
+        </div>
 
-          <div className="relative">
-            <div className="hidden md:block absolute left-4 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-dark-border" />
+        <div className="space-y-4">
+          {experiences.map((exp, idx) => (
+            <article
+              key={idx}
+              className="p-4 sm:p-6 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border grid grid-cols-1 md:grid-cols-12 gap-6"
+            >
+              {/* Left Meta Column */}
+              <div className="md:col-span-4 space-y-2">
+                <h3 className="text-base font-medium text-ink-primary dark:text-ink-dark-primary">
+                  {exp.company}
+                </h3>
+                <p className="text-xs font-mono tabular-nums text-ink-secondary dark:text-ink-dark-secondary">
+                  {exp.duration}
+                </p>
+                <p className="text-xs text-ink-muted dark:text-ink-dark-muted flex items-center gap-1.5 pt-0.5">
+                  <MapPinIcon className="w-4 h-4 shrink-0" />
+                  <span>{exp.location}</span>
+                </p>
+              </div>
 
-            {experiences.map((exp, idx) => (
-              <div key={idx} className="relative mb-8 last:mb-0 md:ml-12">
-                <div className="hidden md:block absolute -left-[2.25rem] top-8 w-3.5 h-3.5 bg-gray-900 dark:bg-white rounded-full border-4 border-white dark:border-dark-bg" />
+              {/* Right Details Column */}
+              <div className="md:col-span-8 space-y-4">
+                <h4 className="text-lg font-medium text-ink-primary dark:text-ink-dark-primary">
+                  {exp.role}
+                </h4>
 
-                <div className="w-full p-6 sm:p-8 bg-white dark:bg-dark-surface rounded-2xl border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white transition-colors shadow-sm hover:shadow-xl">
-                  <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-3 mb-5 sm:mb-6">
-                    <div className="min-w-0">
-                      <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white break-words">
-                        {exp.role}
-                      </h3>
-                      <p className="text-base sm:text-lg font-semibold text-gray-700 dark:text-gray-300 mt-1 break-words">
-                        {exp.company}
-                      </p>
-                    </div>
-
-                    <div className="md:text-right shrink-0">
-                      <span className="inline-block max-w-full px-3 py-1 bg-gray-100 dark:bg-dark-elevated rounded-lg text-xs font-mono text-gray-900 dark:text-white border border-gray-200 dark:border-dark-border break-words">
-                        {exp.duration}
-                      </span>
-                      <p className="text-xs sm:text-sm text-gray-600 dark:text-gray-400 mt-2 flex items-center md:justify-end gap-1.5">
-                        <svg className="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
-                        </svg>
-                        {exp.location}
-                      </p>
-                    </div>
-                  </div>
-
-                  <ul className="space-y-3 mb-6 text-sm sm:text-base">
-                    {exp.highlights.map((item, i) => (
-                      <li key={i} className="flex items-start text-gray-600 dark:text-gray-400 leading-relaxed">
-                        <span className="text-gray-900 dark:text-white mr-3 mt-1 shrink-0">▹</span>
-                        <span>{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-
-                  <div className="flex flex-wrap gap-2">
-                    {exp.skills.map((skill) => (
+                <ul className="space-y-2.5 text-sm text-ink-secondary dark:text-ink-dark-secondary leading-relaxed">
+                  {exp.highlights.map((item, i) => (
+                    <li key={i} className="flex items-start gap-3">
                       <span
-                        key={skill}
-                        className="px-3 py-1 bg-gray-100 dark:bg-dark-elevated text-gray-700 dark:text-gray-300 rounded-lg text-xs font-mono border border-gray-200 dark:border-dark-border"
-                      >
-                        {skill}
-                      </span>
-                    ))}
-                  </div>
+                        className="w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark mt-2 shrink-0"
+                        aria-hidden="true"
+                      />
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                <div className="flex flex-wrap gap-1.5 pt-2">
+                  {exp.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-2.5 py-1 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+                    >
+                      {skill}
+                    </span>
+                  ))}
                 </div>
               </div>
-            ))}
-          </div>
-        </animated.div>
+            </article>
+          ))}
+        </div>
       </div>
     </section>
   );

@@ -5,60 +5,43 @@ export default {
   theme: {
     extend: {
       colors: {
-        primary: {
-          50: '#f8fafc',
-          100: '#f1f5f9',
-          200: '#e2e8f0',
-          300: '#cbd5e1',
-          400: '#94a3b8',
-          500: '#64748b',
-          600: '#475569',
-          700: '#334155',
-          800: '#1e293b',
-          900: '#0f172a',
-          DEFAULT: '#1e293b',
-          dark: '#0f172a',
-          light: '#475569',
-        },
         accent: {
-          DEFAULT: '#3b82f6',
-          dark: '#2563eb',
-          light: '#60a5fa',
-        },
-        dark: {
-          bg: '#0a0a0a',
-          surface: '#141414',
-          elevated: '#1f1f1f',
-          border: '#2a2a2a',
+          DEFAULT: '#23533D',
+          hover: '#1B4130',
+          dark: '#68B98E',
+          'dark-hover': '#7EC6A0',
         },
         light: {
-          bg: '#ffffff',
-          surface: '#fafafa',
-          elevated: '#f5f5f5',
-          border: '#e5e5e5',
-        }
+          bg: '#F7F5F0',
+          surface: '#FDFCF9',
+          elevated: '#EFECE4',
+          border: 'rgba(24, 27, 24, 0.09)',
+          'border-strong': 'rgba(24, 27, 24, 0.18)',
+        },
+        dark: {
+          bg: '#0E1110',
+          surface: '#141816',
+          elevated: '#1C211E',
+          border: 'rgba(236, 238, 235, 0.09)',
+          'border-strong': 'rgba(236, 238, 235, 0.18)',
+        },
+        ink: {
+          primary: '#181B18',
+          secondary: '#4E544E',
+          muted: '#6B726B',
+          'dark-primary': '#ECEEEB',
+          'dark-secondary': '#A6ACA7',
+          'dark-muted': '#7F8681',
+        },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        mono: ['JetBrains Mono', 'monospace'],
-        display: ['Inter', 'sans-serif'],
+        sans: ['"Instrument Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],
       },
-      animation: {
-        'slide-in': 'slideIn 0.6s ease-out',
-        'fade-in': 'fadeIn 0.8s ease-out',
-        'bounce-slow': 'bounce 3s infinite',
-      },
-      keyframes: {
-        slideIn: {
-          '0%': { transform: 'translateX(-100%)', opacity: '0' },
-          '100%': { transform: 'translateX(0)', opacity: '1' },
-        },
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
+      transitionTimingFunction: {
+        craft: 'cubic-bezier(0.22, 1, 0.36, 1)',
       },
     },
   },
   plugins: [],
-}
+};

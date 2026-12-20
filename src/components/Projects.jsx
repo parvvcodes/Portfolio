@@ -1,139 +1,148 @@
 import { useState, useRef, useEffect } from 'react';
-import { useInView } from 'react-intersection-observer';
-import { useSpring, animated } from '@react-spring/web';
 import Modal from 'react-modal';
+import {
+  GitHubIcon,
+  PlayIcon,
+  CloseIcon,
+  ArrowUpRightIcon,
+  CheckIcon,
+} from './Icons.jsx';
 
-const projects = [
+export const projects = [
   {
     title: 'RepoLens - GitHub Repository Intelligence Platform',
-    shortDesc: 'Health scanner for software projects that analyzes Git history for bug hotspots, PR risks, and developer insights.',
-    description: 'A health scanner for software projects. RepoLens analyzes Git history to predict bug hotspots, assess PR risks, profile developer skillsets, and audit commit quality—turning repository data into clear, explainable insights through an interactive CLI, FastAPI backend, and React dashboard.',
+    shortDesc:
+      'Health scanner for software projects that analyzes Git history for bug hotspots, PR risks, and developer insights.',
+    description:
+      'A health scanner for software projects. RepoLens analyzes Git history to predict bug hotspots, assess PR risks, profile developer skillsets, and audit commit quality—turning repository data into clear, explainable insights through an interactive CLI, FastAPI backend, and React dashboard.',
     features: [
       'Recency-weighted Bug Hotspot Predictor with plain-English risk explanations',
       'Commit Message Quality Analyzer & per-user Developer Skill Profiler',
       'PR Review Assistant with diff-similarity engine & GitHub webhook integration',
       'Pluggable LLM support (LM Studio, Claude, OpenAI, Gemini) with optional offline mode',
-      'FastAPI backend with background jobs, MongoDB/PostgreSQL storage, and React + Recharts UI'
+      'FastAPI backend with background jobs, MongoDB/PostgreSQL storage, and React + Recharts UI',
     ],
     tech: ['Python', 'FastAPI', 'React', 'MongoDB', 'XGBoost', 'LLM'],
     github: 'https://github.com/parvvcodes/RepoLens',
     video: 'https://drive.google.com/file/d/1aSdpGYktbHd1W1OKkJOQ-o5WhjoDVb1m/preview',
-    image: './projects/repolens.jpg'
+    image: './projects/repolens.jpg',
   },
   {
     title: 'CSV DataLens - CSV Analytics Dashboard',
-    shortDesc: 'Interactive CSV analytics dashboard built with Streamlit for data exploration, visualization, cleaning, and PDF report generation.',
-    description: 'An interactive, dark-themed CSV analytics dashboard built with Streamlit that transforms raw CSV files into actionable insights—featuring dataset preview, summary statistics, live search, one-click data cleaning, interactive Plotly visualizations, a composite data completeness score, and automated ReportLab PDF reports.',
+    shortDesc:
+      'Interactive CSV analytics dashboard built with Streamlit for data exploration, visualization, cleaning, and PDF report generation.',
+    description:
+      'An interactive, dark-themed CSV analytics dashboard built with Streamlit that transforms raw CSV files into actionable insights—featuring dataset preview, summary statistics, live search, one-click data cleaning, interactive Plotly visualizations, a composite data completeness score, and automated ReportLab PDF reports.',
     features: [
       'Dataset preview & summary statistics (row/column counts, missing values, duplicates, memory usage)',
       'Live dataset search with real-time highlighted results',
       'One-click data cleaning (drop nulls, remove duplicates, smart imputation, IQR outlier removal)',
       'Interactive Plotly charts (Line, Scatter, Bar, Histogram, Pie, Correlation Heatmap)',
-      'Composite Data Completeness Score (0–100) & automated ReportLab PDF report export'
+      'Composite Data Completeness Score (0–100) & automated ReportLab PDF report export',
     ],
     tech: ['Python', 'Streamlit', 'Pandas', 'Plotly'],
     github: 'https://github.com/parvvcodes/csv-datalens',
     video: 'https://drive.google.com/file/d/14MpC9Yx4vQOMjrwFLI42NxiXq_1NO1dZ/preview',
-    image: './projects/csvdatalens.jpg'
-  }
+    image: './projects/csvdatalens.jpg',
+  },
 ];
 
 const hasDemo = (video) => Boolean(video && video !== 'NONE');
 
 Modal.setAppElement('#root');
 
-// Individual Project Card Component with its own scroll detection
 function ProjectCard({ project, index, onOpenModal }) {
-  const [ref, inView] = useInView({ 
-    threshold: 0.3, 
-    triggerOnce: true 
-  });
-
-  const cardAnimation = useSpring({
-    opacity: inView ? 1 : 0,
-    transform: inView ? 'translateY(0px)' : 'translateY(40px)',
-    config: { tension: 200, friction: 30 }
-  });
+  const indexLabel = String(index + 1).padStart(2, '0');
 
   return (
-    <animated.div 
-      ref={ref}
-      style={cardAnimation}
-      className="relative mb-8 md:ml-12"
+    <article
+      onClick={() => onOpenModal(project)}
+      onKeyDown={(e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onOpenModal(project);
+        }
+      }}
+      tabIndex={0}
+      role="button"
+      aria-label={`Open details for ${project.title}`}
+      className="group p-2 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors duration-150 ease-craft cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
     >
-      <div className="absolute -left-[2.25rem] top-8 w-3.5 h-3.5 bg-gray-900 dark:bg-white rounded-full border-4 border-white dark:border-dark-surface hidden md:block" />
+      {/* Preview Frame */}
+      <div className="lg:col-span-5 rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10] lg:aspect-auto lg:min-h-[240px]">
+        <img
+          src={project.image}
+          alt={project.title}
+          loading="lazy"
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+      </div>
 
-      <div 
-        className="group w-full bg-white dark:bg-dark-elevated rounded-2xl overflow-hidden border border-gray-200 dark:border-dark-border hover:border-gray-900 dark:hover:border-white hover:shadow-xl transition-all cursor-pointer grid grid-cols-1 lg:grid-cols-[44%_56%] min-h-[250px]"
-        onClick={() => onOpenModal(project)}
-      >
-        <div className="relative overflow-hidden h-56 lg:h-full">
-          <img 
-            src={project.image}
-            alt={project.title}
-            className="w-full h-56 lg:h-full object-cover group-hover:scale-110 transition-transform duration-500"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-gray-900/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-        </div>
+      {/* Project Content */}
+      <div className="lg:col-span-7 p-4 sm:p-5 flex flex-col justify-between gap-5">
+        <div className="space-y-3">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-xs font-mono tabular-nums text-ink-muted dark:text-ink-dark-muted">
+              Project {indexLabel}
+            </span>
+            <span className="inline-flex items-center gap-1 text-xs font-medium text-ink-secondary dark:text-ink-dark-secondary group-hover:text-accent dark:group-hover:text-accent-dark transition-colors duration-150">
+              <span>Details</span>
+              <ArrowUpRightIcon className="w-3.5 h-3.5" />
+            </span>
+          </div>
 
-        <div className="p-6 sm:p-8 flex flex-col justify-center">
-          <h3 className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white mb-3 group-hover:text-gray-600 dark:group-hover:text-gray-400 transition-colors break-words">
+          <h3 className="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-primary dark:text-ink-dark-primary break-words">
             {project.title}
           </h3>
-          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 mb-4 line-clamp-2">
+
+          <p className="text-sm text-ink-secondary dark:text-ink-dark-secondary leading-relaxed line-clamp-2">
             {project.shortDesc}
           </p>
 
-          <div className="flex flex-wrap gap-2">
-            {project.tech.slice(0, 4).map(tech => (
-              <span key={tech} className="px-2.5 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded text-xs font-mono border border-gray-200 dark:border-dark-border">
+          <div className="flex flex-wrap gap-1.5 pt-1">
+            {project.tech.map((tech) => (
+              <span
+                key={tech}
+                className="px-2.5 py-1 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+              >
                 {tech}
               </span>
             ))}
-            {project.tech.length > 4 && (
-              <span className="px-2.5 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded text-xs font-mono border border-gray-200 dark:border-dark-border">
-                +{project.tech.length - 4}
-              </span>
-            )}
           </div>
+        </div>
 
-          <div className="mt-4 flex flex-wrap items-center gap-5 text-sm">
-            <a 
-              href={project.github}
+        <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4">
+          <a
+            href={project.github}
+            onClick={(e) => e.stopPropagation()}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group/code inline-flex items-center gap-2 text-sm font-medium text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+          >
+            <GitHubIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
+            <span>Code</span>
+          </a>
+
+          {hasDemo(project.video) && (
+            <a
+              href={project.video}
               onClick={(e) => e.stopPropagation()}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
+              className="inline-flex items-center gap-2 text-sm font-medium text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
             >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-              </svg>
-              Code
+              <PlayIcon className="w-4 h-4 shrink-0" />
+              <span>Demo</span>
             </a>
-            {hasDemo(project.video) && (
-              <a 
-                href={project.video}
-                onClick={(e) => e.stopPropagation()}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white transition-colors font-medium"
-              >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                Demo
-              </a>
-            )}
-          </div>
+          )}
         </div>
       </div>
-    </animated.div>
+    </article>
   );
 }
 
 export default function Projects() {
-  const [ref, inView] = useInView({ threshold: 0.2, triggerOnce: true });
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [activeSlide, setActiveSlide] = useState(0);
@@ -192,6 +201,18 @@ export default function Projects() {
   }, [isModalOpen]);
 
   useEffect(() => {
+    const handleOpenProject = (e) => {
+      const idx = e?.detail?.index;
+      if (typeof idx === 'number' && projects[idx]) {
+        setSelectedProject(projects[idx]);
+        setModalIsOpen(true);
+      }
+    };
+    window.addEventListener('portfolio:open-project', handleOpenProject);
+    return () => window.removeEventListener('portfolio:open-project', handleOpenProject);
+  }, []);
+
+  useEffect(() => {
     return () => {
       if (rafIdRef.current !== null) {
         cancelAnimationFrame(rafIdRef.current);
@@ -248,190 +269,202 @@ export default function Projects() {
     const card = container.children[index];
     if (!card) return;
 
-    const targetLeft =
-      card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
+    const targetLeft = card.offsetLeft - (container.clientWidth - card.offsetWidth) / 2;
     container.scrollTo({
       left: Math.max(0, targetLeft),
-      behavior: 'smooth'
+      behavior: 'smooth',
     });
     setActiveSlide(index);
   };
 
-  const fadeIn = useSpring({
-    opacity: inView ? 1 : 0,
-    transform: inView ? 'translateY(0px)' : 'translateY(40px)',
-    config: { tension: 200, friction: 30 }
-  });
-
   return (
-    <section id="projects" ref={ref} className="min-h-screen py-16 sm:py-20 bg-gray-50 dark:bg-dark-surface">
-      <div className="w-full max-w-[1180px] px-5 sm:px-12 md:pl-20 md:pr-12">
-        <animated.div style={fadeIn}>
-          <h2 className="text-3xl sm:text-4xl font-bold mb-3 text-gray-900 dark:text-white">
-            Featured <span className="text-gray-600 dark:text-gray-400">Projects</span>
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 dark:text-gray-400 mb-10">
-            A collection of {projects.length} projects showcasing my skills in full-stack development
-          </p>
+    <section
+      id="projects"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t border-light-border dark:border-dark-border"
+    >
+      <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
+        {/* Section Header */}
+        <div className="mb-8 sm:mb-10 flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
+          <div>
+            <p className="text-xs font-mono text-ink-muted dark:text-ink-dark-muted mb-2 tabular-nums">
+              03 / Projects
+            </p>
+            <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary dark:text-ink-dark-primary">
+              Featured work
+            </h2>
+            <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary mt-2 max-w-[36rem]">
+              Full-stack engineering and data tooling projects — select any card for architecture details and demo walkthroughs
+            </p>
+          </div>
+          <span className="text-xs font-mono tabular-nums text-ink-muted dark:text-ink-dark-muted shrink-0">
+            {projects.length} projects
+          </span>
+        </div>
 
-          {/* Desktop Timeline View - One by One on Scroll */}
-          <div className="hidden md:block relative">
-            <div className="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-300 dark:bg-dark-border" />
+        {/* Desktop & Tablet Stacked Case Cards */}
+        <div className="hidden md:flex flex-col gap-6">
+          {projects.map((project, idx) => (
+            <ProjectCard
+              key={project.title}
+              project={project}
+              index={idx}
+              onOpenModal={(proj) => {
+                setSelectedProject(proj);
+                setModalIsOpen(true);
+              }}
+            />
+          ))}
+        </div>
 
+        {/* Mobile Swipe Carousel */}
+        <div className="md:hidden relative">
+          <div
+            ref={scrollContainerRef}
+            onScroll={handleCarouselScroll}
+            className="relative flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide pb-2"
+            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+          >
             {projects.map((project, idx) => (
-              <ProjectCard 
-                key={idx}
-                project={project}
-                index={idx}
-                onOpenModal={(project) => {
+              <div
+                key={project.title}
+                className="shrink-0 w-[86vw] max-w-[380px] snap-start"
+                onClick={() => {
                   setSelectedProject(project);
                   setModalIsOpen(true);
                 }}
-              />
-            ))}
-          </div>
+              >
+                <div className="p-2 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border h-full flex flex-col">
+                  <div className="rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10]">
+                    <img
+                      src={project.image}
+                      alt={project.title}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
 
-          {/* Mobile Carousel View - No Arrows, Just Swipe */}
-          <div className="md:hidden relative">
-            <div 
-              ref={scrollContainerRef}
-              onScroll={handleCarouselScroll}
-              className="relative flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide pb-2"
-              style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-            >
-              {projects.map((project, idx) => (
-                <div
-                  key={idx}
-                  className="shrink-0 w-[84vw] max-w-[380px] snap-center"
-                  onClick={() => {
-                    setSelectedProject(project);
-                    setModalIsOpen(true);
-                  }}
-                >
-                  <div className="bg-white dark:bg-dark-elevated rounded-2xl overflow-hidden border border-gray-200 dark:border-dark-border shadow-lg h-full flex flex-col">
-                    <div className="relative h-44 sm:h-48 overflow-hidden">
-                      <img 
-                        src={project.image}
-                        alt={project.title}
-                        className="w-full h-full object-cover"
-                      />
+                  <div className="p-4 flex-1 flex flex-col">
+                    <span className="text-xs font-mono tabular-nums text-ink-muted dark:text-ink-dark-muted mb-1">
+                      Project {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <h3 className="text-lg font-medium text-ink-primary dark:text-ink-dark-primary mb-2 line-clamp-2 break-words">
+                      {project.title}
+                    </h3>
+                    <p className="text-sm text-ink-secondary dark:text-ink-dark-secondary mb-4 line-clamp-2">
+                      {project.shortDesc}
+                    </p>
+
+                    <div className="flex flex-wrap gap-1.5 mb-4">
+                      {project.tech.slice(0, 3).map((tech) => (
+                        <span
+                          key={tech}
+                          className="px-2 py-0.5 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                      {project.tech.length > 3 && (
+                        <span className="px-2 py-0.5 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-muted dark:text-ink-dark-muted tabular-nums">
+                          +{project.tech.length - 3}
+                        </span>
+                      )}
                     </div>
-                    
-                    <div className="p-4 sm:p-6 flex-1 flex flex-col">
-                      <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-2 line-clamp-2 break-words">
-                        {project.title}
-                      </h3>
-                      <p className="text-gray-600 dark:text-gray-400 text-sm mb-4 line-clamp-2">
-                        {project.shortDesc}
-                      </p>
-                      
-                      <div className="flex flex-wrap gap-2 mb-4">
-                        {project.tech.slice(0, 3).map(tech => (
-                          <span key={tech} className="px-2 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded text-xs font-mono">
-                            {tech}
-                          </span>
-                        ))}
-                        {project.tech.length > 3 && (
-                          <span className="px-2 py-1 bg-gray-100 dark:bg-dark-surface text-gray-700 dark:text-gray-300 rounded text-xs font-mono">
-                            +{project.tech.length - 3}
-                          </span>
-                        )}
-                      </div>
 
-                      <div className="flex flex-wrap items-center gap-4 text-sm mt-auto">
-                        <a 
-                          href={project.github}
+                    <div className="pt-3 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4 text-sm mt-auto">
+                      <a
+                        href={project.github}
+                        onClick={(e) => e.stopPropagation()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="group/code min-h-[44px] inline-flex items-center gap-1.5 text-ink-primary dark:text-ink-dark-primary font-medium"
+                      >
+                        <GitHubIcon className="w-4 h-4 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
+                        <span>Code</span>
+                      </a>
+                      {hasDemo(project.video) && (
+                        <a
+                          href={project.video}
                           onClick={(e) => e.stopPropagation()}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="min-h-[44px] inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium"
+                          className="min-h-[44px] inline-flex items-center gap-1.5 text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary font-medium"
                         >
-                          <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                          </svg>
-                          Code
+                          <PlayIcon className="w-4 h-4" />
+                          <span>Demo</span>
                         </a>
-                        {hasDemo(project.video) && (
-                          <a 
-                            href={project.video}
-                            onClick={(e) => e.stopPropagation()}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="min-h-[44px] inline-flex items-center gap-1.5 text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white font-medium"
-                          >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z" />
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                            Demo
-                          </a>
-                        )}
-                      </div>
+                      )}
                     </div>
                   </div>
                 </div>
-              ))}
-            </div>
-
-            <div
-              ref={dotsContainerRef}
-              className="relative mx-auto w-fit max-w-full flex items-center gap-1 overflow-x-auto scrollbar-hide px-2 py-1 mt-5"
-              role="tablist"
-              aria-label="Project slides"
-            >
-              {projects.map((project, idx) => {
-                const isActive = activeSlide === idx;
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => scrollToSlide(idx)}
-                    aria-label={`Go to project ${idx + 1}: ${project.title}`}
-                    aria-selected={isActive}
-                    role="tab"
-                    className="shrink-0 p-1.5 min-h-[28px] flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-900 dark:focus-visible:ring-white"
-                  >
-                    <span
-                      className={`block h-2 rounded-full transition-all duration-300 ${
-                        isActive
-                          ? 'w-6 bg-gray-900 dark:bg-white'
-                          : 'w-2 bg-gray-300 dark:bg-dark-border hover:bg-gray-500 dark:hover:bg-gray-500'
-                      }`}
-                    />
-                  </button>
-                );
-              })}
-            </div>
+              </div>
+            ))}
           </div>
-        </animated.div>
+
+          <div
+            ref={dotsContainerRef}
+            className="relative mx-auto w-fit max-w-full flex items-center gap-1 overflow-x-auto scrollbar-hide px-2 py-1 mt-4"
+            role="tablist"
+            aria-label="Project slides"
+          >
+            {projects.map((project, idx) => {
+              const isActive = activeSlide === idx;
+              return (
+                <button
+                  key={project.title}
+                  type="button"
+                  onClick={() => scrollToSlide(idx)}
+                  aria-label={`Go to project ${idx + 1}: ${project.title}`}
+                  aria-selected={isActive}
+                  role="tab"
+                  className="shrink-0 p-2 min-h-[44px] min-w-[32px] flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+                >
+                  <span
+                    className={`block h-1.5 rounded-full transition-all duration-200 ease-craft ${
+                      isActive
+                        ? 'w-5 bg-accent dark:bg-accent-dark'
+                        : 'w-1.5 bg-light-border-strong dark:bg-dark-border-strong'
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
 
-      {/* Modal */}
+      {/* Project Detail Modal */}
       <Modal
         isOpen={isModalOpen}
         onRequestClose={closeModal}
-        className="w-full max-w-5xl mx-auto my-4 sm:my-10 p-4 sm:p-6 md:p-8 bg-white dark:bg-dark-elevated rounded-2xl border border-gray-200 dark:border-dark-border outline-none max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y"
-        overlayClassName="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
+        className="w-full max-w-4xl mx-auto my-4 sm:my-8 p-4 sm:p-6 md:p-8 bg-light-surface dark:bg-dark-surface text-ink-primary dark:text-ink-dark-primary rounded-2xl border border-light-border dark:border-dark-border shadow-2xl outline-none max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y"
+        overlayClassName="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
       >
         {selectedProject && (
-          <div>
-            <div className="flex justify-between items-start gap-4 mb-5 sm:mb-6">
-              <h2 className="text-xl sm:text-2xl md:text-3xl font-bold text-gray-900 dark:text-white break-words">{selectedProject.title}</h2>
+          <div className="space-y-6">
+            <div className="flex justify-between items-start gap-4 pb-4 border-b border-light-border dark:border-dark-border">
+              <div className="space-y-1 min-w-0">
+                <p className="text-xs font-mono text-ink-muted dark:text-ink-dark-muted">
+                  Project overview
+                </p>
+                <h2 className="text-xl sm:text-2xl font-medium tracking-[-0.015em] text-ink-primary dark:text-ink-dark-primary break-words">
+                  {selectedProject.title}
+                </h2>
+              </div>
               <button
+                type="button"
                 onClick={closeModal}
                 aria-label="Close project details"
-                className="min-h-[44px] min-w-[44px] flex items-center justify-center p-2 hover:bg-gray-100 dark:hover:bg-dark-surface rounded-lg transition-colors shrink-0"
+                className="w-11 h-11 flex items-center justify-center rounded-lg border border-light-border dark:border-dark-border text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 shrink-0"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <CloseIcon className="w-4 h-4" />
               </button>
             </div>
 
             {hasDemo(selectedProject.video) && (
-              <div className="mb-6 rounded-xl overflow-hidden border border-gray-200 dark:border-dark-border">
+              <div className="rounded-xl overflow-hidden border border-light-border dark:border-dark-border bg-dark-bg">
                 <div className="relative" style={{ paddingBottom: '56.25%', height: 0 }}>
-                  <iframe 
+                  <iframe
                     src={selectedProject.video}
                     className="absolute top-0 left-0 w-full h-full"
                     allow="autoplay"
@@ -442,38 +475,59 @@ export default function Projects() {
               </div>
             )}
 
-            <p className="text-gray-600 dark:text-gray-400 text-base sm:text-lg mb-6 leading-relaxed">{selectedProject.description}</p>
+            <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary leading-relaxed">
+              {selectedProject.description}
+            </p>
 
-            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">Key Features</h3>
-            <ul className="space-y-2 mb-6 text-sm sm:text-base">
-              {selectedProject.features.map((feature, idx) => (
-                <li key={idx} className="flex items-start">
-                  <span className="text-gray-900 dark:text-white mr-3 mt-1">▹</span>
-                  <span className="text-gray-600 dark:text-gray-400">{feature}</span>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 sm:mb-4">Technologies</h3>
-            <div className="flex flex-wrap gap-2 mb-6">
-              {selectedProject.tech.map(tech => (
-                <span key={tech} className="px-3 py-1.5 sm:px-4 sm:py-2 bg-gray-100 dark:bg-dark-surface rounded-lg text-xs sm:text-sm text-gray-700 dark:text-gray-300 font-mono border border-gray-200 dark:border-dark-border">
-                  {tech}
-                </span>
-              ))}
+            <div>
+              <h3 className="text-sm font-medium text-ink-primary dark:text-ink-dark-primary mb-3">
+                Key features
+              </h3>
+              <ul className="space-y-2 text-sm text-ink-secondary dark:text-ink-dark-secondary">
+                {selectedProject.features.map((feature, idx) => (
+                  <li key={idx} className="flex items-start gap-2.5">
+                    <CheckIcon className="w-4 h-4 mt-0.5 shrink-0 text-accent dark:text-accent-dark" />
+                    <span>{feature}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
 
-            <a
-              href={selectedProject.github}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="min-h-[44px] w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-all"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-              </svg>
-              View Source Code
-            </a>
+            <div>
+              <h3 className="text-sm font-medium text-ink-primary dark:text-ink-dark-primary mb-3">
+                Technologies
+              </h3>
+              <div className="flex flex-wrap gap-2">
+                {selectedProject.tech.map((tech) => (
+                  <span
+                    key={tech}
+                    className="px-3 py-1 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+                  >
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-3">
+              <a
+                href={selectedProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm transition-colors duration-150 ease-craft"
+              >
+                <GitHubIcon className="w-4 h-4" />
+                <span>View source code</span>
+              </a>
+
+              <button
+                type="button"
+                onClick={closeModal}
+                className="h-11 w-full sm:w-auto px-5 rounded-lg border border-light-border-strong dark:border-dark-border-strong bg-light-bg dark:bg-dark-bg hover:bg-light-elevated dark:hover:bg-dark-elevated text-ink-primary dark:text-ink-dark-primary font-medium text-sm transition-colors duration-150 ease-craft"
+              >
+                Close
+              </button>
+            </div>
           </div>
         )}
       </Modal>
