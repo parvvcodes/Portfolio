@@ -87,10 +87,10 @@ function matchesQuery(text, query) {
 }
 
 const projectIconThemes = [
-  'bg-sky-500/12 border-sky-500/25 text-sky-400',
-  'bg-teal-500/12 border-teal-500/25 text-teal-400',
-  'bg-violet-500/12 border-violet-500/25 text-violet-400',
-  'bg-amber-500/12 border-amber-500/25 text-amber-400',
+  'bg-sky-500/10 border-sky-500/25 text-sky-700 dark:text-sky-400',
+  'bg-teal-500/10 border-teal-500/25 text-teal-700 dark:text-teal-400',
+  'bg-violet-500/10 border-violet-500/25 text-violet-700 dark:text-violet-400',
+  'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-400',
 ];
 
 const GROUPS = [
@@ -222,7 +222,7 @@ export default function SearchModal({ isOpen, onClose }) {
         action: 'copy-email',
         title: 'Copy Email Address',
         hintText: EMAIL,
-        iconBg: 'bg-emerald-500/12 border-emerald-500/25 text-emerald-400',
+        iconBg: 'bg-emerald-500/10 border-emerald-500/25 text-emerald-700 dark:text-emerald-400',
         keywords: `copy email address mail ${EMAIL} quick actions`,
       },
       {
@@ -232,7 +232,7 @@ export default function SearchModal({ isOpen, onClose }) {
         title: 'View Resume (PDF)',
         external: true,
         icon: <FileTextIcon className="w-4 h-4" />,
-        iconBg: 'bg-amber-500/12 border-amber-500/25 text-amber-400',
+        iconBg: 'bg-amber-500/10 border-amber-500/25 text-amber-700 dark:text-amber-400',
         keywords: 'view resume pdf cv download quick actions',
       },
       {
@@ -241,7 +241,7 @@ export default function SearchModal({ isOpen, onClose }) {
         action: 'toggle-theme',
         title: 'Toggle Theme',
         icon: <MoonIcon className="w-4 h-4" />,
-        iconBg: 'bg-indigo-500/12 border-indigo-500/25 text-indigo-400',
+        iconBg: 'bg-indigo-500/10 border-indigo-500/25 text-indigo-700 dark:text-indigo-400',
         keywords: 'toggle theme dark light mode appearance color scheme',
       },
     ];
@@ -326,7 +326,7 @@ export default function SearchModal({ isOpen, onClose }) {
         handle: '(@parvvcodes)',
         external: true,
         icon: <GitHubIcon className="w-4 h-4" />,
-        iconBg: 'bg-white/[0.06] border-white/[0.12] text-white',
+        iconBg: 'bg-light-elevated dark:bg-dark-elevated border-light-border-strong dark:border-dark-border-strong text-ink-primary dark:text-ink-dark-primary',
         keywords: 'github profile parvvcodes code repos social',
       },
       {
@@ -338,7 +338,7 @@ export default function SearchModal({ isOpen, onClose }) {
         handle: '(in/parv-shah-778872305)',
         external: true,
         icon: <LinkedInIcon className="w-4 h-4" />,
-        iconBg: 'bg-[#0A66C2]/15 border-[#0A66C2]/30 text-[#3897F0]',
+        iconBg: 'bg-[#0A66C2]/10 dark:bg-[#0A66C2]/15 border-[#0A66C2]/25 dark:border-[#0A66C2]/30 text-[#0A66C2] dark:text-[#3897F0]',
         keywords: 'linkedin profile connect network social',
       },
       {
@@ -350,7 +350,7 @@ export default function SearchModal({ isOpen, onClose }) {
         handle: '(@parv_shah25853)',
         external: true,
         icon: <XSocialIcon className="w-4 h-4" />,
-        iconBg: 'bg-white/[0.06] border-white/[0.12] text-white',
+        iconBg: 'bg-light-elevated dark:bg-dark-elevated border-light-border-strong dark:border-dark-border-strong text-ink-primary dark:text-ink-dark-primary',
         keywords: 'x twitter profile parv_shah25853 social',
       },
     ];
@@ -394,17 +394,14 @@ export default function SearchModal({ isOpen, onClose }) {
       }
 
       if (entry.action === 'toggle-theme') {
-        const themeToggleBtn = document.querySelector(
-          'header button[aria-label="Switch to dark theme"], header button[aria-label="Switch to light theme"]'
+        const isDark = document.documentElement.classList.toggle('dark');
+        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        try {
+          localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        } catch {}
+        window.dispatchEvent(
+          new CustomEvent('portfolio:theme-change', { detail: { isDark } })
         );
-        if (themeToggleBtn) {
-          themeToggleBtn.click();
-        } else {
-          const isDark = document.documentElement.classList.toggle('dark');
-          try {
-            localStorage.setItem('theme', isDark ? 'dark' : 'light');
-          } catch {}
-        }
         unlockScroll();
         onClose();
         return;
@@ -504,15 +501,15 @@ export default function SearchModal({ isOpen, onClose }) {
         type="button"
         onMouseEnter={() => setActiveIndex(flatIdx)}
         onClick={() => handleSelect(entry)}
-        className={`w-full min-h-[44px] text-left px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-3 transition-colors duration-150 focus:outline-none ${
+        className={`group w-full min-h-[44px] text-left px-2.5 sm:px-3 py-2 rounded-xl flex items-center gap-3 transition-colors duration-150 focus:outline-none ${
           isActive
-            ? 'bg-[#1a1a1a] text-white'
-            : 'bg-transparent text-neutral-200 hover:bg-[#1a1a1a]/75'
+            ? 'bg-light-elevated dark:bg-dark-elevated text-ink-primary dark:text-ink-dark-primary'
+            : 'bg-transparent text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated/60 dark:hover:bg-dark-elevated/60'
         }`}
       >
         {/* Left-aligned Icon */}
         {entry.group === 'Jump to Section' ? (
-          <span className="w-8 h-8 rounded-lg bg-white/[0.03] border border-white/[0.07] shrink-0 flex items-center justify-center text-neutral-400">
+          <span className="w-8 h-8 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border shrink-0 flex items-center justify-center text-ink-secondary dark:text-ink-dark-secondary">
             {entry.icon}
           </span>
         ) : (
@@ -521,7 +518,7 @@ export default function SearchModal({ isOpen, onClose }) {
           >
             {isCopyRow ? (
               copiedEmail ? (
-                <CheckIcon className="w-4 h-4 text-emerald-400" />
+                <CheckIcon className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
               ) : (
                 <CopyIcon className="w-4 h-4" />
               )
@@ -534,27 +531,27 @@ export default function SearchModal({ isOpen, onClose }) {
         {/* Center Title & Optional Subtitle / Handle */}
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2 min-w-0">
-            <span className="text-sm font-medium text-white truncate">
+            <span className="text-sm font-medium text-ink-primary dark:text-ink-dark-primary truncate">
               {entry.title}
             </span>
             {entry.handle && (
-              <span className="hidden sm:inline text-xs font-mono text-neutral-500 truncate">
+              <span className="hidden sm:inline text-xs font-mono text-ink-muted dark:text-ink-dark-muted truncate">
                 {entry.handle}
               </span>
             )}
           </div>
           {entry.subtitle && (
-            <p className="text-xs text-neutral-400 truncate mt-0.5">
+            <p className="text-xs text-ink-secondary dark:text-ink-dark-secondary truncate mt-0.5">
               {entry.subtitle}
             </p>
           )}
           {entry.handle && (
-            <p className="sm:hidden text-[11px] font-mono text-neutral-500 truncate mt-0.5">
+            <p className="sm:hidden text-[11px] font-mono text-ink-muted dark:text-ink-dark-muted truncate mt-0.5">
               {entry.handle}
             </p>
           )}
           {isCopyRow && !copiedEmail && (
-            <p className="sm:hidden text-[11px] font-mono text-neutral-400 truncate mt-0.5">
+            <p className="sm:hidden text-[11px] font-mono text-ink-muted dark:text-ink-dark-muted truncate mt-0.5">
               {entry.hintText}
             </p>
           )}
@@ -565,25 +562,25 @@ export default function SearchModal({ isOpen, onClose }) {
           {isCopyRow && (
             <>
               {copiedEmail ? (
-                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-emerald-500/40 bg-emerald-500/15 text-emerald-300">
+                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border border-emerald-500/40 bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
                   <CheckIcon className="w-3 h-3" />
                   <span>Copied!</span>
                 </span>
               ) : null}
-              <span className="hidden sm:inline text-xs font-mono text-neutral-400">
+              <span className="hidden sm:inline text-xs font-mono text-ink-muted dark:text-ink-dark-muted">
                 {entry.hintText}
               </span>
             </>
           )}
 
           {entry.hasDemo && (
-            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border border-emerald-500/45 bg-emerald-500/10 text-emerald-400 whitespace-nowrap">
+            <span className="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium border border-emerald-500/45 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 whitespace-nowrap">
               Live Demo
             </span>
           )}
 
           {entry.external && (
-            <ArrowUpRightIcon className="w-4 h-4 text-neutral-500 group-hover:text-neutral-300" />
+            <ArrowUpRightIcon className="w-4 h-4 text-ink-muted dark:text-ink-dark-muted group-hover:text-ink-primary dark:group-hover:text-ink-dark-primary" />
           )}
         </div>
       </button>
@@ -592,19 +589,19 @@ export default function SearchModal({ isOpen, onClose }) {
 
   return (
     <div
-      className="fixed inset-0 z-[100] flex items-start justify-center px-3 sm:px-4 pt-14 sm:pt-20 pb-6 bg-black/65 backdrop-blur-md overscroll-contain"
+      className="fixed inset-0 z-[100] flex items-start justify-center px-3 sm:px-4 pt-14 sm:pt-20 pb-6 bg-black/50 dark:bg-black/65 backdrop-blur-md overscroll-contain"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Search sections and projects"
     >
       <div
-        className="w-full max-w-2xl bg-[#0a0a0a] border border-white/[0.11] rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.8)] overflow-hidden"
+        className="w-full max-w-2xl bg-light-surface dark:bg-dark-surface border border-light-border-strong dark:border-dark-border-strong rounded-2xl shadow-2xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Search Bar */}
-        <div className="flex items-center gap-3 px-4 h-14 bg-[#111111] border-b border-white/[0.08]">
-          <SearchIcon className="w-4 h-4 shrink-0 text-neutral-400" />
+        <div className="flex items-center gap-3 px-4 h-14 bg-light-bg dark:bg-dark-bg border-b border-light-border dark:border-dark-border">
+          <SearchIcon className="w-4 h-4 shrink-0 text-ink-muted dark:text-ink-dark-muted" />
           <input
             ref={inputRef}
             type="text"
@@ -612,13 +609,13 @@ export default function SearchModal({ isOpen, onClose }) {
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Type a command, project, section, or link..."
             aria-label="Search sections and projects"
-            className="w-full min-w-0 bg-transparent text-base sm:text-sm text-white placeholder:text-neutral-500 focus:outline-none"
+            className="w-full min-w-0 bg-transparent text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-ink-dark-muted focus:outline-none"
           />
           <button
             type="button"
             onClick={onClose}
             aria-label="Close search"
-            className="w-11 h-11 sm:w-8 sm:h-8 shrink-0 rounded-lg border border-white/[0.1] bg-[#161616] flex items-center justify-center text-neutral-400 hover:bg-[#1f1f1f] hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400/60"
+            className="w-11 h-11 sm:w-8 sm:h-8 shrink-0 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface flex items-center justify-center text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
           >
             <CloseIcon className="w-4 h-4" />
           </button>
@@ -627,7 +624,7 @@ export default function SearchModal({ isOpen, onClose }) {
         {/* Scrollable Command Groups */}
         <div className="max-h-[62vh] overflow-y-auto overscroll-contain p-2 sm:p-2.5 space-y-4">
           {filteredItems.length === 0 ? (
-            <div className="py-12 px-4 text-center text-sm text-neutral-400">
+            <div className="py-12 px-4 text-center text-sm text-ink-muted dark:text-ink-dark-muted">
               No matching commands, projects, or sections
             </div>
           ) : (
@@ -636,7 +633,7 @@ export default function SearchModal({ isOpen, onClose }) {
               if (items.length === 0) return null;
               return (
                 <div key={groupName}>
-                  <p className="px-3 pb-1.5 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-neutral-500">
+                  <p className="px-3 pb-1.5 pt-0.5 text-[11px] font-semibold uppercase tracking-[0.08em] text-ink-muted dark:text-ink-dark-muted">
                     {groupName}
                   </p>
                   <div className="space-y-0.5">{items.map(renderItem)}</div>
@@ -647,22 +644,22 @@ export default function SearchModal({ isOpen, onClose }) {
         </div>
 
         {/* Bottom Status / Keyboard Bar */}
-        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-white/[0.08] bg-[#111111] text-xs text-neutral-400">
+        <div className="flex items-center justify-between gap-3 px-4 py-2.5 border-t border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-xs text-ink-muted dark:text-ink-dark-muted">
           <div className="hidden sm:flex items-center gap-4">
             <span className="inline-flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-[#1a1a1a] border border-white/[0.1] font-mono text-[11px] text-neutral-300">
+              <kbd className="px-1.5 py-0.5 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-mono text-[11px] text-ink-secondary dark:text-ink-dark-secondary">
                 ↑↓
               </kbd>
               Navigate
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-[#1a1a1a] border border-white/[0.1] font-mono text-[11px] text-neutral-300">
+              <kbd className="px-1.5 py-0.5 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-mono text-[11px] text-ink-secondary dark:text-ink-dark-secondary">
                 ↵
               </kbd>
               Select
             </span>
             <span className="inline-flex items-center gap-1.5">
-              <kbd className="px-1.5 py-0.5 rounded bg-[#1a1a1a] border border-white/[0.1] font-mono text-[11px] text-neutral-300">
+              <kbd className="px-1.5 py-0.5 rounded bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border font-mono text-[11px] text-ink-secondary dark:text-ink-dark-secondary">
                 Esc
               </kbd>
               Close
@@ -675,12 +672,12 @@ export default function SearchModal({ isOpen, onClose }) {
             className="sm:ml-auto flex items-center gap-2 min-h-[20px]"
           >
             {copiedEmail ? (
-              <span className="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+              <span className="inline-flex items-center gap-1.5 text-emerald-700 dark:text-emerald-400 font-medium">
                 <CheckIcon className="w-3.5 h-3.5" />
                 <span>Copied {EMAIL}</span>
               </span>
             ) : (
-              <span className="sm:hidden text-[11px] text-neutral-500 font-mono">
+              <span className="sm:hidden text-[11px] text-ink-muted dark:text-ink-dark-muted font-mono">
                 Tap an item to run or jump
               </span>
             )}

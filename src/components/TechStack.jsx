@@ -61,7 +61,7 @@ function SkillPill({ skill }) {
   const SqlIcon = skill.icon;
 
   return (
-    <div className="h-9 px-3 rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
+    <div className="px-2.5 py-1.5 text-xs md:px-3 md:py-1.5 md:text-sm rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
       {SqlIcon ? (
         <SqlIcon className="w-4 h-4 shrink-0 text-[#0284C7] dark:text-[#38BDF8]" />
       ) : (
@@ -75,7 +75,7 @@ function SkillPill({ skill }) {
           } ${skill.boostDark ? 'dark:brightness-110' : ''}`}
         />
       )}
-      <span className="text-[13px] font-mono text-ink-primary dark:text-ink-dark-primary whitespace-nowrap">
+      <span className="font-mono text-ink-primary dark:text-ink-dark-primary whitespace-nowrap">
         {skill.name}
       </span>
     </div>
@@ -91,7 +91,7 @@ function CategoryCardGroup({ hidden = false }) {
       {categoryEntries.map(([category, skills]) => (
         <div
           key={category}
-          className="w-max shrink-0 p-4 sm:p-5 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 flex flex-col"
+          className="w-max shrink-0 p-4 md:p-5 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 flex flex-col"
         >
           <div className="flex items-center justify-between gap-6 pb-3 mb-3.5 border-b border-light-border dark:border-dark-border">
             <h3 className="text-sm font-medium text-ink-primary dark:text-ink-dark-primary whitespace-nowrap">
@@ -102,7 +102,7 @@ function CategoryCardGroup({ hidden = false }) {
             </span>
           </div>
 
-          <div className="flex flex-nowrap items-center gap-2.5 whitespace-nowrap">
+          <div className="flex flex-nowrap items-center gap-2 md:gap-2.5 whitespace-nowrap">
             {skills.map((skill) => (
               <SkillPill key={skill.name} skill={skill} />
             ))}
@@ -138,7 +138,7 @@ export default function TechStack() {
       <div
         role="region"
         aria-label="Technical stack categories"
-        className="tech-marquee-row tech-marquee-mask w-full overflow-hidden"
+        className="tech-marquee-row tech-marquee-mask w-full overflow-x-hidden"
       >
         <div className="tech-marquee-track flex flex-nowrap items-stretch gap-5 w-max pr-5">
           <CategoryCardGroup />

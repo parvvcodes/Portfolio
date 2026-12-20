@@ -63,7 +63,6 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const [isScrolled, setIsScrolled] = useState(false);
   const scrollYRef = useRef(0);
   const isLockedRef = useRef(false);
 
@@ -104,8 +103,6 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled((window.scrollY || window.pageYOffset || 0) > 8);
-
       const sections = ['hero', 'about', 'tech', 'projects', 'experience', 'contact'];
       const current = sections.find((section) => {
         const element = document.getElementById(section);
@@ -198,11 +195,9 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 h-16 z-40 border-b transition-colors duration-150 ease-craft ${
-          isScrolled
-            ? 'bg-light-bg/92 dark:bg-dark-bg/92 backdrop-blur-md border-light-border dark:border-dark-border'
-            : 'bg-light-bg/80 dark:bg-dark-bg/80 backdrop-blur-sm border-transparent'
-        } ${mobileMenuOpen ? 'touch-none' : ''}`}
+        className={`fixed top-0 left-0 right-0 h-16 z-50 bg-white/95 dark:bg-[#080A06]/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 transition-colors duration-150 ease-craft ${
+          mobileMenuOpen ? 'touch-none' : ''
+        }`}
       >
         <div className="w-full max-w-6xl h-full mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
           {/* Left: Brand Identity */}
@@ -216,7 +211,7 @@ export default function Navbar() {
             aria-label="Parv Shah — Home"
           >
             <BrandLogo className="w-8 h-8" />
-            <span className="text-[15px] font-medium tracking-[-0.01em] text-ink-primary dark:text-ink-dark-primary">
+            <span className="text-[15px] font-medium tracking-[-0.01em] text-zinc-900 dark:text-white">
               Parv Shah
             </span>
           </a>
@@ -254,7 +249,7 @@ export default function Navbar() {
               onClick={openSearch}
               aria-label="Search sections and projects"
               title="Search (Ctrl+K or /)"
-              className="w-11 h-11 md:w-auto md:h-9 md:px-3 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 ease-craft inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+              className="w-9 h-9 md:w-auto md:h-9 md:px-3 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 ease-craft inline-flex items-center justify-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
             >
               <SearchIcon className="w-4 h-4 shrink-0" />
               <span className="hidden lg:inline text-[13px]">Search</span>
@@ -265,13 +260,13 @@ export default function Navbar() {
 
             <LightDarkToggle
               minimal
-              className="w-11 h-11 md:w-9 md:h-9 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 ease-craft flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+              className="w-9 h-9 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 ease-craft flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
             />
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
-              className="md:hidden w-11 h-11 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-ink-primary dark:text-ink-dark-primary hover:bg-light-elevated dark:hover:bg-dark-elevated transition-colors duration-150 ease-craft flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+              className="md:hidden w-9 h-9 rounded-lg border border-light-border dark:border-dark-border bg-light-surface dark:bg-dark-surface text-ink-primary dark:text-ink-dark-primary hover:bg-light-elevated dark:hover:bg-dark-elevated transition-colors duration-150 ease-craft flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
               aria-label="Open menu"
               aria-expanded={mobileMenuOpen}
             >
@@ -285,7 +280,7 @@ export default function Navbar() {
       <div
         onClick={() => setMobileMenuOpen(false)}
         aria-hidden="true"
-        className={`md:hidden fixed inset-0 z-40 bg-black/40 backdrop-blur-[2px] touch-none overscroll-none transition-opacity duration-200 ease-craft ${
+        className={`md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] touch-none overscroll-none transition-opacity duration-200 ease-craft ${
           mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       />
@@ -296,7 +291,7 @@ export default function Navbar() {
         aria-modal="true"
         aria-hidden={!mobileMenuOpen}
         aria-label="Mobile navigation menu"
-        className={`md:hidden fixed top-0 right-0 h-dvh max-h-dvh w-[84%] max-w-[320px] z-50 bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain touch-pan-y transition-[transform,visibility] duration-200 ease-craft ${
+        className={`md:hidden fixed top-0 right-0 h-dvh max-h-dvh w-[84%] max-w-[320px] z-[60] bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain touch-pan-y transition-[transform,visibility] duration-200 ease-craft ${
           mobileMenuOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
         }`}
       >
@@ -304,7 +299,7 @@ export default function Navbar() {
           <div className="flex items-center justify-between pb-4 border-b border-light-border dark:border-dark-border">
             <div className="flex items-center gap-2.5">
               <BrandLogo className="w-7 h-7" />
-              <span className="text-[15px] font-medium text-ink-primary dark:text-ink-dark-primary">
+              <span className="text-[15px] font-medium text-zinc-900 dark:text-white">
                 Parv Shah
               </span>
             </div>

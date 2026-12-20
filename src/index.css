@@ -91,13 +91,13 @@
 .tech-marquee-mask {
   -webkit-mask-image: linear-gradient(to right,
       transparent 0%,
-      #000 32px,
-      #000 calc(100% - 32px),
+      #000 20px,
+      #000 calc(100% - 20px),
       transparent 100%);
   mask-image: linear-gradient(to right,
       transparent 0%,
-      #000 32px,
-      #000 calc(100% - 32px),
+      #000 20px,
+      #000 calc(100% - 20px),
       transparent 100%);
 }
 
@@ -127,20 +127,16 @@
 
 @media (min-width: 1024px) {
   .tech-marquee-mask {
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 88px,
-      #000 calc(100% - 88px),
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 88px,
-      #000 calc(100% - 88px),
-      transparent 100%
-    );
+    -webkit-mask-image: linear-gradient(to right,
+        transparent 0%,
+        #000 88px,
+        #000 calc(100% - 88px),
+        transparent 100%);
+    mask-image: linear-gradient(to right,
+        transparent 0%,
+        #000 88px,
+        #000 calc(100% - 88px),
+        transparent 100%);
   }
 
   .tech-marquee-track {
