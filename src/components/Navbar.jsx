@@ -195,9 +195,8 @@ export default function Navbar() {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 h-16 z-50 bg-white/95 dark:bg-[#080A06]/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 transition-colors duration-150 ease-craft ${
-          mobileMenuOpen ? 'touch-none' : ''
-        }`}
+        className={`fixed top-0 left-0 right-0 h-16 z-50 bg-white/95 dark:bg-[#080A06]/95 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80 transition-colors duration-150 ease-craft ${mobileMenuOpen ? 'touch-none' : ''
+          }`}
       >
         <div className="w-full max-w-6xl h-full mx-auto px-5 sm:px-8 flex items-center justify-between gap-4">
           {/* Left: Brand Identity */}
@@ -225,11 +224,10 @@ export default function Navbar() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`relative h-8 md:px-2.5 lg:px-3 rounded-lg text-[14px] font-medium transition-colors duration-150 ease-craft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
-                    isActive
+                  className={`relative h-8 md:px-2.5 lg:px-3 rounded-lg text-[14px] font-medium transition-colors duration-150 ease-craft focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${isActive
                       ? 'text-ink-primary dark:text-ink-dark-primary bg-light-elevated dark:bg-dark-elevated'
                       : 'text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary hover:bg-light-elevated/60 dark:hover:bg-dark-elevated/60'
-                  }`}
+                    }`}
                 >
                   <span className="inline-flex items-center gap-1.5">
                     {isActive && (
@@ -280,9 +278,8 @@ export default function Navbar() {
       <div
         onClick={() => setMobileMenuOpen(false)}
         aria-hidden="true"
-        className={`md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] touch-none overscroll-none transition-opacity duration-200 ease-craft ${
-          mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
-        }`}
+        className={`md:hidden fixed inset-0 z-50 bg-black/40 backdrop-blur-[2px] touch-none overscroll-none transition-opacity duration-200 ease-craft ${mobileMenuOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+          }`}
       />
 
       {/* Mobile Slide-Over Drawer */}
@@ -291,9 +288,8 @@ export default function Navbar() {
         aria-modal="true"
         aria-hidden={!mobileMenuOpen}
         aria-label="Mobile navigation menu"
-        className={`md:hidden fixed top-0 right-0 h-dvh max-h-dvh w-[84%] max-w-[320px] z-[60] bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain touch-pan-y transition-[transform,visibility] duration-200 ease-craft ${
-          mobileMenuOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
-        }`}
+        className={`md:hidden fixed top-0 right-0 h-dvh max-h-dvh w-[84%] max-w-[320px] z-[60] bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain touch-pan-y transition-[transform,visibility] duration-200 ease-craft ${mobileMenuOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
+          }`}
       >
         <div>
           <div className="flex items-center justify-between pb-4 border-b border-light-border dark:border-dark-border">
@@ -321,11 +317,10 @@ export default function Navbar() {
                   key={item.id}
                   type="button"
                   onClick={() => handleNavClick(item.id)}
-                  className={`w-full h-11 px-3 rounded-lg flex items-center gap-3 text-[15px] font-medium transition-colors duration-150 ${
-                    isActive
+                  className={`w-full h-11 px-3 rounded-lg flex items-center gap-3 text-[15px] font-medium transition-colors duration-150 ${isActive
                       ? 'bg-light-elevated dark:bg-dark-elevated text-ink-primary dark:text-ink-dark-primary'
                       : 'text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated/60 dark:hover:bg-dark-elevated/60 hover:text-ink-primary dark:hover:text-ink-dark-primary'
-                  }`}
+                    }`}
                 >
                   <span className="w-5 flex items-center justify-center text-ink-muted dark:text-ink-dark-muted">
                     {item.icon}

@@ -95,12 +95,15 @@ export default function Hero() {
   }, [resumeOpen]);
 
   return (
-    <section id="hero" className="w-full py-8 sm:py-12 lg:min-h-[calc(100vh-4rem)] lg:flex lg:items-center lg:py-16">
+    <section
+      id="hero"
+      className="w-full min-h-[calc(100svh-4rem)] flex items-center py-6 sm:py-12 lg:min-h-[calc(100vh-4rem)] lg:py-16"
+    >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 hero-enter">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="flex flex-col items-center text-center gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:text-left">
           {/* Left: Identity, Value Proposition, Actions */}
-          <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary mb-4 sm:mb-6">
+          <div className="contents lg:block lg:col-span-5">
+            <div className="order-1 lg:order-none inline-flex items-center justify-center lg:justify-start gap-2 text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary lg:mb-6">
               <span
                 className="w-1.5 h-1.5 rounded-full bg-accent dark:bg-accent-dark shrink-0"
                 aria-hidden="true"
@@ -108,19 +111,19 @@ export default function Hero() {
               <span>Computer Science Undergraduate</span>
             </div>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-[62px] font-medium tracking-[-0.03em] leading-[1.04] text-ink-primary dark:text-ink-dark-primary">
+            <h1 className="order-2 lg:order-none text-4xl font-bold tracking-tight sm:text-5xl lg:text-[62px] lg:font-medium lg:tracking-[-0.03em] leading-[1.04] text-ink-primary dark:text-ink-dark-primary">
               Parv Shah
             </h1>
 
-            <p className="text-base sm:text-[18px] text-ink-secondary dark:text-ink-dark-secondary max-w-[30rem] mt-5 leading-[1.6]">
+            <p className="order-3 lg:order-none max-w-md text-[15px] leading-relaxed text-balance text-ink-secondary dark:text-zinc-400 lg:text-[18px] lg:leading-[1.6] lg:max-w-[30rem] lg:mt-5 lg:text-wrap lg:dark:text-ink-dark-secondary">
               Turning raw data into actionable insights and intelligent solutions using Python, SQL, and machine learning.
             </p>
 
             {/* Primary & Secondary Actions */}
-            <div className="flex flex-wrap items-center gap-3 mt-8">
+            <div className="order-5 lg:order-none flex items-center justify-center gap-3 w-full max-w-[320px] lg:justify-start lg:max-w-none lg:mt-8">
               <a
                 href="#projects"
-                className="group h-11 sm:h-12 px-5 sm:px-6 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm sm:text-[15px] inline-flex items-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+                className="group h-11 sm:h-12 px-5 sm:px-6 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 whitespace-nowrap shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
               >
                 View projects
                 <ArrowRightIcon className="w-4 h-4 transition-transform duration-150 ease-craft group-hover:translate-x-0.5" />
@@ -132,7 +135,7 @@ export default function Hero() {
                   onClick={() => setResumeOpen((prev) => !prev)}
                   aria-expanded={resumeOpen}
                   aria-haspopup="true"
-                  className="h-11 sm:h-12 px-4 sm:px-5 rounded-lg border border-light-border-strong dark:border-dark-border-strong bg-light-surface dark:bg-dark-surface hover:bg-light-elevated dark:hover:bg-dark-elevated text-ink-primary dark:text-ink-dark-primary font-medium text-sm sm:text-[15px] inline-flex items-center gap-2 transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+                  className="h-11 sm:h-12 px-4 sm:px-5 rounded-lg border border-light-border-strong dark:border-dark-border-strong bg-light-surface dark:bg-dark-surface hover:bg-light-elevated dark:hover:bg-dark-elevated text-ink-primary dark:text-ink-dark-primary font-medium text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
                 >
                   Resume
                   <ChevronDownIcon
@@ -172,7 +175,7 @@ export default function Hero() {
             </div>
 
             {/* Quiet Social Links */}
-            <div className="flex flex-wrap items-center gap-5 mt-4">
+            <div className="order-6 lg:order-none flex flex-wrap items-center justify-center gap-6 lg:justify-start lg:gap-5 mt-1 lg:mt-4">
               {socialLinks.map(({ id, href, label, external, Icon, activeClass, interactionClass }) => (
                 <a
                   key={id}
@@ -194,7 +197,7 @@ export default function Hero() {
           </div>
 
           {/* Right: Interactive Vintage CRT Television */}
-          <div className="lg:col-span-7">
+          <div className="order-4 lg:order-none lg:col-span-7 w-full max-w-[300px] sm:max-w-[360px] mx-auto my-2 lg:max-w-none lg:my-0">
             <RetroCRT prefersReducedMotion={prefersReducedMotion} />
           </div>
         </div>
