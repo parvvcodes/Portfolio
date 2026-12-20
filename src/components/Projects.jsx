@@ -280,7 +280,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="w-full py-12 sm:py-16 lg:py-24 border-t border-light-border dark:border-dark-border"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E]"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
