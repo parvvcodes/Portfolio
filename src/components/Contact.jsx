@@ -32,7 +32,7 @@ export default function Contact() {
             Get in touch
           </h2>
           <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary mt-2 max-w-[36rem]">
-            Open to software engineering and machine learning internship opportunities
+            Seeking data analyst, data science, and data engineering internships
           </p>
         </div>
 
@@ -53,18 +53,19 @@ export default function Contact() {
               </div>
             </div>
 
-            <div className="p-4 sm:p-5 flex items-start gap-3">
-              <PhoneIcon className="w-4 h-4 mt-2.5 sm:mt-0.5 shrink-0 text-ink-muted dark:text-ink-dark-muted" />
-              <div>
+            <a
+              href="tel:+919426245623"
+              className="group p-4 sm:p-5 flex items-start gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-emerald-600 dark:focus-visible:ring-emerald-500"
+            >
+              <PhoneIcon className="w-4 h-4 mt-2.5 sm:mt-0.5 shrink-0 text-ink-muted dark:text-ink-dark-muted transition-colors duration-200 ease-craft group-hover:text-emerald-600 dark:group-hover:text-emerald-500" />
+              <div className="min-w-0">
                 <p className="text-xs font-mono text-ink-muted dark:text-ink-dark-muted">Phone</p>
-                <a
-                  href="tel:+919426245623"
-                  className="min-h-[44px] sm:min-h-0 sm:mt-1 inline-flex items-center text-sm font-mono tabular-nums text-ink-primary dark:text-ink-dark-primary hover:text-accent dark:hover:text-accent-dark transition-colors"
-                >
-                  +91 94262 45623
-                </a>
+                <span className="min-h-[44px] sm:min-h-0 sm:mt-1 inline-flex items-center gap-1 text-sm font-mono tabular-nums text-ink-primary dark:text-ink-dark-primary">
+                  <span>+91 94262 45623</span>
+                  <ArrowUpRightIcon className="w-3.5 h-3.5 shrink-0 opacity-0 group-hover:opacity-100 transition-opacity duration-200 ease-craft" />
+                </span>
               </div>
-            </div>
+            </a>
 
             <div className="p-4 sm:p-5 flex items-start gap-3">
               <MapPinIcon className="w-4 h-4 mt-0.5 shrink-0 text-ink-muted dark:text-ink-dark-muted" />

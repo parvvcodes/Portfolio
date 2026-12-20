@@ -3,25 +3,25 @@ import { GitHubIcon, LinkedInIcon, MailIcon, GlobeIcon, MapPinIcon } from './Ico
 
 const education = [
   {
-    degree: 'BTech in Computer Science and Engineering',
+    degree: 'B.Tech in Computer Science & Engineering',
     institution: 'LJ Institute of Engineering and Technology',
     period: '2024 – 2028',
     result: 'SPI: 8.04 / 10.0',
-    note: 'Up to 4th semester',
+    note: 'Cumulative through Semester 4',
     current: true,
   },
   {
-    degree: 'Class 12 - GSEB',
+    degree: 'Higher Secondary Certificate (Class XII — GSEB)',
     institution: 'Navkar Public School',
     period: '2024',
-    result: 'Grade B2',
+    result: 'Grade: B2',
     current: false,
   },
   {
-    degree: 'Class 10 - GSEB',
+    degree: 'Secondary School Certificate (Class X — GSEB)',
     institution: 'Nirman High School',
     period: '2022',
-    result: 'Grade B1',
+    result: 'Grade: B1',
     current: false,
   },
 ];
@@ -41,7 +41,7 @@ export default function AboutMe() {
             01 / About
           </p>
           <h2 className="text-2xl sm:text-3xl font-medium tracking-[-0.02em] text-ink-primary dark:text-ink-dark-primary">
-            Background and education
+            Background &amp; Education
           </h2>
         </div>
 
@@ -63,12 +63,12 @@ export default function AboutMe() {
             <div className="p-4 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-3 w-full max-w-[320px] mx-auto lg:mx-0 lg:max-w-[280px]">
               <div className="flex items-center gap-2.5 text-sm text-ink-secondary dark:text-ink-dark-secondary">
                 <MapPinIcon className="w-4 h-4 shrink-0 text-ink-muted dark:text-ink-dark-muted" />
-                <span>Ahmedabad, Gujarat</span>
+                <span>Ahmedabad, Gujarat, India</span>
               </div>
 
               <div className="flex items-start gap-2.5 text-sm text-ink-secondary dark:text-ink-dark-secondary">
                 <GlobeIcon className="w-4 h-4 shrink-0 mt-0.5 text-ink-muted dark:text-ink-dark-muted" />
-                <span>{languages.join(', ')}</span>
+                <span>Languages: {languages.join(', ')}</span>
               </div>
 
               <div className="pt-2 border-t border-light-border dark:border-dark-border flex items-center gap-2.5">
@@ -105,10 +105,10 @@ export default function AboutMe() {
           <div className="lg:col-span-8 space-y-6">
             <div className="space-y-3">
               <h3 className="text-lg sm:text-xl font-medium text-ink-primary dark:text-ink-dark-primary">
-                Computer Science student focused on practical software and applied ML
+                Computer Science student building practical software and applied ML
               </h3>
               <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary leading-relaxed max-w-[40rem]">
-                I enjoy turning messy datasets and repository histories into clear, usable tools. Across my coursework, internship, and personal projects, I have worked on end-to-end machine learning pipelines in Python, REST APIs with FastAPI, and responsive interfaces in React.
+                I specialize in transforming complex datasets and repository histories into clear, practical software. Through my coursework, internships, and personal projects, I have built end-to-end machine learning pipelines in Python, RESTful APIs with FastAPI, and responsive web interfaces in React.
               </p>
             </div>
 

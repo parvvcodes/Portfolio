@@ -22,6 +22,14 @@ export default function Footer() {
             LinkedIn
           </a>
           <a
+            href="https://x.com/parv_shah25853?s=11"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#000000] dark:hover:text-[#FFFFFF] transition-colors duration-200"
+          >
+            Twitter
+          </a>
+          <a
             href="mailto:shahparv100@gmail.com"
             className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-[#EA4335] transition-colors duration-200"
           >

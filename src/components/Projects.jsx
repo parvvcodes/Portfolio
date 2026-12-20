@@ -293,7 +293,7 @@ export default function Projects() {
               Featured work
             </h2>
             <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary mt-2 max-w-[36rem]">
-              Full-stack engineering and data tooling projects — select any card for architecture details and demo walkthroughs
+              Full-stack applications and data tools — select any project for architecture details and walkthroughs
             </p>
           </div>
           <span className="text-xs font-mono tabular-nums text-ink-muted dark:text-ink-dark-muted shrink-0">
