@@ -7,27 +7,20 @@ import {
   DownloadIcon,
   GitHubIcon,
   LinkedInIcon,
+  XIcon,
   MailIcon,
 } from './Icons.jsx';
 
-function XIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
-    </svg>
-  );
-}
-
 const socialLinks = [
   {
-    id: 'x',
-    href: 'https://x.com/parv_shah25853?s=11',
-    label: 'X Profile',
+    id: 'github',
+    href: 'https://github.com/parvvcodes',
+    label: 'GitHub Profile',
     external: true,
-    Icon: XIcon,
-    activeClass: 'text-[#000000] dark:text-[#FFFFFF]',
+    Icon: GitHubIcon,
+    activeClass: 'text-[#181717] dark:text-[#FFFFFF]',
     interactionClass:
-      'hover:text-[#000000] dark:hover:text-[#FFFFFF] active:text-[#000000] dark:active:text-[#FFFFFF] focus:text-[#000000] dark:focus:text-[#FFFFFF]',
+      'hover:text-[#181717] dark:hover:text-[#FFFFFF] active:text-[#181717] dark:active:text-[#FFFFFF] focus:text-[#181717] dark:focus:text-[#FFFFFF]',
   },
   {
     id: 'linkedin',
@@ -40,14 +33,14 @@ const socialLinks = [
       'hover:text-[#0A66C2] dark:hover:text-[#0A66C2] active:text-[#0A66C2] dark:active:text-[#0A66C2] focus:text-[#0A66C2] dark:focus:text-[#0A66C2]',
   },
   {
-    id: 'github',
-    href: 'https://github.com/parvvcodes',
-    label: 'GitHub Profile',
+    id: 'x',
+    href: 'https://x.com/parv_shah25853?s=11',
+    label: 'X Profile',
     external: true,
-    Icon: GitHubIcon,
-    activeClass: 'text-[#181717] dark:text-[#FFFFFF]',
+    Icon: XIcon,
+    activeClass: 'text-[#000000] dark:text-[#FFFFFF]',
     interactionClass:
-      'hover:text-[#181717] dark:hover:text-[#FFFFFF] active:text-[#181717] dark:active:text-[#FFFFFF] focus:text-[#181717] dark:focus:text-[#FFFFFF]',
+      'hover:text-[#000000] dark:hover:text-[#FFFFFF] active:text-[#000000] dark:active:text-[#FFFFFF] focus:text-[#000000] dark:focus:text-[#FFFFFF]',
   },
   {
     id: 'email',

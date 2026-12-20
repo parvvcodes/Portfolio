@@ -13,6 +13,7 @@ import {
   CloseIcon,
   GitHubIcon,
   LinkedInIcon,
+  XIcon,
 } from './Icons.jsx';
 
 function BrandLogo({ className = 'w-8 h-8' }) {
@@ -381,6 +382,15 @@ export default function Navbar() {
               className="group w-11 h-11 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated transition-colors duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
             >
               <LinkedInIcon className="w-4 h-4 transition-colors duration-200 ease-craft group-hover:text-[#0A66C2] group-focus-visible:text-[#0A66C2]" />
+            </a>
+            <a
+              href="https://x.com/parv_shah25853?s=11"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="X Profile"
+              className="group w-11 h-11 rounded-lg border border-light-border dark:border-dark-border bg-light-bg dark:bg-dark-bg text-ink-secondary dark:text-ink-dark-secondary hover:bg-light-elevated dark:hover:bg-dark-elevated transition-colors duration-200 flex items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+            >
+              <XIcon className="w-4 h-4 transition-colors duration-200 ease-craft group-hover:text-[#000000] dark:group-hover:text-[#FFFFFF] group-focus-visible:text-[#000000] dark:group-focus-visible:text-[#FFFFFF]" />
             </a>
             <a
               href="mailto:shahparv100@gmail.com"
