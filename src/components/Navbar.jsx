@@ -53,7 +53,7 @@ function BrandLogo({ className = 'w-8 h-8' }) {
 const navItems = [
   { id: 'hero', label: 'Home', icon: <HomeIcon className="w-4 h-4" /> },
   { id: 'about', label: 'About', icon: <UserIcon className="w-4 h-4" /> },
-  { id: 'tech', label: 'Skills', icon: <LayersIcon className="w-4 h-4" /> },
+  { id: 'skills', label: 'Skills', icon: <LayersIcon className="w-4 h-4" /> },
   { id: 'projects', label: 'Projects', icon: <CodeIcon className="w-4 h-4" /> },
   { id: 'experience', label: 'Experience', icon: <BriefcaseIcon className="w-4 h-4" /> },
   { id: 'contact', label: 'Contact', icon: <MailIcon className="w-4 h-4" /> },
@@ -103,7 +103,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ['hero', 'about', 'tech', 'projects', 'experience', 'contact'];
+      const sections = ['hero', 'about', 'skills', 'projects', 'experience', 'contact'];
       const current = sections.find((section) => {
         const element = document.getElementById(section);
         if (element) {

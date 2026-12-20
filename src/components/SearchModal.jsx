@@ -270,12 +270,21 @@ export default function SearchModal({ isOpen, onClose }) {
         keywords: 'home hero retro crt top intro parv shah',
       },
       {
+        key: 'section-skills',
+        group: 'Jump to Section',
+        action: 'scroll',
+        targetId: 'skills',
+        title: 'Technical Skills',
+        icon: <LayersIcon className="w-4 h-4" />,
+        keywords: 'skills tech stack python sql react fastapi pandas numpy',
+      },
+      {
         key: 'section-projects',
         group: 'Jump to Section',
         action: 'scroll',
         targetId: 'projects',
         title: 'Featured Projects',
-        icon: <LayersIcon className="w-4 h-4" />,
+        icon: <CodeIcon className="w-4 h-4" />,
         keywords: 'featured projects work portfolio showcase',
       },
       {
