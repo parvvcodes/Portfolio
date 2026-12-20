@@ -97,10 +97,10 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="w-full min-h-[calc(100svh-4rem)] flex items-center py-6 sm:py-12 lg:min-h-[calc(100vh-4rem)] lg:py-16"
+      className="hero-screen-fit w-full flex items-center pt-4 pb-14 sm:pt-10 sm:pb-16 lg:min-h-[calc(100vh-4rem)] lg:py-16"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 hero-enter">
-        <div className="flex flex-col items-center text-center gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:text-left">
+        <div className="flex flex-col items-center text-center gap-3 sm:gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:text-left">
           {/* Left: Identity, Value Proposition, Actions */}
           <div className="contents lg:block lg:col-span-5">
             <div className="order-1 lg:order-none inline-flex items-center justify-center lg:justify-start gap-2 text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary lg:mb-6">
@@ -175,7 +175,7 @@ export default function Hero() {
             </div>
 
             {/* Quiet Social Links */}
-            <div className="order-6 lg:order-none flex flex-wrap items-center justify-center gap-6 lg:justify-start lg:gap-5 mt-1 lg:mt-4">
+            <div className="order-6 lg:order-none flex flex-wrap items-center justify-center gap-6 lg:justify-start lg:gap-5 sm:mt-1 lg:mt-4">
               {socialLinks.map(({ id, href, label, external, Icon, activeClass, interactionClass }) => (
                 <a
                   key={id}
@@ -184,7 +184,7 @@ export default function Hero() {
                   rel={external ? 'noopener noreferrer' : undefined}
                   aria-label={label}
                   onClick={() => setActiveSocial(id)}
-                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center justify-center transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
+                  className={`min-h-[40px] sm:min-h-[44px] lg:min-h-0 inline-flex items-center justify-center transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
                     activeSocial === id
                       ? activeClass
                       : `text-ink-secondary dark:text-ink-dark-secondary ${interactionClass}`
@@ -197,7 +197,7 @@ export default function Hero() {
           </div>
 
           {/* Right: Interactive Vintage CRT Television */}
-          <div className="order-4 lg:order-none lg:col-span-7 w-full max-w-[300px] sm:max-w-[360px] mx-auto my-2 lg:max-w-none lg:my-0">
+          <div className="order-4 lg:order-none lg:col-span-7 w-full max-w-[270px] sm:max-w-[360px] mx-auto my-1 sm:my-2 lg:max-w-none lg:my-0">
             <RetroCRT prefersReducedMotion={prefersReducedMotion} />
           </div>
         </div>
