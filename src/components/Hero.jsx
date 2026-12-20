@@ -10,8 +10,60 @@ import {
   MailIcon,
 } from './Icons.jsx';
 
+function XIcon({ className = 'w-4 h-4' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
+
+const socialLinks = [
+  {
+    id: 'x',
+    href: 'https://x.com/parv_shah25853?s=11',
+    label: 'X Profile',
+    external: true,
+    Icon: XIcon,
+    activeClass: 'text-[#000000] dark:text-[#FFFFFF]',
+    interactionClass:
+      'hover:text-[#000000] dark:hover:text-[#FFFFFF] active:text-[#000000] dark:active:text-[#FFFFFF] focus:text-[#000000] dark:focus:text-[#FFFFFF]',
+  },
+  {
+    id: 'linkedin',
+    href: 'https://www.linkedin.com/in/parv-shah-778872305/',
+    label: 'LinkedIn Profile',
+    external: true,
+    Icon: LinkedInIcon,
+    activeClass: 'text-[#0A66C2]',
+    interactionClass:
+      'hover:text-[#0A66C2] dark:hover:text-[#0A66C2] active:text-[#0A66C2] dark:active:text-[#0A66C2] focus:text-[#0A66C2] dark:focus:text-[#0A66C2]',
+  },
+  {
+    id: 'github',
+    href: 'https://github.com/parvvcodes',
+    label: 'GitHub Profile',
+    external: true,
+    Icon: GitHubIcon,
+    activeClass: 'text-[#181717] dark:text-[#FFFFFF]',
+    interactionClass:
+      'hover:text-[#181717] dark:hover:text-[#FFFFFF] active:text-[#181717] dark:active:text-[#FFFFFF] focus:text-[#181717] dark:focus:text-[#FFFFFF]',
+  },
+  {
+    id: 'email',
+    href: 'mailto:shahparv100@gmail.com',
+    label: 'Email Parv Shah',
+    external: false,
+    Icon: MailIcon,
+    activeClass: 'text-[#EA4335]',
+    interactionClass:
+      'hover:text-[#EA4335] dark:hover:text-[#EA4335] active:text-[#EA4335] dark:active:text-[#EA4335] focus:text-[#EA4335] dark:focus:text-[#EA4335]',
+  },
+];
+
 export default function Hero() {
   const [resumeOpen, setResumeOpen] = useState(false);
+  const [activeSocial, setActiveSocial] = useState(null);
   const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
     if (typeof window === 'undefined' || !window.matchMedia) return false;
     return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -127,41 +179,24 @@ export default function Hero() {
             </div>
 
             {/* Quiet Social Links */}
-            <div className="flex flex-wrap items-center gap-3 sm:gap-4 mt-6 sm:mt-8 pt-5 sm:pt-6 border-t border-light-border dark:border-dark-border">
-              <a
-                href="https://github.com/parvvcodes"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="GitHub Profile"
-                className="group min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-sm text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
-              >
-                <GitHubIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover:text-[#181717] dark:group-hover:text-[#FFFFFF] group-focus-visible:text-[#181717] dark:group-focus-visible:text-[#FFFFFF]" />
-                <span>GitHub</span>
-              </a>
-              <span className="text-light-border-strong dark:text-dark-border-strong" aria-hidden="true">
-                /
-              </span>
-              <a
-                href="https://www.linkedin.com/in/parv-shah-778872305/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn Profile"
-                className="group min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-sm text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
-              >
-                <LinkedInIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover:text-[#0A66C2]" />
-                <span>LinkedIn</span>
-              </a>
-              <span className="text-light-border-strong dark:text-dark-border-strong" aria-hidden="true">
-                /
-              </span>
-              <a
-                href="mailto:shahparv100@gmail.com"
-                aria-label="Email Parv Shah"
-                className="group min-h-[44px] sm:min-h-0 inline-flex items-center gap-2 text-sm text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
-              >
-                <MailIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover:text-[#EA4335] group-focus-visible:text-[#EA4335]" />
-                <span>Email</span>
-              </a>
+            <div className="flex flex-wrap items-center gap-5 mt-4">
+              {socialLinks.map(({ id, href, label, external, Icon, activeClass, interactionClass }) => (
+                <a
+                  key={id}
+                  href={href}
+                  target={external ? '_blank' : undefined}
+                  rel={external ? 'noopener noreferrer' : undefined}
+                  aria-label={label}
+                  onClick={() => setActiveSocial(id)}
+                  className={`min-h-[44px] sm:min-h-0 inline-flex items-center justify-center transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
+                    activeSocial === id
+                      ? activeClass
+                      : `text-ink-secondary dark:text-ink-dark-secondary ${interactionClass}`
+                  }`}
+                >
+                  <Icon className="w-[18px] h-[18px] shrink-0" />
+                </a>
+              ))}
             </div>
           </div>
 
