@@ -52,7 +52,7 @@ export default function AboutMe() {
               <div className="rounded-xl overflow-hidden aspect-square bg-light-elevated dark:bg-dark-elevated">
                 <img
                   src={profilePic}
-                  alt="Parv Shah"
+                  alt="Portrait of Parv Shah"
                   loading="lazy"
                   decoding="async"
                   className="w-full h-full object-cover"

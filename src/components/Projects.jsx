@@ -26,6 +26,7 @@ export const projects = [
     github: 'https://github.com/parvvcodes/RepoLens',
     video: 'https://drive.google.com/file/d/1aSdpGYktbHd1W1OKkJOQ-o5WhjoDVb1m/preview',
     image: './projects/repolens.jpg',
+    imageAlt: 'RepoLens dashboard showing Git repository health and bug hotspot analytics',
   },
   {
     title: 'CSV DataLens - CSV Analytics Dashboard',
@@ -44,6 +45,7 @@ export const projects = [
     github: 'https://github.com/parvvcodes/csv-datalens',
     video: 'https://drive.google.com/file/d/14MpC9Yx4vQOMjrwFLI42NxiXq_1NO1dZ/preview',
     image: './projects/csvdatalens.jpg',
+    imageAlt: 'CSV DataLens Streamlit dashboard displaying dataset statistics and Plotly charts',
   },
 ];
 
@@ -72,7 +74,7 @@ function ProjectCard({ project, index, onOpenModal }) {
       <div className="lg:col-span-5 rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10] lg:aspect-auto lg:min-h-[240px]">
         <img
           src={project.image}
-          alt={project.title}
+          alt={project.imageAlt}
           loading="lazy"
           decoding="async"
           className="w-full h-full object-cover"
@@ -337,7 +339,7 @@ export default function Projects() {
                   <div className="rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10]">
                     <img
                       src={project.image}
-                      alt={project.title}
+                      alt={project.imageAlt}
                       loading="lazy"
                       decoding="async"
                       className="w-full h-full object-cover"

@@ -29,7 +29,7 @@ const PICTURE_PRESETS = [
 ];
 
 // Procedural 60fps retro CRT channel renderer (CH 01 Vice Sunset, CH 02 Think·Build·Evolve, CH 04 Static)
-function CRTScreenCanvas({ channelType, isOn, isStaticFlash, isVisible }) {
+function CRTScreenCanvas({ channelType, isOn, isStaticFlash, isVisible, ariaLabel }) {
   const canvasRef = useRef(null);
 
   useEffect(() => {
@@ -973,7 +973,7 @@ function CRTScreenCanvas({ channelType, isOn, isStaticFlash, isVisible }) {
     };
   }, [channelType, isOn, isStaticFlash, isVisible]);
 
-  return <canvas ref={canvasRef} className="w-full h-full block" aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="w-full h-full block" role="img" aria-label={ariaLabel} />;
 }
 
 const DIAL_LABELS = ['0', '11', '10', '9', '', '7', '', '5', '', '3', '', '1'];
@@ -1164,7 +1164,12 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
   );
 
   return (
-    <div ref={containerRef} className="relative w-full select-none">
+    <div
+      ref={containerRef}
+      role="region"
+      aria-label="Interactive vintage CRT television"
+      className="relative w-full select-none"
+    >
       {/* Hidden SVG ClipPath for Barrel-Curved Glass Screen */}
       <svg width="0" height="0" className="absolute pointer-events-none" aria-hidden="true">
         <defs>
@@ -1231,7 +1236,7 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
                 loop
                 muted
                 playsInline
-                aria-label="Waterfall forest scene on CRT channel 2"
+                aria-label="Waterfall forest scene on CRT channel 03"
                 className="w-full h-full object-cover"
               />
             ) : (
@@ -1240,6 +1245,11 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
                 isOn={isOn}
                 isStaticFlash={isStaticFlash}
                 isVisible={isVisible}
+                ariaLabel={
+                  isOn
+                    ? `Retro CRT screen displaying ${currentChannel.id}: ${currentChannel.name}`
+                    : 'Retro CRT screen powered off'
+                }
               />
             )}
           </div>
