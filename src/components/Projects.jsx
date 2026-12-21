@@ -68,7 +68,7 @@ function ProjectCard({ project, index, onOpenModal }) {
       tabIndex={0}
       role="button"
       aria-label={`Open details for ${project.title}`}
-      className="group p-2 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors duration-150 ease-craft cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+      className="group p-2 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors duration-150 ease-craft cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
     >
       {/* Preview Frame */}
       <div className="lg:col-span-5 rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10] lg:aspect-auto lg:min-h-[240px]">
@@ -106,7 +106,7 @@ function ProjectCard({ project, index, onOpenModal }) {
             {project.tech.map((tech) => (
               <span
                 key={tech}
-                className="px-2.5 py-1 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+                className="px-2.5 py-1 rounded bg-light-bg/50 dark:bg-black/20 border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-zinc-200"
               >
                 {tech}
               </span>
@@ -282,7 +282,7 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E]"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E] bg-transparent"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
@@ -335,7 +335,7 @@ export default function Projects() {
                   setModalIsOpen(true);
                 }}
               >
-                <div className="p-2 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border h-full flex flex-col">
+                <div className="p-2 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border h-full flex flex-col">
                   <div className="rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10]">
                     <img
                       src={project.image}
@@ -361,13 +361,13 @@ export default function Projects() {
                       {project.tech.slice(0, 3).map((tech) => (
                         <span
                           key={tech}
-                          className="px-2 py-0.5 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+                          className="px-2 py-0.5 rounded bg-light-bg/50 dark:bg-black/20 border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-zinc-200"
                         >
                           {tech}
                         </span>
                       ))}
                       {project.tech.length > 3 && (
-                        <span className="px-2 py-0.5 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-muted dark:text-ink-dark-muted tabular-nums">
+                        <span className="px-2 py-0.5 rounded bg-light-bg/50 dark:bg-black/20 border border-light-border dark:border-dark-border text-xs font-mono text-ink-muted dark:text-zinc-300 tabular-nums">
                           +{project.tech.length - 3}
                         </span>
                       )}
@@ -422,11 +422,10 @@ export default function Projects() {
                   className="shrink-0 p-2 min-h-[44px] min-w-[32px] flex items-center justify-center rounded-full focus:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
                 >
                   <span
-                    className={`block h-1.5 rounded-full transition-all duration-200 ease-craft ${
-                      isActive
-                        ? 'w-5 bg-accent dark:bg-accent-dark'
-                        : 'w-1.5 bg-light-border-strong dark:bg-dark-border-strong'
-                    }`}
+                    className={`block h-1.5 rounded-full transition-all duration-200 ease-craft ${isActive
+                      ? 'w-5 bg-accent dark:bg-accent-dark'
+                      : 'w-1.5 bg-light-border-strong dark:bg-dark-border-strong'
+                      }`}
                   />
                 </button>
               );

@@ -27,7 +27,7 @@ export default function Experience() {
   return (
     <section
       id="experience"
-      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E]"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E] bg-transparent"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
@@ -47,17 +47,17 @@ export default function Experience() {
           {experiences.map((exp, idx) => (
             <article
               key={idx}
-              className="p-4 sm:p-6 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border grid grid-cols-1 md:grid-cols-12 gap-6"
+              className="p-4 sm:p-6 rounded-xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border grid grid-cols-1 md:grid-cols-12 gap-6"
             >
               {/* Left Meta Column */}
               <div className="md:col-span-4 space-y-2">
-                <h3 className="text-base font-medium text-ink-primary dark:text-ink-dark-primary">
+                <h3 className="text-base font-medium text-ink-primary dark:text-white">
                   {exp.company}
                 </h3>
-                <p className="text-xs font-mono tabular-nums text-ink-secondary dark:text-ink-dark-secondary">
+                <p className="text-xs font-mono tabular-nums text-ink-secondary dark:text-zinc-200">
                   {exp.duration}
                 </p>
-                <p className="text-xs text-ink-muted dark:text-ink-dark-muted flex items-center gap-1.5 pt-0.5">
+                <p className="text-xs text-ink-muted dark:text-zinc-300 flex items-center gap-1.5 pt-0.5">
                   <MapPinIcon className="w-4 h-4 shrink-0" />
                   <span>{exp.location}</span>
                 </p>
@@ -65,11 +65,11 @@ export default function Experience() {
 
               {/* Right Details Column */}
               <div className="md:col-span-8 space-y-4">
-                <h4 className="text-lg font-medium text-ink-primary dark:text-ink-dark-primary">
+                <h4 className="text-lg font-medium text-ink-primary dark:text-white">
                   {exp.role}
                 </h4>
 
-                <ul className="space-y-2.5 text-sm text-ink-secondary dark:text-ink-dark-secondary leading-relaxed">
+                <ul className="space-y-2.5 text-sm text-ink-secondary dark:text-zinc-200 leading-relaxed">
                   {exp.highlights.map((item, i) => (
                     <li key={i} className="flex items-start gap-3">
                       <span
@@ -85,7 +85,7 @@ export default function Experience() {
                   {exp.skills.map((skill) => (
                     <span
                       key={skill}
-                      className="px-2.5 py-1 rounded bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-ink-dark-secondary"
+                      className="px-2.5 py-1 rounded bg-light-bg/50 dark:bg-black/20 border border-light-border dark:border-dark-border text-xs font-mono text-ink-secondary dark:text-zinc-200"
                     >
                       {skill}
                     </span>

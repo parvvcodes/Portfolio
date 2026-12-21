@@ -97,7 +97,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="hero-screen-fit w-full flex flex-col justify-center pt-4 pb-36 sm:pt-8 sm:pb-32 lg:flex-row lg:items-center lg:min-h-[calc(100vh-4rem)] lg:py-16"
+      className="hero-screen-fit w-full flex flex-col justify-center pt-4 pb-36 sm:pt-8 sm:pb-32 lg:flex-row lg:items-center lg:min-h-[calc(100vh-4rem)] lg:py-16 bg-transparent"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 hero-enter">
         <div className="flex flex-col items-center text-center gap-3 sm:gap-4 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center lg:text-left">
@@ -135,7 +135,7 @@ export default function Hero() {
                   onClick={() => setResumeOpen((prev) => !prev)}
                   aria-expanded={resumeOpen}
                   aria-haspopup="true"
-                  className="h-11 sm:h-12 px-4 sm:px-5 rounded-lg border border-light-border-strong dark:border-dark-border-strong bg-light-surface dark:bg-dark-surface hover:bg-light-elevated dark:hover:bg-dark-elevated text-ink-primary dark:text-ink-dark-primary font-medium text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+                  className="h-11 sm:h-12 px-4 sm:px-5 rounded-lg border border-light-border-strong dark:border-dark-border-strong bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] hover:bg-light-elevated dark:hover:bg-black/40 text-ink-primary dark:text-ink-dark-primary font-medium text-sm sm:text-[15px] inline-flex items-center justify-center gap-2 whitespace-nowrap transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
                 >
                   Resume
                   <ChevronDownIcon

@@ -65,21 +65,22 @@ function XSocialIcon({ className = 'w-4 h-4' }) {
   );
 }
 
-function matchesQuery(text, query) {
+function matchesQuery(primaryText, fullText, query) {
   const q = query.trim().toLowerCase();
   if (!q) return true;
 
-  const haystack = text.toLowerCase();
+  const fullHaystack = fullText.toLowerCase();
   const tokens = q.split(/\s+/).filter(Boolean);
-  if (tokens.every((token) => haystack.includes(token))) {
+  if (tokens.every((token) => fullHaystack.includes(token))) {
     return true;
   }
 
-  // Fuzzy ordered character subsequence fallback across compact query
+  // Fuzzy ordered character subsequence fallback only against primary display text
+  const primaryHaystack = primaryText.toLowerCase();
   const compactQuery = q.replace(/\s+/g, '');
   let qi = 0;
-  for (let i = 0; i < haystack.length && qi < compactQuery.length; i += 1) {
-    if (haystack[i] === compactQuery[qi]) {
+  for (let i = 0; i < primaryHaystack.length && qi < compactQuery.length; i += 1) {
+    if (primaryHaystack[i] === compactQuery[qi]) {
       qi += 1;
     }
   }
@@ -371,7 +372,11 @@ export default function SearchModal({ isOpen, onClose }) {
     const q = query.trim();
     if (!q) return allItems;
     return allItems.filter((item) =>
-      matchesQuery(`${item.title} ${item.subtitle ?? ''} ${item.handle ?? ''} ${item.keywords}`, q)
+      matchesQuery(
+        `${item.title} ${item.handle ?? ''}`,
+        `${item.title} ${item.subtitle ?? ''} ${item.handle ?? ''} ${item.keywords}`,
+        q
+      )
     );
   }, [allItems, query]);
 
@@ -539,12 +544,12 @@ export default function SearchModal({ isOpen, onClose }) {
 
         {/* Center Title & Optional Subtitle / Handle */}
         <div className="min-w-0 flex-1">
-          <div className="flex items-center gap-2 min-w-0">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:gap-2 min-w-0">
             <span className="text-sm font-medium text-ink-primary dark:text-ink-dark-primary truncate">
               {entry.title}
             </span>
             {entry.handle && (
-              <span className="hidden sm:inline text-xs font-mono text-ink-muted dark:text-ink-dark-muted truncate">
+              <span className="text-[11px] sm:text-xs font-mono text-ink-muted dark:text-ink-dark-muted truncate">
                 {entry.handle}
               </span>
             )}
@@ -552,11 +557,6 @@ export default function SearchModal({ isOpen, onClose }) {
           {entry.subtitle && (
             <p className="text-xs text-ink-secondary dark:text-ink-dark-secondary truncate mt-0.5">
               {entry.subtitle}
-            </p>
-          )}
-          {entry.handle && (
-            <p className="sm:hidden text-[11px] font-mono text-ink-muted dark:text-ink-dark-muted truncate mt-0.5">
-              {entry.handle}
             </p>
           )}
           {isCopyRow && !copiedEmail && (
@@ -616,7 +616,7 @@ export default function SearchModal({ isOpen, onClose }) {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Type a command, project, section, or link..."
+            placeholder="Search commands, projects, links..."
             aria-label="Search sections and projects"
             className="w-full min-w-0 bg-transparent text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-ink-dark-muted focus:outline-none"
           />

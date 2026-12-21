@@ -61,7 +61,7 @@ function SkillPill({ skill }) {
   const SqlIcon = skill.icon;
 
   return (
-    <div className="px-2.5 py-1.5 text-xs md:px-3 md:py-1.5 md:text-sm rounded-lg bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
+    <div className="px-2.5 py-1.5 text-xs md:px-3 md:py-1.5 md:text-sm rounded-lg bg-light-bg/50 dark:bg-black/20 border border-light-border dark:border-dark-border inline-flex items-center gap-2 shrink-0 whitespace-nowrap">
       {SqlIcon ? (
         <SqlIcon className="w-4 h-4 shrink-0 text-[#0284C7] dark:text-[#38BDF8]" />
       ) : (
@@ -91,7 +91,7 @@ function CategoryCardGroup({ hidden = false }) {
       {categoryEntries.map(([category, skills]) => (
         <div
           key={category}
-          className="w-max shrink-0 p-4 md:p-5 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 flex flex-col"
+          className="w-max shrink-0 p-4 md:p-5 rounded-xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors duration-200 flex flex-col"
         >
           <div className="flex items-center justify-between gap-6 pb-3 mb-3.5 border-b border-light-border dark:border-dark-border">
             <h3 className="text-sm font-medium text-ink-primary dark:text-ink-dark-primary whitespace-nowrap">
@@ -117,7 +117,7 @@ export default function TechStack() {
   return (
     <section
       id="skills"
-      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E] overflow-x-hidden"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E] bg-transparent overflow-x-hidden"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}

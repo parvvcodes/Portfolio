@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import SplashCursor from './components/SplashCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutMe from './components/AboutMe';
@@ -21,19 +22,40 @@ function App() {
   }, []);
 
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-light-bg dark:bg-dark-bg text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 ease-craft">
-      <Navbar />
-      <main className="pt-16">
-        <Hero />
-        <AboutMe />
-        <TechStack />
-        <Projects />
-        <Experience />
-        <Contact />
-      </main>
-      <Footer />
-      <CookieConsent />
-      <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-light-bg dark:bg-dark-bg text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 ease-craft">
+      <SplashCursor
+        colors={['#72B595', '#4B8269', '#1D352A']}
+        rainbow={false}
+        colorSpeed={0.6}
+        intensity={0.5}
+        size={0.8}
+        force={0.65}
+        swirl={2.5}
+        trail={0.75}
+        momentum={0.9}
+        shading={0.45}
+        glow={0.2}
+        quality="medium"
+        clickSplash={true}
+        intro={true}
+        contained={false}
+        theme="dark"
+        zIndex={0}
+      />
+      <div className="relative z-10">
+        <Navbar />
+        <main className="pt-16 bg-transparent">
+          <Hero />
+          <AboutMe />
+          <TechStack />
+          <Projects />
+          <Experience />
+          <Contact />
+        </main>
+        <Footer />
+        <CookieConsent />
+        <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+      </div>
     </div>
   );
 }

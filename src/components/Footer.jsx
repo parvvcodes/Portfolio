@@ -1,6 +1,6 @@
 export default function Footer() {
   return (
-    <footer className="w-full py-8 border-t-4 border-[#68B98E]">
+    <footer className="w-full py-8 border-t-4 border-[#68B98E] bg-transparent">
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted dark:text-ink-dark-muted">
         <p className="tabular-nums">© 2026 Parv Shah</p>
 

@@ -28,7 +28,7 @@ export default function Testimonials() {
   return (
     <section
       id="testimonials"
-      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E]"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E] bg-transparent"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
@@ -48,7 +48,7 @@ export default function Testimonials() {
           {placeholderTestimonials.map((item) => (
             <figure
               key={item.id}
-              className="p-5 sm:p-6 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border flex flex-col justify-between gap-5"
+              className="p-5 sm:p-6 rounded-xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border flex flex-col justify-between gap-5"
             >
               <blockquote className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary leading-relaxed">
                 {item.quote}

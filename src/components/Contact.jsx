@@ -82,7 +82,7 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E]"
+      className="w-full py-12 sm:py-16 lg:py-24 border-t-4 border-[#68B98E] bg-transparent"
     >
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
@@ -100,7 +100,7 @@ export default function Contact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Direct Channels */}
-          <div className="lg:col-span-5 rounded-xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border divide-y divide-light-border dark:divide-dark-border">
+          <div className="lg:col-span-5 rounded-xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border divide-y divide-light-border dark:divide-dark-border">
             <div className="group p-4 sm:p-5 flex items-start gap-3">
               <MailIcon className="w-4 h-4 mt-2.5 sm:mt-0.5 shrink-0 text-ink-muted dark:text-ink-dark-muted transition-colors duration-200 ease-craft group-hover:text-[#EA4335]" />
               <div className="min-w-0">
@@ -145,7 +145,7 @@ export default function Contact() {
             <div
               role="status"
               aria-live="polite"
-              className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-light-surface dark:bg-[#080A06] border border-light-border dark:border-zinc-800 space-y-5"
+              className="lg:col-span-7 p-6 sm:p-8 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-zinc-800 space-y-5"
             >
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-mono bg-accent/10 text-accent border border-accent/25 dark:bg-[#C8FF00]/10 dark:text-[#C8FF00] dark:border-[#C8FF00]/30">
                 <CheckIcon className="w-3.5 h-3.5 shrink-0" />
@@ -164,7 +164,7 @@ export default function Contact() {
               </div>
 
               {submittedInfo && (
-                <div className="p-3.5 rounded-xl bg-light-bg dark:bg-[#111410] border border-light-border dark:border-zinc-800/80 text-xs font-mono text-ink-secondary dark:text-zinc-400 space-y-1">
+                <div className="p-3.5 rounded-xl bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-zinc-800/80 text-xs font-mono text-ink-secondary dark:text-zinc-300 space-y-1">
                   <p>
                     <span className="text-ink-muted dark:text-zinc-500">From:</span> {submittedInfo.name} ({submittedInfo.email})
                   </p>
@@ -184,7 +184,7 @@ export default function Contact() {
                 </button>
                 <a
                   href="mailto:shahparv100@gmail.com"
-                  className="h-10 px-4 rounded-lg border border-light-border-strong dark:border-zinc-800 bg-light-bg dark:bg-[#111410] hover:bg-light-elevated dark:hover:bg-zinc-900 text-ink-primary dark:text-zinc-200 text-sm font-medium inline-flex items-center gap-1.5 transition-colors duration-150"
+                  className="h-10 px-4 rounded-lg border border-light-border-strong dark:border-zinc-800 bg-light-bg/60 dark:bg-black/25 hover:bg-light-elevated dark:hover:bg-black/40 text-ink-primary dark:text-zinc-200 text-sm font-medium inline-flex items-center gap-1.5 transition-colors duration-150"
                 >
                   <span>Open mail app again</span>
                   <ArrowUpRightIcon className="w-3.5 h-3.5" />
@@ -195,7 +195,7 @@ export default function Contact() {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-light-surface dark:bg-dark-surface border border-light-border dark:border-dark-border space-y-5"
+              className="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border space-y-5"
             >
               {/* Hidden honeypot field to silently trap automated bots */}
               <div className="sr-only" aria-hidden="true">
@@ -228,7 +228,7 @@ export default function Contact() {
                     onChange={(e) => handleFieldChange('name', e.target.value)}
                     aria-invalid={Boolean(errors.name)}
                     aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                    className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-ink-dark-muted bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
+                    className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
                     required
                   />
                   {errors.name && (
@@ -254,7 +254,7 @@ export default function Contact() {
                     onChange={(e) => handleFieldChange('email', e.target.value)}
                     aria-invalid={Boolean(errors.email)}
                     aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                    className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-ink-dark-muted bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
+                    className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
                     required
                   />
                   {errors.email && (
@@ -281,7 +281,7 @@ export default function Contact() {
                   aria-invalid={Boolean(errors.message)}
                   aria-describedby={errors.message ? 'contact-message-error' : undefined}
                   rows="5"
-                  className="w-full h-32 rounded-lg p-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-ink-dark-muted bg-light-bg dark:bg-dark-bg border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 resize-none"
+                  className="w-full h-32 rounded-lg p-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 resize-none"
                   required
                 />
                 {errors.message && (
