@@ -220,6 +220,7 @@ export default function Projects() {
   const [isVideoPlaying, setIsVideoPlaying] = useState(false);
   const [isVideoMuted, setIsVideoMuted] = useState(false);
   const [isPlayerFullscreen, setIsPlayerFullscreen] = useState(false);
+  const [isFallbackFullscreen, setIsFallbackFullscreen] = useState(false);
   const [videoCurrentTime, setVideoCurrentTime] = useState(0);
   const [videoDuration, setVideoDuration] = useState(0);
   const [videoError, setVideoError] = useState(false);
@@ -231,11 +232,13 @@ export default function Projects() {
   const videoRef = useRef(null);
 
   const isModalOpen = Boolean(modalIsOpen && selectedProject);
+  const isFullscreenActive = isPlayerFullscreen || isFallbackFullscreen;
 
   const resetVideoState = () => {
     setIsVideoPlaying(false);
     setIsVideoMuted(false);
     setIsPlayerFullscreen(false);
+    setIsFallbackFullscreen(false);
     setVideoCurrentTime(0);
     setVideoDuration(0);
     setVideoError(false);
@@ -276,16 +279,56 @@ export default function Projects() {
     setIsVideoMuted(nextMuted);
   };
 
-  const togglePlayerFullscreen = (e) => {
+  const togglePlayerFullscreen = async (e) => {
     e.stopPropagation();
     const containerEl = playerContainerRef.current;
+    const videoEl = videoRef.current;
     if (!containerEl) return;
+
+    if (isFallbackFullscreen) {
+      setIsFallbackFullscreen(false);
+      return;
+    }
+
     const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
     if (fsEl) {
-      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
-    } else {
-      (containerEl.requestFullscreen || containerEl.webkitRequestFullscreen)?.call(containerEl)?.catch?.(() => {});
+      try {
+        await (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+      } catch {
+        // ignore exit error
+      }
+      return;
     }
+
+    if (videoEl?.webkitDisplayingFullscreen) {
+      videoEl.webkitExitFullscreen?.();
+      return;
+    }
+
+    const requestContainerFs =
+      containerEl.requestFullscreen || containerEl.webkitRequestFullscreen;
+    if (typeof requestContainerFs === 'function') {
+      try {
+        const res = requestContainerFs.call(containerEl);
+        if (res && typeof res.then === 'function') {
+          await res;
+        }
+        return;
+      } catch {
+        // Fall through to iOS video fullscreen or CSS fullscreen fallback
+      }
+    }
+
+    if (typeof videoEl?.webkitEnterFullscreen === 'function') {
+      try {
+        videoEl.webkitEnterFullscreen();
+        return;
+      } catch {
+        // Fall through to CSS fullscreen fallback
+      }
+    }
+
+    setIsFallbackFullscreen(true);
   };
 
   const handleVideoSeek = (e) => {
@@ -348,6 +391,7 @@ export default function Projects() {
       const inFullscreen = fsEl === playerContainerRef.current;
       setIsPlayerFullscreen(inFullscreen);
       if (inFullscreen) {
+        setIsFallbackFullscreen(false);
         playerContainerRef.current?.focus({ preventScroll: true });
       }
     };
@@ -358,6 +402,21 @@ export default function Projects() {
       document.removeEventListener('webkitfullscreenchange', syncFullscreen);
     };
   }, []);
+
+  useEffect(() => {
+    const videoEl = videoRef.current;
+    if (!videoEl || !isModalOpen) return undefined;
+
+    const handleBeginFs = () => setIsPlayerFullscreen(true);
+    const handleEndFs = () => setIsPlayerFullscreen(false);
+
+    videoEl.addEventListener('webkitbeginfullscreen', handleBeginFs);
+    videoEl.addEventListener('webkitendfullscreen', handleEndFs);
+    return () => {
+      videoEl.removeEventListener('webkitbeginfullscreen', handleBeginFs);
+      videoEl.removeEventListener('webkitendfullscreen', handleEndFs);
+    };
+  }, [isModalOpen, selectedProject]);
 
   useEffect(() => {
     const handleOpenProject = (e) => {
@@ -616,10 +675,10 @@ export default function Projects() {
               <div
                 ref={playerContainerRef}
                 tabIndex={-1}
-                className={`group/player relative overflow-hidden bg-[#0D100F] cursor-none select-none outline-none ${
-                  isPlayerFullscreen
-                    ? 'w-screen h-screen flex items-center justify-center'
-                    : 'rounded-xl border border-light-border dark:border-dark-border aspect-video'
+                className={`group/player overflow-hidden bg-[#0D100F] cursor-none select-none outline-none ${
+                  isFullscreenActive
+                    ? 'fixed inset-0 z-[2147483640] w-screen h-dvh flex items-center justify-center'
+                    : 'relative rounded-xl border border-light-border dark:border-dark-border aspect-video'
                 }`}
               >
                 <video
@@ -677,9 +736,9 @@ export default function Projects() {
                     {/* Custom Bottom Control Bar */}
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className={`absolute inset-x-0 bottom-0 z-20 px-3 sm:px-4 py-2.5 bg-gradient-to-t from-[#0D100F]/95 via-[#0D100F]/80 to-transparent flex items-center gap-3 transition-opacity duration-200 cursor-none ${
+                      className={`absolute inset-x-0 bottom-0 z-20 px-3 sm:px-4 py-2.5 bg-gradient-to-t from-[#0D100F]/95 via-[#0D100F]/80 to-transparent flex items-center gap-2.5 sm:gap-3 transition-opacity duration-200 cursor-none ${
                         isVideoPlaying
-                          ? 'opacity-0 group-hover/player:opacity-100'
+                          ? 'opacity-100 md:opacity-0 md:group-hover/player:opacity-100 [@media(hover:none)]:opacity-100'
                           : 'opacity-100'
                       }`}
                     >
@@ -690,7 +749,7 @@ export default function Projects() {
                           toggleVideoPlay();
                         }}
                         aria-label={isVideoPlaying ? 'Pause demo' : 'Play demo'}
-                        className="w-8 h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
                       >
                         {isVideoPlaying ? (
                           <PauseGlyph className="w-3.5 h-3.5" />
@@ -718,7 +777,7 @@ export default function Projects() {
                             videoEl.currentTime = Math.max(0, videoEl.currentTime - 5);
                           }
                         }}
-                        className="relative flex-1 h-6 flex items-center cursor-none"
+                        className="relative flex-1 h-8 sm:h-6 flex items-center cursor-none"
                       >
                         <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
                           <div
@@ -742,7 +801,7 @@ export default function Projects() {
                         type="button"
                         onClick={toggleVideoMute}
                         aria-label={isVideoMuted ? 'Unmute demo' : 'Mute demo'}
-                        className="w-8 h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
                       >
                         <VolumeGlyph muted={isVideoMuted} className="w-4 h-4" />
                       </button>
@@ -750,10 +809,10 @@ export default function Projects() {
                       <button
                         type="button"
                         onClick={togglePlayerFullscreen}
-                        aria-label={isPlayerFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-                        className="w-8 h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                        aria-label={isFullscreenActive ? 'Exit fullscreen' : 'Enter fullscreen'}
+                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
                       >
-                        <FullscreenGlyph isFullscreen={isPlayerFullscreen} className="w-4 h-4" />
+                        <FullscreenGlyph isFullscreen={isFullscreenActive} className="w-4 h-4" />
                       </button>
                     </div>
                   </>
