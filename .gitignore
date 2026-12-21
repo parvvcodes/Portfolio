@@ -24,6 +24,8 @@ dist-ssr
 *.sw?
 # Video files
 *.mp4
+!public/videos/*.mp4
+!public/hero-video.mp4
 *.mov
 *.avi
 
