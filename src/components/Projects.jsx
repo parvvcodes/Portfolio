@@ -305,21 +305,33 @@ export default function Projects() {
       return;
     }
 
+    const canRequestContainerFs =
+      document.fullscreenEnabled !== false &&
+      document.webkitFullscreenEnabled !== false;
     const requestContainerFs =
       containerEl.requestFullscreen || containerEl.webkitRequestFullscreen;
-    if (typeof requestContainerFs === 'function') {
+
+    if (canRequestContainerFs && typeof requestContainerFs === 'function') {
       try {
         const res = requestContainerFs.call(containerEl);
         if (res && typeof res.then === 'function') {
           await res;
         }
-        return;
+        const activeFs =
+          document.fullscreenElement || document.webkitFullscreenElement;
+        if (activeFs === containerEl) {
+          return;
+        }
       } catch {
         // Fall through to iOS video fullscreen or CSS fullscreen fallback
       }
     }
 
-    if (typeof videoEl?.webkitEnterFullscreen === 'function') {
+    if (
+      typeof videoEl?.webkitEnterFullscreen === 'function' &&
+      videoEl.webkitSupportsFullscreen !== false &&
+      videoEl.readyState >= 1
+    ) {
       try {
         videoEl.webkitEnterFullscreen();
         return;
@@ -646,9 +658,23 @@ export default function Projects() {
       {/* Project Detail Modal */}
       <Modal
         isOpen={isModalOpen}
-        onRequestClose={closeModal}
-        className="w-full max-w-4xl mx-auto my-4 sm:my-8 p-4 sm:p-6 md:p-8 bg-light-surface dark:bg-dark-surface text-ink-primary dark:text-ink-dark-primary rounded-2xl border border-light-border dark:border-dark-border shadow-2xl outline-none max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y"
-        overlayClassName="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none"
+        onRequestClose={() => {
+          if (isFallbackFullscreen) {
+            setIsFallbackFullscreen(false);
+          } else {
+            closeModal();
+          }
+        }}
+        className={
+          isFallbackFullscreen
+            ? 'w-screen h-dvh m-0 p-0 bg-[#0D100F] outline-none overflow-hidden flex items-center justify-center'
+            : 'w-full max-w-4xl mx-auto my-4 sm:my-8 p-4 sm:p-6 md:p-8 bg-light-surface dark:bg-dark-surface text-ink-primary dark:text-ink-dark-primary rounded-2xl border border-light-border dark:border-dark-border shadow-2xl outline-none max-h-[90dvh] overflow-y-auto overscroll-contain touch-pan-y'
+        }
+        overlayClassName={
+          isFallbackFullscreen
+            ? 'fixed inset-0 bg-[#0D100F] z-[2147483640] flex items-center justify-center p-0 overscroll-none'
+            : 'fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-3 sm:p-4 overscroll-none'
+        }
       >
         {selectedProject && (
           <div className="space-y-6">
@@ -749,7 +775,7 @@ export default function Projects() {
                           toggleVideoPlay();
                         }}
                         aria-label={isVideoPlaying ? 'Pause demo' : 'Play demo'}
-                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors cursor-none touch-manipulation shrink-0"
                       >
                         {isVideoPlaying ? (
                           <PauseGlyph className="w-3.5 h-3.5" />
@@ -801,7 +827,7 @@ export default function Projects() {
                         type="button"
                         onClick={toggleVideoMute}
                         aria-label={isVideoMuted ? 'Unmute demo' : 'Mute demo'}
-                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none touch-manipulation shrink-0"
                       >
                         <VolumeGlyph muted={isVideoMuted} className="w-4 h-4" />
                       </button>
@@ -810,7 +836,7 @@ export default function Projects() {
                         type="button"
                         onClick={togglePlayerFullscreen}
                         aria-label={isFullscreenActive ? 'Exit fullscreen' : 'Enter fullscreen'}
-                        className="w-9 h-9 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none touch-manipulation shrink-0"
                       >
                         <FullscreenGlyph isFullscreen={isFullscreenActive} className="w-4 h-4" />
                       </button>
