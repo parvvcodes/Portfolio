@@ -223,3 +223,23 @@
 .crt-expand {
   animation: crtExpand 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
+
+@media (pointer: fine) {
+  html,
+  body,
+  *,
+  *::before,
+  *::after,
+  :fullscreen,
+  ::backdrop,
+  a,
+  button,
+  [role="button"],
+  video,
+  video::-webkit-media-controls,
+  video::-webkit-media-controls-enclosure,
+  video::-webkit-media-controls-panel,
+  video::-webkit-media-controls-play-button {
+    cursor: none !important;
+  }
+}

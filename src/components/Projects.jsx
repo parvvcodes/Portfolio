@@ -24,7 +24,7 @@ export const projects = [
     ],
     tech: ['Python', 'FastAPI', 'React', 'MongoDB', 'XGBoost', 'LLM'],
     github: 'https://github.com/parvvcodes/RepoLens',
-    video: 'https://drive.google.com/file/d/1aSdpGYktbHd1W1OKkJOQ-o5WhjoDVb1m/preview',
+    video: './videos/repolens.mp4',
     image: './projects/repolens.jpg',
     imageAlt: 'RepoLens dashboard showing Git repository health and bug hotspot analytics',
   },
@@ -43,13 +43,83 @@ export const projects = [
     ],
     tech: ['Python', 'Streamlit', 'Pandas', 'Plotly'],
     github: 'https://github.com/parvvcodes/csv-datalens',
-    video: 'https://drive.google.com/file/d/14MpC9Yx4vQOMjrwFLI42NxiXq_1NO1dZ/preview',
+    video: './videos/csv-datalens.mp4',
     image: './projects/csvdatalens.jpg',
     imageAlt: 'CSV DataLens Streamlit dashboard displaying dataset statistics and Plotly charts',
   },
 ];
 
 const hasDemo = (video) => Boolean(video && video !== 'NONE');
+
+function formatVideoTime(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+  return `${mins}:${String(secs).padStart(2, '0')}`;
+}
+
+function PauseGlyph({ className = 'w-5 h-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <rect x="6" y="5" width="4" height="14" rx="1" />
+      <rect x="14" y="5" width="4" height="14" rx="1" />
+    </svg>
+  );
+}
+
+function PlayTriangleGlyph({ className = 'w-5 h-5' }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M8 5.5v13l10.5-6.5z" />
+    </svg>
+  );
+}
+
+function VolumeGlyph({ muted, className = 'w-4 h-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M11 5 6 9H3v6h3l5 4z" />
+      {muted ? (
+        <path d="m21 9-6 6m0-6 6 6" />
+      ) : (
+        <>
+          <path d="M15.5 8.5a5 5 0 0 1 0 7" />
+          <path d="M18.5 5.5a9 9 0 0 1 0 13" />
+        </>
+      )}
+    </svg>
+  );
+}
+
+function FullscreenGlyph({ isFullscreen, className = 'w-4 h-4' }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.75}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      {isFullscreen ? (
+        <path d="M8 3v3a2 2 0 0 1-2 2H3m18 0h-3a2 2 0 0 1-2-2V3m0 18v-3a2 2 0 0 1 2-2h3M3 16h3a2 2 0 0 1 2 2v3" />
+      ) : (
+        <path d="M3 8V5a2 2 0 0 1 2-2h3m8 0h3a2 2 0 0 1 2 2v3m0 8v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3" />
+      )}
+    </svg>
+  );
+}
 
 Modal.setAppElement('#root');
 
@@ -68,7 +138,7 @@ function ProjectCard({ project, index, onOpenModal }) {
       tabIndex={0}
       role="button"
       aria-label={`Open details for ${project.title}`}
-      className="group p-2 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors duration-150 ease-craft cursor-pointer grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+      className="group p-2 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border hover:border-light-border-strong dark:hover:border-dark-border-strong transition-colors duration-150 ease-craft grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-6 items-stretch focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
     >
       {/* Preview Frame */}
       <div className="lg:col-span-5 rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10] lg:aspect-auto lg:min-h-[240px]">
@@ -147,16 +217,86 @@ function ProjectCard({ project, index, onOpenModal }) {
 export default function Projects() {
   const [modalIsOpen, setModalIsOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(false);
+  const [isVideoMuted, setIsVideoMuted] = useState(false);
+  const [isPlayerFullscreen, setIsPlayerFullscreen] = useState(false);
+  const [videoCurrentTime, setVideoCurrentTime] = useState(0);
+  const [videoDuration, setVideoDuration] = useState(0);
+  const [videoError, setVideoError] = useState(false);
   const [activeSlide, setActiveSlide] = useState(0);
   const scrollContainerRef = useRef(null);
   const dotsContainerRef = useRef(null);
   const rafIdRef = useRef(null);
+  const playerContainerRef = useRef(null);
+  const videoRef = useRef(null);
 
   const isModalOpen = Boolean(modalIsOpen && selectedProject);
 
+  const resetVideoState = () => {
+    setIsVideoPlaying(false);
+    setIsVideoMuted(false);
+    setIsPlayerFullscreen(false);
+    setVideoCurrentTime(0);
+    setVideoDuration(0);
+    setVideoError(false);
+  };
+
+  const openModal = (project) => {
+    setSelectedProject(project);
+    resetVideoState();
+    setModalIsOpen(true);
+  };
+
   const closeModal = () => {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+    }
+    videoRef.current?.pause();
     setModalIsOpen(false);
     setSelectedProject(null);
+    resetVideoState();
+  };
+
+  const toggleVideoPlay = () => {
+    const videoEl = videoRef.current;
+    if (!videoEl || videoError) return;
+    if (videoEl.paused) {
+      videoEl.play().catch(() => {});
+    } else {
+      videoEl.pause();
+    }
+  };
+
+  const toggleVideoMute = (e) => {
+    e.stopPropagation();
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
+    const nextMuted = !videoEl.muted;
+    videoEl.muted = nextMuted;
+    setIsVideoMuted(nextMuted);
+  };
+
+  const togglePlayerFullscreen = (e) => {
+    e.stopPropagation();
+    const containerEl = playerContainerRef.current;
+    if (!containerEl) return;
+    const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+    if (fsEl) {
+      (document.exitFullscreen || document.webkitExitFullscreen)?.call(document)?.catch?.(() => {});
+    } else {
+      (containerEl.requestFullscreen || containerEl.webkitRequestFullscreen)?.call(containerEl)?.catch?.(() => {});
+    }
+  };
+
+  const handleVideoSeek = (e) => {
+    e.stopPropagation();
+    const videoEl = videoRef.current;
+    if (!videoEl || !videoDuration) return;
+    const rect = e.currentTarget.getBoundingClientRect();
+    const ratio = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    const nextTime = ratio * videoDuration;
+    videoEl.currentTime = nextTime;
+    setVideoCurrentTime(nextTime);
   };
 
   useEffect(() => {
@@ -203,11 +343,27 @@ export default function Projects() {
   }, [isModalOpen]);
 
   useEffect(() => {
+    const syncFullscreen = () => {
+      const fsEl = document.fullscreenElement || document.webkitFullscreenElement;
+      const inFullscreen = fsEl === playerContainerRef.current;
+      setIsPlayerFullscreen(inFullscreen);
+      if (inFullscreen) {
+        playerContainerRef.current?.focus({ preventScroll: true });
+      }
+    };
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    document.addEventListener('webkitfullscreenchange', syncFullscreen);
+    return () => {
+      document.removeEventListener('fullscreenchange', syncFullscreen);
+      document.removeEventListener('webkitfullscreenchange', syncFullscreen);
+    };
+  }, []);
+
+  useEffect(() => {
     const handleOpenProject = (e) => {
       const idx = e?.detail?.index;
       if (typeof idx === 'number' && projects[idx]) {
-        setSelectedProject(projects[idx]);
-        setModalIsOpen(true);
+        openModal(projects[idx]);
       }
     };
     window.addEventListener('portfolio:open-project', handleOpenProject);
@@ -310,10 +466,7 @@ export default function Projects() {
               key={project.title}
               project={project}
               index={idx}
-              onOpenModal={(proj) => {
-                setSelectedProject(proj);
-                setModalIsOpen(true);
-              }}
+              onOpenModal={openModal}
             />
           ))}
         </div>
@@ -330,10 +483,7 @@ export default function Projects() {
               <div
                 key={project.title}
                 className="shrink-0 w-[86vw] max-w-[380px] snap-start"
-                onClick={() => {
-                  setSelectedProject(project);
-                  setModalIsOpen(true);
-                }}
+                onClick={() => openModal(project)}
               >
                 <div className="p-2 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border h-full flex flex-col">
                   <div className="rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10]">
@@ -463,16 +613,151 @@ export default function Projects() {
             </div>
 
             {hasDemo(selectedProject.video) && (
-              <div className="rounded-xl overflow-hidden border border-light-border dark:border-dark-border bg-dark-bg">
-                <div className="relative" style={{ paddingBottom: '56.25%', height: 0 }}>
-                  <iframe
-                    src={selectedProject.video}
-                    className="absolute top-0 left-0 w-full h-full"
-                    allow="autoplay"
-                    allowFullScreen
-                    title={`${selectedProject.title} demo video`}
-                  />
-                </div>
+              <div
+                ref={playerContainerRef}
+                tabIndex={-1}
+                className={`group/player relative overflow-hidden bg-[#0D100F] cursor-none select-none outline-none ${
+                  isPlayerFullscreen
+                    ? 'w-screen h-screen flex items-center justify-center'
+                    : 'rounded-xl border border-light-border dark:border-dark-border aspect-video'
+                }`}
+              >
+                <video
+                  ref={videoRef}
+                  src={selectedProject.video}
+                  poster={selectedProject.image}
+                  playsInline
+                  preload="metadata"
+                  onPlay={() => setIsVideoPlaying(true)}
+                  onPause={() => setIsVideoPlaying(false)}
+                  onEnded={() => setIsVideoPlaying(false)}
+                  onTimeUpdate={() => setVideoCurrentTime(videoRef.current?.currentTime || 0)}
+                  onLoadedMetadata={() => {
+                    setVideoDuration(videoRef.current?.duration || 0);
+                    setVideoError(false);
+                  }}
+                  onError={() => {
+                    setVideoError(true);
+                    setIsVideoPlaying(false);
+                  }}
+                  className="w-full h-full object-contain bg-[#0D100F] cursor-none"
+                />
+
+                {videoError ? (
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 p-6 text-center bg-[#0D100F]/90 text-zinc-200 cursor-none">
+                    <p className="text-sm font-medium text-white">
+                      Demo video file not found
+                    </p>
+                    <p className="text-xs font-mono text-[#72B595]">
+                      Save the MP4 at public/{selectedProject.video.replace(/^\.\//, '')}
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    {/* Full-area Play / Pause Overlay */}
+                    <button
+                      type="button"
+                      onClick={toggleVideoPlay}
+                      aria-label={
+                        isVideoPlaying
+                          ? `Pause ${selectedProject.title} demo video`
+                          : `Play ${selectedProject.title} demo video`
+                      }
+                      className={`absolute inset-0 z-10 flex items-center justify-center cursor-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#72B595] ${
+                        isVideoPlaying ? 'bg-transparent' : 'bg-[#0D100F]/35'
+                      }`}
+                    >
+                      {!isVideoPlaying && (
+                        <span className="text-[#72B595] drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] flex items-center justify-center transition-transform duration-150 group-hover/player:scale-110">
+                          <PlayTriangleGlyph className="w-12 h-12" />
+                        </span>
+                      )}
+                    </button>
+
+                    {/* Custom Bottom Control Bar */}
+                    <div
+                      onClick={(e) => e.stopPropagation()}
+                      className={`absolute inset-x-0 bottom-0 z-20 px-3 sm:px-4 py-2.5 bg-gradient-to-t from-[#0D100F]/95 via-[#0D100F]/80 to-transparent flex items-center gap-3 transition-opacity duration-200 cursor-none ${
+                        isVideoPlaying
+                          ? 'opacity-0 group-hover/player:opacity-100'
+                          : 'opacity-100'
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          toggleVideoPlay();
+                        }}
+                        aria-label={isVideoPlaying ? 'Pause demo' : 'Play demo'}
+                        className="w-8 h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                      >
+                        {isVideoPlaying ? (
+                          <PauseGlyph className="w-3.5 h-3.5" />
+                        ) : (
+                          <PlayTriangleGlyph className="w-3.5 h-3.5 translate-x-[1px]" />
+                        )}
+                      </button>
+
+                      <div
+                        role="slider"
+                        tabIndex={0}
+                        aria-label="Seek demo video"
+                        aria-valuemin={0}
+                        aria-valuemax={Math.round(videoDuration || 0)}
+                        aria-valuenow={Math.round(videoCurrentTime)}
+                        onClick={handleVideoSeek}
+                        onKeyDown={(e) => {
+                          const videoEl = videoRef.current;
+                          if (!videoEl || !videoDuration) return;
+                          if (e.key === 'ArrowRight') {
+                            e.preventDefault();
+                            videoEl.currentTime = Math.min(videoDuration, videoEl.currentTime + 5);
+                          } else if (e.key === 'ArrowLeft') {
+                            e.preventDefault();
+                            videoEl.currentTime = Math.max(0, videoEl.currentTime - 5);
+                          }
+                        }}
+                        className="relative flex-1 h-6 flex items-center cursor-none"
+                      >
+                        <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+                          <div
+                            className="h-full bg-[#72B595] rounded-full transition-[width] duration-75"
+                            style={{
+                              width: `${
+                                videoDuration > 0
+                                  ? Math.min(100, (videoCurrentTime / videoDuration) * 100)
+                                  : 0
+                              }%`,
+                            }}
+                          />
+                        </div>
+                      </div>
+
+                      <span className="text-[11px] font-mono tabular-nums text-zinc-300 shrink-0">
+                        {formatVideoTime(videoCurrentTime)} / {formatVideoTime(videoDuration)}
+                      </span>
+
+                      <button
+                        type="button"
+                        onClick={toggleVideoMute}
+                        aria-label={isVideoMuted ? 'Unmute demo' : 'Mute demo'}
+                        className="w-8 h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                      >
+                        <VolumeGlyph muted={isVideoMuted} className="w-4 h-4" />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={togglePlayerFullscreen}
+                        aria-label={isPlayerFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+                        className="w-8 h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none shrink-0"
+                      >
+                        <FullscreenGlyph isFullscreen={isPlayerFullscreen} className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </>
+                )}
               </div>
             )}
 

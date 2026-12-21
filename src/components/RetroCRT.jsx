@@ -1237,7 +1237,7 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
                 muted
                 playsInline
                 aria-label="Waterfall forest scene on CRT channel 03"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover cursor-none"
               />
             ) : (
               <CRTScreenCanvas
@@ -1577,7 +1577,7 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
             width: '13.6%',
             height: '21%',
           }}
-          className="absolute rounded-full cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]"
+          className="absolute rounded-full bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]"
         />
 
         {/* Bottom Rotary Knob Hotspot (Picture / Contrast Control) */}
@@ -1592,7 +1592,7 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
             width: '13.6%',
             height: '21%',
           }}
-          className="absolute rounded-full cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]"
+          className="absolute rounded-full bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]"
         />
 
         {/* Bottom-Left Switch Hotspot (Scanline Toggle) */}
@@ -1607,7 +1607,7 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
             width: '7.5%',
             height: '11%',
           }}
-          className="absolute rounded cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]"
+          className="absolute rounded bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4ade80]"
         />
 
         {/* Bottom-Right Red Power Button Hotspot */}
@@ -1623,7 +1623,7 @@ export default function RetroCRT({ prefersReducedMotion = false }) {
             width: '7.8%',
             height: '11%',
           }}
-          className="absolute rounded cursor-pointer bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
+          className="absolute rounded bg-transparent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-400"
         />
       </div>
     </div>

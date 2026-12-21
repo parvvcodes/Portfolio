@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import SplashCursor from './components/SplashCursor';
+import CustomCursor from './components/CustomCursor';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import AboutMe from './components/AboutMe';
@@ -56,6 +57,7 @@ function App() {
         <CookieConsent />
         <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
       </div>
+      <CustomCursor />
     </div>
   );
 }
