@@ -256,15 +256,17 @@ export default function Contact() {
               <div
                 role="status"
                 aria-live="polite"
-                className="flex items-center justify-between gap-4 rounded-xl border border-[#72B595]/30 bg-[#0D100F] px-4 py-3.5 text-left"
+                className="w-full flex items-center justify-between gap-2.5 sm:gap-4 rounded-xl border border-[#72B595]/30 bg-[#0D100F] px-3 sm:px-4 py-2.5 sm:py-3.5 text-left"
               >
-                <div className="flex items-center gap-3.5">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#72B595]/15 text-[#72B595]">
+                <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+                  <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-[#72B595]/15 text-[#72B595]">
                     <CheckIcon className="h-4 w-4" />
                   </span>
-                  <div>
-                    <p className="text-sm font-medium text-white">Message sent successfully!</p>
-                    <p className="text-xs text-zinc-400">
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] sm:text-sm font-medium text-white leading-snug">
+                      Message sent successfully!
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-zinc-400 leading-snug">
                       Thank you for reaching out. I will get back to you shortly.
                     </p>
                   </div>
@@ -273,7 +275,7 @@ export default function Contact() {
                   type="button"
                   onClick={() => setStatus('idle')}
                   aria-label="Dismiss notification"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-white transition-colors cursor-none"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-white transition-colors cursor-none touch-manipulation"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -282,7 +284,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className={`w-full sm:w-auto h-11 px-6 rounded-lg font-medium text-sm inline-flex items-center justify-center gap-2 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] cursor-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
+              className={`w-full sm:w-auto h-11 px-6 rounded-lg font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap touch-manipulation shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] cursor-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
                 status === 'success'
                   ? 'bg-[#72B595] hover:bg-[#62a786] text-[#0D100F]'
                   : 'bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg'
