@@ -2,7 +2,10 @@ export default function Footer() {
   return (
     <footer className="w-full py-8 border-t-4 border-[#68B98E] bg-transparent">
       <div className="w-full max-w-6xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-ink-muted dark:text-ink-dark-muted">
-        <p className="tabular-nums">© 2026 Parv Shah</p>
+        <p className="tabular-nums text-center sm:text-left">
+          © 2026 · Developed by{' '}
+          <span className="text-accent dark:text-accent-dark font-medium">Parv Shah</span>
+        </p>
 
         <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-5">
           <a
