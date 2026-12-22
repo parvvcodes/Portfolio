@@ -60,9 +60,6 @@ export default function PrivacyModal({ isOpen, onClose }) {
       >
         <div className="flex items-start justify-between gap-4 pb-4 border-b border-light-border dark:border-zinc-800">
           <div className="space-y-1.5">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-mono bg-amber-500/10 border border-amber-500/30 text-amber-700 dark:text-[#C8FF00] dark:border-[#C8FF00]/30 dark:bg-[#C8FF00]/10">
-              Template — Review before publishing
-            </span>
             <h2
               id="privacy-policy-title"
               className="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-ink-primary dark:text-white"
@@ -128,7 +125,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
                   onClose();
                   window.dispatchEvent(new CustomEvent('portfolio:open-cookie-preferences'));
                 }}
-                className="underline underline-offset-2 text-ink-primary dark:text-[#C8FF00] hover:opacity-80"
+                className="underline underline-offset-2 text-ink-primary dark:text-accent-dark hover:opacity-80"
               >
                 Cookie settings
               </button>
@@ -156,7 +153,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
               For any privacy questions or requests regarding emails sent through this portfolio, contact{' '}
               <a
                 href="mailto:shahparv100@gmail.com"
-                className="underline underline-offset-2 text-ink-primary dark:text-white hover:text-accent dark:hover:text-[#C8FF00]"
+                className="underline underline-offset-2 text-ink-primary dark:text-white hover:text-accent dark:hover:text-accent-dark"
               >
                 shahparv100@gmail.com
               </a>
@@ -169,7 +166,7 @@ export default function PrivacyModal({ isOpen, onClose }) {
           <button
             type="button"
             onClick={onClose}
-            className="h-10 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-[#C8FF00] dark:hover:bg-[#d8ff4d] text-white dark:text-[#080A06] text-sm font-semibold transition-colors"
+            className="h-10 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-dark-hover text-white dark:text-[#0D100F] text-sm font-semibold transition-colors"
           >
             Close
           </button>

@@ -52,7 +52,7 @@ export default function CookieConsent() {
     >
       <div className="flex items-start justify-between gap-3">
         <div className="flex items-center gap-2">
-          <span className="w-2 h-2 rounded-full bg-accent dark:bg-[#C8FF00] shrink-0" aria-hidden="true" />
+          <span className="w-2 h-2 rounded-full bg-accent dark:bg-accent-dark shrink-0" aria-hidden="true" />
           <p className="text-xs font-mono uppercase tracking-[0.06em] text-zinc-500 dark:text-zinc-400">
             Analytics &amp; Cookies
           </p>
@@ -62,7 +62,7 @@ export default function CookieConsent() {
           type="button"
           onClick={handleDecline}
           aria-label="Decline analytics and close banner"
-          className="w-8 h-8 -mt-1 -mr-1 rounded-lg inline-flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-900 dark:hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-[#C8FF00]"
+          className="w-8 h-8 -mt-1 -mr-1 rounded-lg inline-flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:bg-zinc-100 dark:hover:bg-zinc-900 hover:text-zinc-900 dark:hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
         >
           <CloseIcon className="w-4 h-4" />
         </button>
@@ -73,7 +73,7 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-privacy'))}
-          className="underline underline-offset-2 text-zinc-900 dark:text-white hover:text-accent dark:hover:text-[#C8FF00] transition-colors"
+          className="underline underline-offset-2 text-zinc-900 dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors"
         >
           Privacy Policy
         </button>
@@ -83,14 +83,14 @@ export default function CookieConsent() {
         <button
           type="button"
           onClick={handleAccept}
-          className="flex-1 h-9 px-4 rounded-lg bg-accent hover:bg-accent-hover dark:bg-[#C8FF00] dark:hover:bg-[#d8ff4d] text-white dark:text-[#080A06] text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-[#C8FF00]"
+          className="flex-1 h-9 px-4 rounded-lg bg-accent hover:bg-accent-hover dark:bg-accent-dark dark:hover:bg-accent-dark-hover text-white dark:text-[#0D100F] text-xs font-semibold transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
         >
           Accept
         </button>
         <button
           type="button"
           onClick={handleDecline}
-          className="flex-1 h-9 px-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111410] hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-[#C8FF00]"
+          className="flex-1 h-9 px-4 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-[#111410] hover:bg-zinc-100 dark:hover:bg-zinc-900 text-zinc-700 dark:text-zinc-200 text-xs font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
         >
           Decline
         </button>
