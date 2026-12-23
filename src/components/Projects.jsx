@@ -700,7 +700,7 @@ export default function Projects() {
               <div
                 ref={playerContainerRef}
                 tabIndex={-1}
-                className={`group/player overflow-hidden bg-[#0D100F] cursor-none select-none outline-none ${
+                className={`group/player overflow-hidden bg-[#0D100F] select-none outline-none ${
                   isFullscreenActive
                     ? 'fixed inset-0 z-[2147483640] w-screen h-dvh flex items-center justify-center'
                     : 'relative rounded-xl border border-light-border dark:border-dark-border aspect-video'
@@ -724,11 +724,11 @@ export default function Projects() {
                     setVideoError(true);
                     setIsVideoPlaying(false);
                   }}
-                  className="w-full h-full object-contain bg-[#0D100F] cursor-none"
+                  className="w-full h-full object-contain bg-[#0D100F]"
                 />
 
                 {videoError ? (
-                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 p-6 text-center bg-[#0D100F]/90 text-zinc-200 cursor-none">
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-2 p-6 text-center bg-[#0D100F]/90 text-zinc-200">
                     <p className="text-sm font-medium text-white">
                       Demo video file not found
                     </p>
@@ -747,7 +747,7 @@ export default function Projects() {
                           ? `Pause ${selectedProject.title} demo video`
                           : `Play ${selectedProject.title} demo video`
                       }
-                      className={`absolute inset-0 z-10 flex items-center justify-center cursor-none transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#72B595] ${
+                      className={`absolute inset-0 z-10 flex items-center justify-center transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#72B595] ${
                         isVideoPlaying ? 'bg-transparent' : 'bg-[#0D100F]/35'
                       }`}
                     >
@@ -761,7 +761,7 @@ export default function Projects() {
                     {/* Custom Bottom Control Bar */}
                     <div
                       onClick={(e) => e.stopPropagation()}
-                      className={`absolute inset-x-0 bottom-0 z-20 px-3 sm:px-4 py-2.5 bg-gradient-to-t from-[#0D100F]/95 via-[#0D100F]/80 to-transparent flex items-center gap-2.5 sm:gap-3 transition-opacity duration-200 cursor-none ${
+                      className={`absolute inset-x-0 bottom-0 z-20 px-3 sm:px-4 py-2.5 bg-gradient-to-t from-[#0D100F]/95 via-[#0D100F]/80 to-transparent flex items-center gap-2.5 sm:gap-3 transition-opacity duration-200 ${
                         isVideoPlaying
                           ? 'opacity-100 md:opacity-0 md:group-hover/player:opacity-100 [@media(hover:none)]:opacity-100'
                           : 'opacity-100'
@@ -774,7 +774,7 @@ export default function Projects() {
                           toggleVideoPlay();
                         }}
                         aria-label={isVideoPlaying ? 'Pause demo' : 'Play demo'}
-                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors cursor-none touch-manipulation shrink-0"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-[#72B595]/40 hover:border-[#72B595] text-[#72B595] flex items-center justify-center transition-colors touch-manipulation shrink-0"
                       >
                         {isVideoPlaying ? (
                           <PauseGlyph className="w-3.5 h-3.5" />
@@ -802,7 +802,7 @@ export default function Projects() {
                             videoEl.currentTime = Math.max(0, videoEl.currentTime - 5);
                           }
                         }}
-                        className="relative flex-1 h-8 sm:h-6 flex items-center cursor-none"
+                        className="relative flex-1 h-8 sm:h-6 flex items-center"
                       >
                         <div className="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
                           <div
@@ -826,7 +826,7 @@ export default function Projects() {
                         type="button"
                         onClick={toggleVideoMute}
                         aria-label={isVideoMuted ? 'Unmute demo' : 'Mute demo'}
-                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none touch-manipulation shrink-0"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors touch-manipulation shrink-0"
                       >
                         <VolumeGlyph muted={isVideoMuted} className="w-4 h-4" />
                       </button>
@@ -835,7 +835,7 @@ export default function Projects() {
                         type="button"
                         onClick={togglePlayerFullscreen}
                         aria-label={isFullscreenActive ? 'Exit fullscreen' : 'Enter fullscreen'}
-                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors cursor-none touch-manipulation shrink-0"
+                        className="w-10 h-10 sm:w-8 sm:h-8 rounded-lg bg-[#0D100F]/80 border border-white/15 hover:border-[#72B595] text-zinc-200 hover:text-[#72B595] flex items-center justify-center transition-colors touch-manipulation shrink-0"
                       >
                         <FullscreenGlyph isFullscreen={isFullscreenActive} className="w-4 h-4" />
                       </button>

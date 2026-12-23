@@ -147,7 +147,7 @@ export default function Contact() {
           {/* Right: Contact Form */}
           <form
             onSubmit={handleSubmit}
-            className="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border space-y-5 cursor-none"
+            className="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border space-y-5"
           >
             {/* Hidden honeypot field to silently trap automated bots */}
             <div className="sr-only" aria-hidden="true">
@@ -183,7 +183,7 @@ export default function Contact() {
                   }}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 cursor-none"
+                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
                   required
                 />
                 {errors.name && (
@@ -212,7 +212,7 @@ export default function Contact() {
                   }}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 cursor-none"
+                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
                   required
                 />
                 {errors.email && (
@@ -242,7 +242,7 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 rows="5"
-                className="w-full h-32 rounded-lg p-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 resize-none cursor-none"
+                className="w-full h-32 rounded-lg p-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 resize-none"
                 required
               />
               {errors.message && (
@@ -275,7 +275,7 @@ export default function Contact() {
                   type="button"
                   onClick={() => setStatus('idle')}
                   aria-label="Dismiss notification"
-                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-white transition-colors cursor-none touch-manipulation"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-white transition-colors touch-manipulation"
                 >
                   <CloseIcon className="h-4 w-4" />
                 </button>
@@ -284,7 +284,7 @@ export default function Contact() {
 
             <button
               type="submit"
-              className={`w-full sm:w-auto h-11 px-6 rounded-lg font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap touch-manipulation shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] cursor-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
+              className={`w-full sm:w-auto h-11 px-6 rounded-lg font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap touch-manipulation shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
                 status === 'success'
                   ? 'bg-[#72B595] hover:bg-[#62a786] text-[#0D100F]'
                   : 'bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg'

@@ -141,7 +141,6 @@ export default function PrivacyModal({ isOpen, onClose }) {
               <li><strong>GitHub Pages:</strong> Hosts the static files and may process standard HTTP request logs (IP address, browser headers) for security and reliability.</li>
               <li><strong>Google Fonts:</strong> Serves the <em>Instrument Sans</em> and <em>JetBrains Mono</em> typefaces.</li>
               <li><strong>jsDelivr CDN:</strong> Serves Devicon technology logos displayed in the Skills section.</li>
-              <li><strong>Google Drive:</strong> Embedded project walkthrough videos inside Project modals load only when you open a project modal with a demo.</li>
             </ul>
           </section>
 

@@ -180,7 +180,7 @@ export default function Hero() {
           </div>
 
           {/* Right: Interactive Vintage CRT Television */}
-          <div className="order-4 lg:order-none lg:col-span-7 w-full h-auto max-w-[350px] sm:max-w-[420px] md:max-w-[460px] mx-auto px-3 sm:px-0 my-1 sm:my-2 lg:max-w-none lg:px-0 lg:my-0">
+          <div className="order-4 lg:order-none lg:col-span-7 w-full max-w-[350px] sm:max-w-[420px] md:max-w-[460px] mx-auto px-3 sm:px-0 my-1 sm:my-2 lg:max-w-none lg:px-0 lg:my-0">
             <RetroCRT />
           </div>
         </div>

@@ -288,7 +288,7 @@ export default function Navbar() {
         aria-modal="true"
         aria-hidden={!mobileMenuOpen}
         aria-label="Mobile navigation menu"
-        className={`md:hidden fixed top-0 right-0 h-dvh max-h-dvh w-[84%] max-w-[320px] z-[60] bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain touch-pan-y transition-[transform,visibility] duration-200 ease-craft ${mobileMenuOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
+        className={`md:hidden fixed top-0 right-0 h-dvh w-[84%] max-w-[320px] z-[60] bg-light-surface dark:bg-dark-surface border-l border-light-border dark:border-dark-border p-6 flex flex-col justify-between overflow-y-auto overscroll-contain touch-pan-y transition-[transform,visibility] duration-200 ease-craft ${mobileMenuOpen ? 'translate-x-0 visible' : 'translate-x-full invisible pointer-events-none'
           }`}
       >
         <div>

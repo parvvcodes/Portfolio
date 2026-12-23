@@ -1,4 +1,4 @@
-export const CONSENT_STORAGE_KEY = 'cookie_consent';
+const CONSENT_STORAGE_KEY = 'cookie_consent';
 
 const CONSENT_TIMEZONES = new Set([
   // UK & Crown Dependencies

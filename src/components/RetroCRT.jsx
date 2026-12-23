@@ -1237,7 +1237,7 @@ export default function RetroCRT() {
                 muted
                 playsInline
                 aria-label="Waterfall forest scene on CRT channel 03"
-                className="w-full h-full object-cover cursor-none"
+                className="w-full h-full object-cover"
               />
             ) : (
               <CRTScreenCanvas

@@ -9,7 +9,6 @@ Personal portfolio website of **Parv Shah** (`parvvcodes`), a Computer Science u
 
 ## Key Features
 
-- **Retro TV Boot Intro (`RetroTVIntro.jsx`):** Fullscreen CRT power-on sequence (`ColdBootPhase` → SMPTE signal bars → animated neural training dashboard → `THINK. BUILD. EVOLVE.`) built with `framer-motion`, respecting `prefers-reduced-motion`.
 - **Interactive Cursors (`SplashCursor.jsx`, `CustomCursor.jsx`):** WebGL2 fluid splash canvas paired with a smooth custom ring cursor for fine-pointer devices.
 - **Fixed Navbar, Search Palette & Theme Toggle:** Top fixed navigation bar (`Navbar.jsx`) with active section tracking, slide-over mobile drawer with body scroll locking, persistent Light/Dark mode switcher (`LightDarkToggle.jsx`), and a keyboard-accessible command search modal (`SearchModal.jsx`, `Ctrl+K` or `/`).
 - **Hero & Interactive Vintage CRT TV:** Responsive hero (`Hero.jsx`) featuring a centered mobile/tablet initial-viewport layout, two-column desktop layout, **View projects** and **Resume** (in-browser view / PDF download) actions, social links, and an interactive SVG + Canvas CRT television (`RetroCRT.jsx`) with:
@@ -28,7 +27,7 @@ Personal portfolio website of **Parv Shah** (`parvvcodes`), a Computer Science u
 - **Framework:** [React](https://react.dev/) (`^18.2.0`), `react-dom` (`^18.2.0`)
 - **Build Tool:** [Vite](https://vitejs.dev/) (`^5.0.8`), `@vitejs/plugin-react` (`^4.2.1`)
 - **Styling:** [Tailwind CSS](https://tailwindcss.com/) (`^3.4.0`), PostCSS (`^8.4.32`), Autoprefixer (`^10.4.16`)
-- **Animations & Modals:** `framer-motion` (`^15.0.3`), `react-modal` (`^3.16.1`), WebGL2 fluid simulation (`SplashCursor.jsx`)
+- **Modals & Effects:** `react-modal` (`^3.16.1`), WebGL2 fluid simulation (`SplashCursor.jsx`)
 - **Icons & Typography:** Custom inline SVGs, Devicon CDN icons, Google Fonts (`Instrument Sans`, `JetBrains Mono`)
 
 ---
@@ -71,22 +70,19 @@ Portfolio/
 │   │   ├── PrivacyModal.jsx     # Privacy Policy modal dialog
 │   │   ├── Projects.jsx         # 03 / Projects: cards & detail/demo modal
 │   │   ├── RetroCRT.jsx         # Interactive SVG + Canvas CRT television
-│   │   ├── RetroTVIntro.jsx     # Fullscreen CRT boot intro sequence
 │   │   ├── SearchModal.jsx      # Command palette search (Ctrl+K or /)
 │   │   ├── SplashCursor.css     # Styles for WebGL fluid cursor canvas
 │   │   ├── SplashCursor.jsx     # Interactive WebGL2 fluid splash cursor
 │   │   └── TechStack.jsx        # 02 / Skills: rolling category marquee
 │   ├── utils/
 │   │   └── analytics.js         # Consent storage & GA4 event tracking helpers
-│   ├── App.css                  # Hero entrance & scrollbar utilities
 │   ├── App.jsx                  # Root layout & section composition
-│   ├── index.css                # Tailwind directives, CRT & marquee styles
+│   ├── index.css                # Tailwind directives, CRT, hero & marquee styles
 │   └── main.jsx                 # React entry point
 ├── index.html                   # HTML shell, theme boot script & SEO meta tags
 ├── package.json                 # Dependencies & npm scripts
 ├── postcss.config.js            # PostCSS config
 ├── tailwind.config.js           # Custom palette, fonts & darkMode config
-├── vercel.json                  # SPA rewrite rules for Vercel hosting
 └── vite.config.js               # Vite config (base: '/Portfolio/')
 ```
 
@@ -125,10 +121,6 @@ Portfolio/
 
 Configured via `.github/workflows/deploy.yml` and `vite.config.js` (`base: '/Portfolio/'`):
 - Pushing to `main` automatically runs `npm ci`, `npm run build`, and deploys `dist/` to GitHub Pages.
-
-### Vercel
-
-SPA route rewrites are configured in `vercel.json`. If deploying at the root domain (`/`) on Vercel instead of `/Portfolio/`, update `base` in `vite.config.js` accordingly.
 
 ---
 
