@@ -397,7 +397,6 @@ export default function Navbar() {
       <SearchModal
         isOpen={searchOpen}
         onClose={() => setSearchOpen(false)}
-        navItems={navItems}
       />
     </>
   );

@@ -30,7 +30,7 @@ const socialLinks = [
     Icon: LinkedInIcon,
     activeClass: 'text-[#0A66C2]',
     interactionClass:
-      'hover:text-[#0A66C2] dark:hover:text-[#0A66C2] active:text-[#0A66C2] dark:active:text-[#0A66C2] focus:text-[#0A66C2] dark:focus:text-[#0A66C2]',
+      'hover:text-[#0A66C2] active:text-[#0A66C2] focus:text-[#0A66C2]',
   },
   {
     id: 'x',
@@ -50,31 +50,14 @@ const socialLinks = [
     Icon: MailIcon,
     activeClass: 'text-[#EA4335]',
     interactionClass:
-      'hover:text-[#EA4335] dark:hover:text-[#EA4335] active:text-[#EA4335] dark:active:text-[#EA4335] focus:text-[#EA4335] dark:focus:text-[#EA4335]',
+      'hover:text-[#EA4335] active:text-[#EA4335] focus:text-[#EA4335]',
   },
 ];
 
 export default function Hero() {
   const [resumeOpen, setResumeOpen] = useState(false);
   const [activeSocial, setActiveSocial] = useState(null);
-  const [prefersReducedMotion, setPrefersReducedMotion] = useState(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return false;
-    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  });
   const resumeMenuRef = useRef(null);
-
-  useEffect(() => {
-    if (typeof window === 'undefined' || !window.matchMedia) return;
-    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const handleChange = (e) => setPrefersReducedMotion(e.matches);
-    setPrefersReducedMotion(mediaQuery.matches);
-    if (mediaQuery.addEventListener) {
-      mediaQuery.addEventListener('change', handleChange);
-      return () => mediaQuery.removeEventListener('change', handleChange);
-    }
-    mediaQuery.addListener(handleChange);
-    return () => mediaQuery.removeListener(handleChange);
-  }, []);
 
   useEffect(() => {
     if (!resumeOpen) return;
@@ -198,7 +181,7 @@ export default function Hero() {
 
           {/* Right: Interactive Vintage CRT Television */}
           <div className="order-4 lg:order-none lg:col-span-7 w-full h-auto max-w-[350px] sm:max-w-[420px] md:max-w-[460px] mx-auto px-3 sm:px-0 my-1 sm:my-2 lg:max-w-none lg:px-0 lg:my-0">
-            <RetroCRT prefersReducedMotion={prefersReducedMotion} />
+            <RetroCRT />
           </div>
         </div>
       </div>

@@ -978,7 +978,7 @@ function CRTScreenCanvas({ channelType, isOn, isStaticFlash, isVisible, ariaLabe
 
 const DIAL_LABELS = ['0', '11', '10', '9', '', '7', '', '5', '', '3', '', '1'];
 
-export default function RetroCRT({ prefersReducedMotion = false }) {
+export default function RetroCRT() {
   const uid = useId().replace(/:/g, '');
   const clipId = `crt-tube-${uid}`;
 

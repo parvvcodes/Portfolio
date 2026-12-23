@@ -68,14 +68,11 @@ export default function CustomCursor() {
 
   useEffect(() => {
     if (!enabled || !mountNode) {
-      document.documentElement.classList.remove('custom-cursor-active');
       return undefined;
     }
 
     const cursorEl = cursorRef.current;
     if (!cursorEl) return undefined;
-
-    document.documentElement.classList.add('custom-cursor-active');
 
     const motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     let reducedMotion = motionQuery.matches;
@@ -101,7 +98,6 @@ export default function CustomCursor() {
       if (visible === nextVisible) return;
       visible = nextVisible;
       cursorEl.style.opacity = nextVisible ? '1' : '0';
-      document.documentElement.classList.toggle('custom-cursor-active', nextVisible);
     };
 
     const applyTransform = () => {
@@ -176,7 +172,6 @@ export default function CustomCursor() {
         return;
       }
 
-      document.documentElement.classList.add('custom-cursor-active');
       lastPointerRef.current.x = clientX;
       lastPointerRef.current.y = clientY;
 
@@ -250,7 +245,6 @@ export default function CustomCursor() {
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      document.documentElement.classList.remove('custom-cursor-active');
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('mousemove', handleMouseMove);
       window.removeEventListener('pointerover', handlePointerOver);
@@ -271,7 +265,6 @@ export default function CustomCursor() {
       className="fixed top-0 left-0 w-10 h-10 rounded-full border-[3px] border-[#72B595] bg-[#808080]/25 pointer-events-none will-change-transform"
       style={{
         zIndex: 2147483647,
-        pointerEvents: 'none',
         opacity: 0,
         transform: 'translate3d(-100px, -100px, 0) translate(-50%, -50%)',
       }}

@@ -15,6 +15,7 @@ import {
   CheckIcon,
   GitHubIcon,
   LinkedInIcon,
+  XIcon,
 } from './Icons.jsx';
 
 const EMAIL = 'shahparv100@gmail.com';
@@ -53,14 +54,6 @@ function MessageSquareIcon({ className = 'w-4 h-4' }) {
       aria-hidden="true"
     >
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
-
-function XSocialIcon({ className = 'w-4 h-4' }) {
-  return (
-    <svg className={className} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
 }
@@ -319,7 +312,6 @@ export default function SearchModal({ isOpen, onClose }) {
         key: 'section-leave-message',
         group: 'Jump to Section',
         action: 'focus-contact-form',
-        targetId: 'contact-name',
         title: 'Leave a Message',
         icon: <MessageSquareIcon className="w-4 h-4" />,
         keywords: 'leave a message contact form send inquiry',
@@ -359,7 +351,7 @@ export default function SearchModal({ isOpen, onClose }) {
         title: 'X / Twitter',
         handle: '(@parv_shah25853)',
         external: true,
-        icon: <XSocialIcon className="w-4 h-4" />,
+        icon: <XIcon className="w-4 h-4" />,
         iconBg: 'bg-light-elevated dark:bg-dark-elevated border-light-border-strong dark:border-dark-border-strong text-ink-primary dark:text-ink-dark-primary',
         keywords: 'x twitter profile parv_shah25853 social',
       },

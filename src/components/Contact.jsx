@@ -38,7 +38,7 @@ export default function Contact() {
   }, [status]);
 
   const clearFieldError = (field) => {
-    if (status === 'success' || status === 'error') {
+    if (status === 'success') {
       setStatus('idle');
     }
     if (errors[field]) {

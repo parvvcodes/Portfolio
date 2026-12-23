@@ -548,7 +548,6 @@ export default function Projects() {
             ref={scrollContainerRef}
             onScroll={handleCarouselScroll}
             className="relative flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide pb-2"
-            style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
           >
             {projects.map((project, idx) => (
               <div

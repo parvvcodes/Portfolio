@@ -1005,7 +1005,7 @@ function SplashCursor({
     <div
       ref={rootRef}
       className={[ROOT, className].filter(Boolean).join(' ')}
-      style={{ zIndex, pointerEvents: 'none', ...style }}
+      style={{ zIndex, ...style }}
       data-contained={contained ? '' : undefined}
       aria-hidden="true"
     >
