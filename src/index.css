@@ -224,6 +224,12 @@
   animation: crtExpand 280ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+html.retro-intro-active,
+html.retro-intro-active body,
+html.retro-intro-active * {
+  cursor: none !important;
+}
+
 @media (pointer: fine) {
   html,
   body,
