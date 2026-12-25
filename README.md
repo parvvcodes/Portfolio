@@ -50,7 +50,8 @@ Portfolio/
 │   ├── hero-poster.jpg          # CRT channel fallback poster image
 │   ├── hero-video.mp4           # CRT channel 3 waterfall video
 │   ├── logo-dark.svg            # Dark mode PS monogram SVG (used in 404.html)
-│   ├── og-image.png             # Branded 1200x630 Open Graph / Twitter share image
+│   ├── og-image.jpg             # Branded 1200x630 Open Graph / Twitter share image
+│   ├── og-image.png             # High-res 1200x630 PNG master share image
 │   ├── Parv_Shah_Resume.pdf     # Viewable & downloadable resume PDF
 │   ├── privacy.html             # Static Privacy Policy page
 │   ├── robots.txt               # Search crawler rules
