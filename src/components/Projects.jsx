@@ -8,6 +8,7 @@ import {
   CheckIcon,
 } from './Icons.jsx';
 import { sanitizeHref } from '../utils/url.js';
+import { lockBodyScroll } from '../utils/scrollLock.js';
 
 export const projects = [
   {
@@ -361,45 +362,7 @@ export default function Projects() {
 
   useEffect(() => {
     if (!isModalOpen) return;
-
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
-    const prevHtmlOverflow = document.documentElement.style.overflow;
-    const prevHtmlScrollBehavior = document.documentElement.style.scrollBehavior;
-    const prevBodyOverflow = document.body.style.overflow;
-    const prevBodyPosition = document.body.style.position;
-    const prevBodyTop = document.body.style.top;
-    const prevBodyLeft = document.body.style.left;
-    const prevBodyRight = document.body.style.right;
-    const prevBodyWidth = document.body.style.width;
-    const prevBodyPaddingRight = document.body.style.paddingRight;
-
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
-
-    return () => {
-      document.documentElement.style.overflow = prevHtmlOverflow;
-      document.body.style.overflow = prevBodyOverflow;
-      document.body.style.position = prevBodyPosition;
-      document.body.style.top = prevBodyTop;
-      document.body.style.left = prevBodyLeft;
-      document.body.style.right = prevBodyRight;
-      document.body.style.width = prevBodyWidth;
-      document.body.style.paddingRight = prevBodyPaddingRight;
-
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, scrollY);
-      document.documentElement.style.scrollBehavior = prevHtmlScrollBehavior;
-    };
+    return lockBodyScroll();
   }, [isModalOpen]);
 
   useEffect(() => {
@@ -554,7 +517,12 @@ export default function Projects() {
             onScroll={handleCarouselScroll}
             className="relative flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth scrollbar-hide pb-2"
           >
-            {projects.map((project, idx) => (
+            {projects.map((project, idx) => {
+              const safeGithubUrl = sanitizeHref(project.github, { allowRelative: false });
+              const safeVideoUrl = hasDemo(project.video)
+                ? sanitizeHref(project.video, { allowRelative: true })
+                : null;
+              return (
               <div
                 key={project.title}
                 className="shrink-0 w-[86vw] max-w-[380px] snap-start"
@@ -599,9 +567,9 @@ export default function Projects() {
                     </div>
 
                     <div className="pt-3 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4 text-sm mt-auto">
-                      {sanitizeHref(project.github, { allowRelative: false }) && (
+                      {safeGithubUrl && (
                         <a
-                          href={sanitizeHref(project.github, { allowRelative: false })}
+                          href={safeGithubUrl}
                           onClick={(e) => e.stopPropagation()}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -611,9 +579,9 @@ export default function Projects() {
                           <span>Code</span>
                         </a>
                       )}
-                      {hasDemo(project.video) && sanitizeHref(project.video, { allowRelative: true }) && (
+                      {safeVideoUrl && (
                         <a
-                          href={sanitizeHref(project.video, { allowRelative: true })}
+                          href={safeVideoUrl}
                           onClick={(e) => e.stopPropagation()}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -627,7 +595,8 @@ export default function Projects() {
                   </div>
                 </div>
               </div>
-            ))}
+              );
+            })}
           </div>
 
           <div
@@ -887,17 +856,20 @@ export default function Projects() {
             </div>
 
             <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-3">
-              {sanitizeHref(selectedProject.github, { allowRelative: false }) && (
-                <a
-                  href={sanitizeHref(selectedProject.github, { allowRelative: false })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm transition-colors duration-150 ease-craft"
-                >
-                  <GitHubIcon className="w-4 h-4" />
-                  <span>View source code</span>
-                </a>
-              )}
+              {(() => {
+                const selectedGithubUrl = sanitizeHref(selectedProject.github, { allowRelative: false });
+                return selectedGithubUrl ? (
+                  <a
+                    href={selectedGithubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm transition-colors duration-150 ease-craft"
+                  >
+                    <GitHubIcon className="w-4 h-4" />
+                    <span>View source code</span>
+                  </a>
+                ) : null;
+              })()}
 
               <button
                 type="button"

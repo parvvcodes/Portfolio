@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import LightDarkToggle from './LightDarkToggle.jsx';
 import SearchModal from './SearchModal.jsx';
+import { lockBodyScroll } from '../utils/scrollLock.js';
 import {
   HomeIcon,
   UserIcon,
@@ -63,42 +64,17 @@ export default function Navbar() {
   const [activeSection, setActiveSection] = useState('hero');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
-  const scrollYRef = useRef(0);
-  const isLockedRef = useRef(false);
+  const releaseScrollRef = useRef(null);
 
   const lockScroll = useCallback(() => {
-    if (document.body.style.position === 'fixed') return;
-    scrollYRef.current = window.scrollY || window.pageYOffset || 0;
-    isLockedRef.current = true;
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollYRef.current}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-    document.body.style.overflow = 'hidden';
+    if (!releaseScrollRef.current) {
+      releaseScrollRef.current = lockBodyScroll();
+    }
   }, []);
 
   const unlockScroll = useCallback((restorePosition = true) => {
-    if (!isLockedRef.current) return;
-    isLockedRef.current = false;
-    const wasFixed = document.body.style.position === 'fixed';
-    const savedY = scrollYRef.current;
-
-    document.documentElement.style.overflow = '';
-    document.body.style.position = '';
-    document.body.style.top = '';
-    document.body.style.left = '';
-    document.body.style.right = '';
-    document.body.style.width = '';
-    document.body.style.overflow = '';
-
-    if (restorePosition && wasFixed) {
-      const prevBehavior = document.documentElement.style.scrollBehavior;
-      document.documentElement.style.scrollBehavior = 'auto';
-      window.scrollTo(0, savedY);
-      document.documentElement.style.scrollBehavior = prevBehavior;
-    }
+    releaseScrollRef.current?.(restorePosition);
+    releaseScrollRef.current = null;
   }, []);
 
   useEffect(() => {

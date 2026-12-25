@@ -29,11 +29,7 @@ dist-ssr
 *.mov
 *.avi
 
-# Dependencies
-node_modules/
-
 # Build
-dist/
 build/
 
 # Environment
@@ -42,5 +38,4 @@ build/
 !.env.example
 
 # OS
-.DS_Store
 Thumbs.db

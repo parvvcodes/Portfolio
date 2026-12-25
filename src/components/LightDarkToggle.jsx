@@ -8,7 +8,7 @@ function getInitialIsDark() {
     if (saved === 'dark') return true;
   } catch {}
   if (typeof document !== 'undefined') {
-    return document.documentElement.classList.contains('dark') || true;
+    return document.documentElement.classList.contains('dark');
   }
   return true;
 }

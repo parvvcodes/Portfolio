@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { projects } from './Projects.jsx';
 import { safeOpenExternal } from '../utils/url.js';
+import { lockBodyScroll } from '../utils/scrollLock.js';
 import {
   SearchIcon,
   CloseIcon,
@@ -103,59 +104,17 @@ export default function SearchModal({ isOpen, onClose }) {
   const inputRef = useRef(null);
   const itemRefs = useRef([]);
   const copyTimerRef = useRef(null);
-  const isLockedRef = useRef(false);
-  const lockSnapshotRef = useRef(null);
+  const releaseScrollRef = useRef(null);
 
   const unlockScroll = useCallback(() => {
-    if (!isLockedRef.current || !lockSnapshotRef.current) return;
-    const snap = lockSnapshotRef.current;
-    isLockedRef.current = false;
-    lockSnapshotRef.current = null;
-
-    document.documentElement.style.overflow = snap.prevHtmlOverflow;
-    document.body.style.overflow = snap.prevBodyOverflow;
-    document.body.style.position = snap.prevBodyPosition;
-    document.body.style.top = snap.prevBodyTop;
-    document.body.style.left = snap.prevBodyLeft;
-    document.body.style.right = snap.prevBodyRight;
-    document.body.style.width = snap.prevBodyWidth;
-    document.body.style.paddingRight = snap.prevBodyPaddingRight;
-
-    document.documentElement.style.scrollBehavior = 'auto';
-    window.scrollTo(0, snap.scrollY);
-    document.documentElement.style.scrollBehavior = snap.prevHtmlScrollBehavior;
+    releaseScrollRef.current?.();
+    releaseScrollRef.current = null;
   }, []);
 
   useEffect(() => {
     if (!isOpen) return;
 
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
-
-    lockSnapshotRef.current = {
-      scrollY,
-      prevHtmlOverflow: document.documentElement.style.overflow,
-      prevHtmlScrollBehavior: document.documentElement.style.scrollBehavior,
-      prevBodyOverflow: document.body.style.overflow,
-      prevBodyPosition: document.body.style.position,
-      prevBodyTop: document.body.style.top,
-      prevBodyLeft: document.body.style.left,
-      prevBodyRight: document.body.style.right,
-      prevBodyWidth: document.body.style.width,
-      prevBodyPaddingRight: document.body.style.paddingRight,
-    };
-    isLockedRef.current = true;
-
-    document.documentElement.style.overflow = 'hidden';
-    document.body.style.overflow = 'hidden';
-    document.body.style.position = 'fixed';
-    document.body.style.top = `-${scrollY}px`;
-    document.body.style.left = '0';
-    document.body.style.right = '0';
-    document.body.style.width = '100%';
-    if (scrollbarWidth > 0) {
-      document.body.style.paddingRight = `${scrollbarWidth}px`;
-    }
+    releaseScrollRef.current = lockBodyScroll();
 
     setQuery('');
     setActiveIndex(0);

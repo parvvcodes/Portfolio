@@ -5,9 +5,11 @@ function buildProductionCsp(hasTurnstile) {
   const scriptSrc = hasTurnstile
     ? "'self' https://www.googletagmanager.com https://challenges.cloudflare.com"
     : "'self' https://www.googletagmanager.com"
+  const baseConnectSrc =
+    "'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
   const connectSrc = hasTurnstile
-    ? "'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://challenges.cloudflare.com"
-    : "'self' https://script.google.com https://script.googleusercontent.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com"
+    ? `${baseConnectSrc} https://challenges.cloudflare.com`
+    : baseConnectSrc
   const frameSrc = hasTurnstile ? 'https://challenges.cloudflare.com' : "'none'"
 
   return [

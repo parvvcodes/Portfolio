@@ -87,6 +87,7 @@ Portfolio/
 │   │   └── TechStack.jsx        # 02 / Skills: rolling category marquee
 │   ├── utils/
 │       ├── analytics.js         # Consent storage & GA4 event tracking helpers
+│       ├── scrollLock.js        # Shared body scroll lock & position restore helper
 │       ├── url.js               # URL protocol sanitization & safe external link helpers
 │       └── validation.js        # Contact form input & server error sanitization
 │   ├── App.jsx                  # Root layout & section composition

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 
-const INTERACTIVE_SELECTOR = 'a, button, [role="button"], video, input, textarea, select, .card';
+const INTERACTIVE_SELECTOR = 'a, button, [role="button"], video, input, textarea, select';
 
 export default function CustomCursor() {
   const cursorRef = useRef(null);
