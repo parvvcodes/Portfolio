@@ -2,18 +2,15 @@ import { useState, useEffect } from 'react';
 import { SunIcon, MoonIcon } from './Icons.jsx';
 
 function getInitialIsDark() {
-  if (typeof document !== 'undefined' && document.documentElement.classList.contains('dark')) {
-    return true;
-  }
   try {
     const saved = localStorage.getItem('theme');
-    if (saved === 'dark') return true;
     if (saved === 'light') return false;
+    if (saved === 'dark') return true;
   } catch {}
-  if (typeof window !== 'undefined' && window.matchMedia) {
-    return window.matchMedia('(prefers-color-scheme: dark)').matches;
+  if (typeof document !== 'undefined') {
+    return document.documentElement.classList.contains('dark') || true;
   }
-  return false;
+  return true;
 }
 
 export default function LightDarkToggle({
@@ -40,37 +37,12 @@ export default function LightDarkToggle({
       }
     };
 
-    const mediaQuery = window.matchMedia?.('(prefers-color-scheme: dark)');
-    const handleMediaChange = (e) => {
-      try {
-        if (!localStorage.getItem('theme')) {
-          setIsDark(e.matches);
-        }
-      } catch {
-        setIsDark(e.matches);
-      }
-    };
-
     window.addEventListener('portfolio:theme-change', handleThemeEvent);
     window.addEventListener('storage', handleStorage);
-    if (mediaQuery) {
-      if (mediaQuery.addEventListener) {
-        mediaQuery.addEventListener('change', handleMediaChange);
-      } else {
-        mediaQuery.addListener(handleMediaChange);
-      }
-    }
 
     return () => {
       window.removeEventListener('portfolio:theme-change', handleThemeEvent);
       window.removeEventListener('storage', handleStorage);
-      if (mediaQuery) {
-        if (mediaQuery.removeEventListener) {
-          mediaQuery.removeEventListener('change', handleMediaChange);
-        } else {
-          mediaQuery.removeListener(handleMediaChange);
-        }
-      }
     };
   }, []);
 

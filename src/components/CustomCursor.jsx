@@ -79,6 +79,8 @@ export default function CustomCursor() {
 
     const handleMotionChange = (e) => {
       reducedMotion = e.matches;
+      updateTransitionCss();
+      syncTargetScale();
     };
 
     motionQuery.addEventListener?.('change', handleMotionChange);
@@ -87,11 +89,41 @@ export default function CustomCursor() {
     let visible = lastPointerRef.current.visible;
     let lastTime = performance.now();
     let lastTouchTime = 0;
+    let isHovering = false;
+    let isPressed = false;
 
     const target = { x: lastPointerRef.current.x, y: lastPointerRef.current.y };
     const current = { x: lastPointerRef.current.x, y: lastPointerRef.current.y };
     let currentScale = 1;
     let targetScale = 1;
+
+    const updateTransitionCss = () => {
+      cursorEl.style.transition = reducedMotion
+        ? 'none'
+        : 'opacity 220ms cubic-bezier(0.22, 1, 0.36, 1), background-color 220ms cubic-bezier(0.22, 1, 0.36, 1), border-color 220ms cubic-bezier(0.22, 1, 0.36, 1)';
+    };
+    updateTransitionCss();
+
+    const syncTargetScale = () => {
+      if (reducedMotion) {
+        targetScale = 1;
+      } else if (isPressed) {
+        targetScale = isHovering ? 1.15 : 0.85;
+      } else {
+        targetScale = isHovering ? 1.4 : 1;
+      }
+    };
+
+    const syncVisualState = () => {
+      if (isHovering) {
+        cursorEl.style.backgroundColor = 'rgba(114, 181, 149, 0.16)';
+        cursorEl.style.borderColor = '#8CD1B0';
+      } else {
+        cursorEl.style.backgroundColor = 'rgba(128, 128, 128, 0.22)';
+        cursorEl.style.borderColor = '#72B595';
+      }
+    };
+    syncVisualState();
 
     const setVisibility = (nextVisible) => {
       lastPointerRef.current.visible = nextVisible;
@@ -101,7 +133,7 @@ export default function CustomCursor() {
     };
 
     const applyTransform = () => {
-      cursorEl.style.transform = `translate3d(${current.x}px, ${current.y}px, 0) translate(-50%, -50%) scale(${currentScale})`;
+      cursorEl.style.transform = `translate3d(${current.x.toFixed(2)}px, ${current.y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${currentScale.toFixed(4)})`;
     };
 
     if (visible && target.x >= 0 && target.y >= 0) {
@@ -111,7 +143,7 @@ export default function CustomCursor() {
 
     const step = (now) => {
       rafId = 0;
-      const dt = Math.min(Math.max((now - lastTime) / 1000, 0), 0.05);
+      const dt = Math.min(Math.max((now - lastTime) / 1000, 0.001), 0.05);
       lastTime = now;
 
       if (reducedMotion) {
@@ -122,8 +154,8 @@ export default function CustomCursor() {
         return;
       }
 
-      const posFactor = 1 - Math.exp(-26 * dt);
-      const scaleFactor = 1 - Math.exp(-18 * dt);
+      const posFactor = 1 - Math.exp(-16 * dt);
+      const scaleFactor = 1 - Math.exp(-11 * dt);
 
       current.x += (target.x - current.x) * posFactor;
       current.y += (target.y - current.y) * posFactor;
@@ -132,9 +164,9 @@ export default function CustomCursor() {
       applyTransform();
 
       const settled =
-        Math.abs(target.x - current.x) < 0.05 &&
-        Math.abs(target.y - current.y) < 0.05 &&
-        Math.abs(targetScale - currentScale) < 0.002;
+        Math.abs(target.x - current.x) < 0.02 &&
+        Math.abs(target.y - current.y) < 0.02 &&
+        Math.abs(targetScale - currentScale) < 0.001;
 
       if (!settled && visible) {
         rafId = requestAnimationFrame(step);
@@ -148,17 +180,18 @@ export default function CustomCursor() {
 
     const wake = () => {
       if (!rafId) {
-        lastTime = performance.now();
+        lastTime = performance.now() - 1000 / 60;
         rafId = requestAnimationFrame(step);
       }
     };
 
     const updateHoverState = (eventTarget) => {
-      const isInteractive =
+      const nextHovering =
         eventTarget instanceof Element && Boolean(eventTarget.closest(INTERACTIVE_SELECTOR));
-      const nextScale = isInteractive && !reducedMotion ? 1.35 : 1;
-      if (nextScale !== targetScale) {
-        targetScale = nextScale;
+      if (nextHovering !== isHovering) {
+        isHovering = nextHovering;
+        syncVisualState();
+        syncTargetScale();
         if (visible) wake();
       }
     };
@@ -205,6 +238,20 @@ export default function CustomCursor() {
       updatePosition(e.clientX, e.clientY, e.target);
     };
 
+    const handlePointerDown = (e) => {
+      if (e.pointerType === 'touch') return;
+      isPressed = true;
+      syncTargetScale();
+      if (visible) wake();
+    };
+
+    const handlePointerUp = () => {
+      if (!isPressed) return;
+      isPressed = false;
+      syncTargetScale();
+      if (visible) wake();
+    };
+
     const handlePointerOver = (e) => {
       if (e.pointerType === 'touch') return;
       if (isOverIframe(e.target)) {
@@ -216,7 +263,10 @@ export default function CustomCursor() {
 
     const handlePointerOut = (e) => {
       if (!e.relatedTarget || isOverIframe(e.relatedTarget)) {
-        targetScale = 1;
+        isHovering = false;
+        isPressed = false;
+        syncVisualState();
+        syncTargetScale();
         setVisibility(false);
       }
     };
@@ -227,7 +277,10 @@ export default function CustomCursor() {
     };
 
     const handlePointerLeave = () => {
-      targetScale = 1;
+      isHovering = false;
+      isPressed = false;
+      syncVisualState();
+      syncTargetScale();
       setVisibility(false);
       if (rafId) {
         cancelAnimationFrame(rafId);
@@ -235,20 +288,33 @@ export default function CustomCursor() {
       }
     };
 
-    window.addEventListener('pointermove', handlePointerMove, { passive: true });
-    window.addEventListener('mousemove', handleMouseMove, { passive: true });
-    window.addEventListener('pointerover', handlePointerOver, { passive: true });
-    window.addEventListener('pointerout', handlePointerOut, { passive: true });
+    const supportsPointer = 'PointerEvent' in window;
+    if (supportsPointer) {
+      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      window.addEventListener('pointerdown', handlePointerDown, { passive: true });
+      window.addEventListener('pointerup', handlePointerUp, { passive: true });
+      window.addEventListener('pointercancel', handlePointerUp, { passive: true });
+      window.addEventListener('pointerover', handlePointerOver, { passive: true });
+      window.addEventListener('pointerout', handlePointerOut, { passive: true });
+    } else {
+      window.addEventListener('mousemove', handleMouseMove, { passive: true });
+    }
     window.addEventListener('touchstart', handleTouchStart, { passive: true });
     document.documentElement.addEventListener('mouseleave', handlePointerLeave);
     window.addEventListener('blur', handlePointerLeave);
 
     return () => {
       if (rafId) cancelAnimationFrame(rafId);
-      window.removeEventListener('pointermove', handlePointerMove);
-      window.removeEventListener('mousemove', handleMouseMove);
-      window.removeEventListener('pointerover', handlePointerOver);
-      window.removeEventListener('pointerout', handlePointerOut);
+      if (supportsPointer) {
+        window.removeEventListener('pointermove', handlePointerMove);
+        window.removeEventListener('pointerdown', handlePointerDown);
+        window.removeEventListener('pointerup', handlePointerUp);
+        window.removeEventListener('pointercancel', handlePointerUp);
+        window.removeEventListener('pointerover', handlePointerOver);
+        window.removeEventListener('pointerout', handlePointerOut);
+      } else {
+        window.removeEventListener('mousemove', handleMouseMove);
+      }
       window.removeEventListener('touchstart', handleTouchStart);
       document.documentElement.removeEventListener('mouseleave', handlePointerLeave);
       window.removeEventListener('blur', handlePointerLeave);
