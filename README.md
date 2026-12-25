@@ -18,15 +18,16 @@ Personal portfolio website of **Parv Shah** (`parvvcodes`), a Computer Science u
 - **02 / Skills (`TechStack.jsx`):** Continuous right-to-left rolling marquee grouped into 6 categories (`Languages`, `Frontend`, `Backend`, `Data Science`, `Database`, `Tools`) with Devicon icons and mobile-optimized pill sizing.
 - **03 / Projects (`Projects.jsx`):** Featured project cards (`RepoLens - GitHub Repository Intelligence Platform`, `CSV DataLens - CSV Analytics Dashboard`) with tech badges, GitHub links, mobile swipe carousel, and `react-modal` detail views with a custom HTML5 video demo player.
 - **04 / Experience (`Experience.jsx`):** Work experience card highlighting Python Developer internship work at Promount Technologies LLP (churn/loan default prediction models, market basket analysis, and end-to-end ML pipelines).
-- **05 / Contact, Footer & Privacy (`Contact.jsx`, `Footer.jsx`, `CookieConsent.jsx`, `privacy.html`):** Direct contact links (email, phone, location), validated Google Apps Script-backed inquiry form with honeypot spam guard and inline confirmation, quick footer navigation, region-aware GA4 cookie consent banner (`src/utils/analytics.js`), and a dedicated static Privacy Policy page (`public/privacy.html`).
+- **05 / Contact, Footer, Privacy & Security (`Contact.jsx`, `Footer.jsx`, `CookieConsent.jsx`, `privacy.html`, `apps-script/Code.gs`, `SECURITY.md`):** Direct contact links (email, phone, location), validated Google Apps Script-backed inquiry form (`apps-script/Code.gs`) with honeypot spam guard, Cloudflare Turnstile verification support, server-side rate limiting, inline confirmation, quick footer navigation, region-aware GA4 cookie consent banner (`src/utils/analytics.js`), dedicated static Privacy Policy page (`public/privacy.html`), centralized URL/input sanitization (`src/utils/url.js`, `src/utils/validation.js`), and build-time Content Security Policy (`vite.config.js`).
 
 ---
 
 ## Tech Stack
 
 - **Framework:** [React](https://react.dev/) (`^18.2.0`), `react-dom` (`^18.2.0`)
-- **Build Tool:** [Vite](https://vitejs.dev/) (`^5.0.8`), `@vitejs/plugin-react` (`^4.2.1`)
-- **Styling:** [Tailwind CSS](https://tailwindcss.com/) (`^3.4.0`), PostCSS (`^8.4.32`), Autoprefixer (`^10.4.16`)
+- **Build Tool:** [Vite](https://vitejs.dev/) (`^6.4.6`), `@vitejs/plugin-react` (`^4.2.1`)
+- **Styling:** [Tailwind CSS](https://tailwindcss.com/) (`^3.4.19`), PostCSS (`^8.4.32`), Autoprefixer (`^10.7.1`)
+- **Backend & Security:** Google Apps Script Web App (`apps-script/Code.gs`), Cloudflare Turnstile, build-time CSP (`vite.config.js`)
 - **Modals & Effects:** `react-modal` (`^3.16.1`), WebGL2 fluid simulation (`SplashCursor.jsx`)
 - **Icons & Typography:** Custom inline SVGs, Devicon CDN icons, Google Fonts (`Instrument Sans`, `JetBrains Mono`)
 
@@ -36,8 +37,12 @@ Personal portfolio website of **Parv Shah** (`parvvcodes`), a Computer Science u
 
 ```text
 Portfolio/
-├── .github/workflows/
-│   └── deploy.yml               # GitHub Pages CI/CD deployment on push to main
+├── .github/
+│   ├── workflows/
+│   │   └── deploy.yml           # GitHub Pages CI/CD deployment on push to main
+│   └── dependabot.yml           # Weekly npm & GitHub Actions dependency updates
+├── apps-script/
+│   └── Code.gs                  # Hardened Google Apps Script contact form backend
 ├── public/
 │   ├── projects/
 │   │   ├── csvdatalens.jpg      # CSV DataLens project preview
@@ -45,17 +50,21 @@ Portfolio/
 │   ├── videos/
 │   │   ├── csv-datalens.mp4     # CSV DataLens walkthrough demo video
 │   │   └── repolens.mp4         # RepoLens walkthrough demo video
+│   ├── 404.css                  # Stylesheet for custom static 404 page
 │   ├── 404.html                 # Custom static 404 page
 │   ├── favicon.svg              # Browser tab icon
+│   ├── ga-init.js               # External GA4 loader (CSP-friendly, consent-gated)
 │   ├── hero-poster.jpg          # CRT channel fallback poster image
 │   ├── hero-video.mp4           # CRT channel 3 waterfall video
 │   ├── logo-dark.svg            # Dark mode PS monogram SVG (used in 404.html)
 │   ├── og-image.jpg             # Branded 1200x630 Open Graph / Twitter share image
 │   ├── og-image.png             # High-res 1200x630 PNG master share image
 │   ├── Parv_Shah_Resume.pdf     # Viewable & downloadable resume PDF
+│   ├── privacy.css              # Stylesheet for static Privacy Policy page
 │   ├── privacy.html             # Static Privacy Policy page
 │   ├── robots.txt               # Search crawler rules
-│   └── sitemap.xml              # Site map for GitHub Pages URL
+│   ├── sitemap.xml              # Site map for GitHub Pages URL
+│   └── theme-init.js            # External theme boot script (CSP-friendly)
 ├── src/
 │   ├── assets/
 │   │   └── parv.jpg             # Profile photo
@@ -77,15 +86,21 @@ Portfolio/
 │   │   ├── SplashCursor.jsx     # Interactive WebGL2 fluid splash cursor
 │   │   └── TechStack.jsx        # 02 / Skills: rolling category marquee
 │   ├── utils/
-│   │   └── analytics.js         # Consent storage & GA4 event tracking helpers
+│       ├── analytics.js         # Consent storage & GA4 event tracking helpers
+│       ├── url.js               # URL protocol sanitization & safe external link helpers
+│       └── validation.js        # Contact form input & server error sanitization
 │   ├── App.jsx                  # Root layout & section composition
 │   ├── index.css                # Tailwind directives, CRT, hero & marquee styles
 │   └── main.jsx                 # React entry point
-├── index.html                   # HTML shell, theme boot script & SEO meta tags
+├── tests/
+│   └── security.test.mjs        # Security unit tests (validation, URLs, Apps Script)
+├── .env.example                 # Public Vite environment variable template
+├── index.html                   # HTML shell & SEO/OG meta tags
 ├── package.json                 # Dependencies & npm scripts
 ├── postcss.config.js            # PostCSS config
+├── SECURITY.md                  # Security architecture, Turnstile & Apps Script setup
 ├── tailwind.config.js           # Custom palette, fonts & darkMode config
-└── vite.config.js               # Vite config (base: '/Portfolio/')
+└── vite.config.js               # Vite config (base: '/Portfolio/') & build-time CSP
 ```
 
 ---
@@ -103,26 +118,36 @@ Portfolio/
    npm install
    ```
 
-3. **Start the development server:**
+3. **Configure optional environment variables:**
+   Copy `.env.example` to `.env.local` if testing Cloudflare Turnstile or a custom Apps Script deployment locally:
+   ```bash
+   cp .env.example .env.local
+   ```
+   *(Never put `TURNSTILE_SECRET_KEY` or private credentials in any `VITE_*` variable; secrets belong in Google Apps Script Script Properties. See [SECURITY.md](SECURITY.md) for full setup instructions.)*
+
+4. **Start the development server:**
    ```bash
    npm run dev
    ```
    Open the local URL printed in the terminal (e.g. `http://localhost:5173/Portfolio/`).
 
-4. **Build and preview for production:**
+5. **Run security tests & production build:**
    ```bash
+   node --test tests/security.test.mjs
    npm run build
    npm run preview
    ```
 
 ---
 
-## Deployment
+## Deployment & Security
 
 ### GitHub Pages (Automated)
 
 Configured via `.github/workflows/deploy.yml` and `vite.config.js` (`base: '/Portfolio/'`):
 - Pushing to `main` automatically runs `npm ci`, `npm run build`, and deploys `dist/` to GitHub Pages.
+- Optional repository variables (`VITE_TURNSTILE_SITE_KEY`, `VITE_CONTACT_SCRIPT_URL`) under **Settings -> Secrets and variables -> Actions -> Variables** are injected at build time.
+- See [SECURITY.md](SECURITY.md) for Cloudflare Turnstile setup, Google Apps Script Script Properties, Content Security Policy details, and GitHub Pages header limitations.
 
 ---
 
