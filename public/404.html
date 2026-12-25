@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,9 +12,48 @@
       href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
       rel="stylesheet"
     />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var isDark = saved === 'dark' || (saved !== 'light' && prefersDark);
+          document.documentElement.classList.toggle('dark', isDark);
+          document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
     <style>
       :root {
-        color-scheme: dark;
+        --bg: #F7F5F0;
+        --surface: #FDFCF9;
+        --elevated: #EFECE4;
+        --border: rgba(24, 27, 24, 0.1);
+        --ink: #181B18;
+        --ink-heading: #181B18;
+        --ink-secondary: #4E544E;
+        --ink-muted: #6B726B;
+        --accent: #66B78C;
+        --accent-text: #23533D;
+        --accent-hover: #58A87E;
+        --accent-ink: #0C1412;
+        --topbar-bg: rgba(255, 255, 255, 0.92);
+      }
+
+      html.dark {
+        --bg: #0C1412;
+        --surface: #121D1A;
+        --elevated: #0C1412;
+        --border: rgba(236, 238, 235, 0.1);
+        --ink: #ECEEEB;
+        --ink-heading: #FFFFFF;
+        --ink-secondary: #A6ACA7;
+        --ink-muted: #7F8681;
+        --accent: #66B78C;
+        --accent-text: #66B78C;
+        --accent-hover: #78C59C;
+        --accent-ink: #0C1412;
+        --topbar-bg: rgba(12, 20, 18, 0.92);
       }
 
       * {
@@ -25,8 +64,8 @@
         margin: 0;
         min-height: 100vh;
         min-height: 100dvh;
-        background-color: #080A06;
-        color: #ECEEEB;
+        background-color: var(--bg);
+        color: var(--ink);
         font-family: 'Instrument Sans', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
         -webkit-font-smoothing: antialiased;
         -moz-osx-font-smoothing: grayscale;
@@ -42,8 +81,8 @@
       .topbar {
         width: 100%;
         height: 4rem;
-        border-bottom: 1px solid rgba(39, 39, 42, 0.8);
-        background-color: rgba(8, 10, 6, 0.95);
+        border-bottom: 4px solid var(--accent);
+        background-color: var(--topbar-bg);
         backdrop-filter: blur(12px);
       }
 
@@ -64,7 +103,7 @@
         font-size: 0.9375rem;
         font-weight: 500;
         letter-spacing: -0.01em;
-        color: #FFFFFF;
+        color: var(--ink-heading);
       }
 
       .brand img {
@@ -86,8 +125,9 @@
         max-width: 34rem;
         padding: 2rem;
         border-radius: 1rem;
-        background-color: #111410;
-        border: 1px solid rgba(236, 238, 235, 0.1);
+        background-color: var(--surface);
+        border: 1px solid var(--border);
+        border-top: 4px solid var(--accent);
       }
 
       .status {
@@ -97,7 +137,7 @@
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         font-size: 0.75rem;
         letter-spacing: 0.04em;
-        color: #C8FF00;
+        color: var(--accent-text);
         margin-bottom: 1rem;
       }
 
@@ -105,7 +145,7 @@
         width: 0.4375rem;
         height: 0.4375rem;
         border-radius: 9999px;
-        background-color: #C8FF00;
+        background-color: var(--accent);
       }
 
       h1 {
@@ -114,14 +154,14 @@
         font-weight: 700;
         letter-spacing: -0.03em;
         line-height: 1.08;
-        color: #FFFFFF;
+        color: var(--ink-heading);
       }
 
       p {
         margin: 0.875rem 0 0;
         font-size: 0.9375rem;
         line-height: 1.6;
-        color: #A6ACA7;
+        color: var(--ink-secondary);
       }
 
       .actions {
@@ -138,28 +178,28 @@
         height: 2.75rem;
         padding: 0 1.25rem;
         border-radius: 0.5rem;
-        background-color: #C8FF00;
-        color: #080A06;
+        background-color: var(--accent);
+        color: var(--accent-ink);
         font-size: 0.875rem;
         font-weight: 600;
-        transition: opacity 150ms ease;
+        transition: background-color 150ms ease;
       }
 
       .btn-primary:hover {
-        opacity: 0.9;
+        background-color: var(--accent-hover);
       }
 
       .links-section {
         margin-top: 1.75rem;
         padding-top: 1.25rem;
-        border-top: 1px solid rgba(236, 238, 235, 0.09);
+        border-top: 1px solid var(--border);
       }
 
       .links-label {
         margin: 0 0 0.75rem;
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         font-size: 0.75rem;
-        color: #7F8681;
+        color: var(--ink-muted);
       }
 
       .links-grid {
@@ -174,23 +214,23 @@
         justify-content: space-between;
         padding: 0.625rem 0.875rem;
         border-radius: 0.5rem;
-        background-color: #080A06;
-        border: 1px solid rgba(236, 238, 235, 0.1);
+        background-color: var(--elevated);
+        border: 1px solid var(--border);
         font-size: 0.875rem;
         font-weight: 500;
-        color: #ECEEEB;
+        color: var(--ink);
         transition: border-color 150ms ease, color 150ms ease;
       }
 
       .section-link:hover {
-        border-color: #C8FF00;
-        color: #C8FF00;
+        border-color: var(--accent);
+        color: var(--accent-text);
       }
 
       .section-link span {
         font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
         font-size: 0.75rem;
-        color: #7F8681;
+        color: var(--ink-muted);
       }
 
       @media (min-width: 640px) {
