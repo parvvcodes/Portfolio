@@ -7,6 +7,7 @@ import {
   ArrowUpRightIcon,
   CheckIcon,
 } from './Icons.jsx';
+import { sanitizeHref } from '../utils/url.js';
 
 export const projects = [
   {
@@ -125,6 +126,8 @@ Modal.setAppElement('#root');
 
 function ProjectCard({ project, index, onOpenModal }) {
   const indexLabel = String(index + 1).padStart(2, '0');
+  const safeGithubUrl = sanitizeHref(project.github, { allowRelative: false });
+  const safeVideoUrl = hasDemo(project.video) ? sanitizeHref(project.video, { allowRelative: true }) : null;
 
   return (
     <article
@@ -185,20 +188,22 @@ function ProjectCard({ project, index, onOpenModal }) {
         </div>
 
         <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4">
-          <a
-            href={project.github}
-            onClick={(e) => e.stopPropagation()}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="group/code inline-flex items-center gap-2 text-sm font-medium text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
-          >
-            <GitHubIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
-            <span>Code</span>
-          </a>
-
-          {hasDemo(project.video) && (
+          {safeGithubUrl && (
             <a
-              href={project.video}
+              href={safeGithubUrl}
+              onClick={(e) => e.stopPropagation()}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group/code inline-flex items-center gap-2 text-sm font-medium text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+            >
+              <GitHubIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
+              <span>Code</span>
+            </a>
+          )}
+
+          {safeVideoUrl && (
+            <a
+              href={safeVideoUrl}
               onClick={(e) => e.stopPropagation()}
               target="_blank"
               rel="noopener noreferrer"
@@ -594,19 +599,21 @@ export default function Projects() {
                     </div>
 
                     <div className="pt-3 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4 text-sm mt-auto">
-                      <a
-                        href={project.github}
-                        onClick={(e) => e.stopPropagation()}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group/code min-h-[44px] inline-flex items-center gap-1.5 text-ink-primary dark:text-ink-dark-primary font-medium"
-                      >
-                        <GitHubIcon className="w-4 h-4 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
-                        <span>Code</span>
-                      </a>
-                      {hasDemo(project.video) && (
+                      {sanitizeHref(project.github, { allowRelative: false }) && (
                         <a
-                          href={project.video}
+                          href={sanitizeHref(project.github, { allowRelative: false })}
+                          onClick={(e) => e.stopPropagation()}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group/code min-h-[44px] inline-flex items-center gap-1.5 text-ink-primary dark:text-ink-dark-primary font-medium"
+                        >
+                          <GitHubIcon className="w-4 h-4 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
+                          <span>Code</span>
+                        </a>
+                      )}
+                      {hasDemo(project.video) && sanitizeHref(project.video, { allowRelative: true }) && (
+                        <a
+                          href={sanitizeHref(project.video, { allowRelative: true })}
                           onClick={(e) => e.stopPropagation()}
                           target="_blank"
                           rel="noopener noreferrer"
@@ -880,15 +887,17 @@ export default function Projects() {
             </div>
 
             <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center justify-between gap-3">
-              <a
-                href={selectedProject.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm transition-colors duration-150 ease-craft"
-              >
-                <GitHubIcon className="w-4 h-4" />
-                <span>View source code</span>
-              </a>
+              {sanitizeHref(selectedProject.github, { allowRelative: false }) && (
+                <a
+                  href={sanitizeHref(selectedProject.github, { allowRelative: false })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-11 w-full sm:w-auto inline-flex items-center justify-center gap-2 px-5 rounded-lg bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg font-medium text-sm transition-colors duration-150 ease-craft"
+                >
+                  <GitHubIcon className="w-4 h-4" />
+                  <span>View source code</span>
+                </a>
+              )}
 
               <button
                 type="button"

@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useMemo, useCallback } from 'react';
 import { projects } from './Projects.jsx';
+import { safeOpenExternal } from '../utils/url.js';
 import {
   SearchIcon,
   CloseIcon,
@@ -395,7 +396,7 @@ export default function SearchModal({ isOpen, onClose }) {
       if (entry.action === 'view-resume') {
         unlockScroll();
         onClose();
-        window.open(`${import.meta.env.BASE_URL}Parv_Shah_Resume.pdf`, '_blank', 'noopener,noreferrer');
+        safeOpenExternal(`${import.meta.env.BASE_URL}Parv_Shah_Resume.pdf`, { allowRelative: true });
         return;
       }
 
@@ -416,7 +417,7 @@ export default function SearchModal({ isOpen, onClose }) {
       if (entry.action === 'external') {
         unlockScroll();
         onClose();
-        window.open(entry.url, '_blank', 'noopener,noreferrer');
+        safeOpenExternal(entry.url, { allowRelative: false });
         return;
       }
 

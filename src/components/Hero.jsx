@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import RetroCRT from './RetroCRT.jsx';
+import { sanitizeHref } from '../utils/url.js';
 import {
   ArrowRightIcon,
   ChevronDownIcon,
@@ -159,23 +160,27 @@ export default function Hero() {
 
             {/* Quiet Social Links */}
             <div className="order-6 lg:order-none flex flex-wrap items-center justify-center gap-6 lg:justify-start lg:gap-5 sm:mt-1 lg:mt-4">
-              {socialLinks.map(({ id, href, label, external, Icon, activeClass, interactionClass }) => (
-                <a
-                  key={id}
-                  href={href}
-                  target={external ? '_blank' : undefined}
-                  rel={external ? 'noopener noreferrer' : undefined}
-                  aria-label={label}
-                  onClick={() => setActiveSocial(id)}
-                  className={`min-h-[40px] sm:min-h-[44px] lg:min-h-0 inline-flex items-center justify-center transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
-                    activeSocial === id
-                      ? activeClass
-                      : `text-ink-secondary dark:text-ink-dark-secondary ${interactionClass}`
-                  }`}
-                >
-                  <Icon className="w-[18px] h-[18px] shrink-0" />
-                </a>
-              ))}
+              {socialLinks.map(({ id, href, label, external, Icon, activeClass, interactionClass }) => {
+                const safeHref = sanitizeHref(href, { allowRelative: false, allowMailto: !external });
+                if (!safeHref) return null;
+                return (
+                  <a
+                    key={id}
+                    href={safeHref}
+                    target={external ? '_blank' : undefined}
+                    rel={external ? 'noopener noreferrer' : undefined}
+                    aria-label={label}
+                    onClick={() => setActiveSocial(id)}
+                    className={`min-h-[40px] sm:min-h-[44px] lg:min-h-0 inline-flex items-center justify-center transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
+                      activeSocial === id
+                        ? activeClass
+                        : `text-ink-secondary dark:text-ink-dark-secondary ${interactionClass}`
+                    }`}
+                  >
+                    <Icon className="w-[18px] h-[18px] shrink-0" />
+                  </a>
+                );
+              })}
             </div>
           </div>
 

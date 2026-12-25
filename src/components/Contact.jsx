@@ -1,30 +1,42 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { MailIcon, PhoneIcon, MapPinIcon, ArrowUpRightIcon, CheckIcon, CloseIcon } from './Icons.jsx';
 import { trackEvent } from '../utils/analytics.js';
+import { isValidAppsScriptUrl } from '../utils/url.js';
+import {
+  CONTACT_LIMITS,
+  validateContactForm,
+  sanitizeServerError,
+} from '../utils/validation.js';
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const CONTACT_SCRIPT_URL =
   import.meta.env.VITE_CONTACT_SCRIPT_URL ||
   'https://script.google.com/macros/s/AKfycbxKj1fN__sLRWQeIDlJ0nOe3EepkC2hkTjvtCEXcP_zGn_Y6lncGds1N-eE7Bei2j8/exec';
+const TURNSTILE_SITE_KEY = (import.meta.env.VITE_TURNSTILE_SITE_KEY || '').trim();
 const REQUEST_TIMEOUT_MS = 15000;
+// UX-only accidental double-submit guard; authoritative rate limiting is enforced server-side in Code.gs
+const SUBMIT_COOLDOWN_MS = 30000;
+const COOLDOWN_STORAGE_KEY = 'contact_last_submit_at';
+const GENERIC_SUBMIT_ERROR =
+  'Could not send your message right now. Please try again or email shahparv100@gmail.com directly.';
 
-function validateContactForm({ name, email, message }) {
-  const nextErrors = {};
-  const trimmedName = name.trim();
-  const trimmedEmail = email.trim();
-  const trimmedMessage = message.trim();
+function getRemainingCooldownSeconds() {
+  try {
+    const raw = sessionStorage.getItem(COOLDOWN_STORAGE_KEY);
+    if (!raw) return 0;
+    const elapsed = Date.now() - Number(raw);
+    if (!Number.isFinite(elapsed) || elapsed < 0 || elapsed >= SUBMIT_COOLDOWN_MS) {
+      return 0;
+    }
+    return Math.ceil((SUBMIT_COOLDOWN_MS - elapsed) / 1000);
+  } catch {
+    return 0;
+  }
+}
 
-  if (trimmedName.length < 2 || trimmedName.length > 120) {
-    nextErrors.name = 'Please enter your name (2–120 characters).';
-  }
-  if (!EMAIL_PATTERN.test(trimmedEmail) || trimmedEmail.length > 254) {
-    nextErrors.email = 'Please enter a valid email address.';
-  }
-  if (trimmedMessage.length < 10 || trimmedMessage.length > 5000) {
-    nextErrors.message = 'Please enter a short message (10–5000 characters).';
-  }
-
-  return nextErrors;
+function recordSuccessfulSubmit() {
+  try {
+    sessionStorage.setItem(COOLDOWN_STORAGE_KEY, String(Date.now()));
+  } catch {}
 }
 
 export default function Contact() {
@@ -32,11 +44,125 @@ export default function Contact() {
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [honeypot, setHoneypot] = useState('');
+  const [turnstileToken, setTurnstileToken] = useState('');
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
   const [submitError, setSubmitError] = useState('');
 
+  const turnstileContainerRef = useRef(null);
+  const turnstileWidgetIdRef = useRef(null);
+
   const isSubmitting = status === 'submitting';
+
+  useEffect(() => {
+    if (!TURNSTILE_SITE_KEY) return undefined;
+
+    let cancelled = false;
+
+    const renderWidget = () => {
+      if (
+        cancelled ||
+        !window.turnstile ||
+        !turnstileContainerRef.current ||
+        turnstileWidgetIdRef.current !== null
+      ) {
+        return;
+      }
+
+      turnstileWidgetIdRef.current = window.turnstile.render(turnstileContainerRef.current, {
+        sitekey: TURNSTILE_SITE_KEY,
+        theme: 'auto',
+        callback: (token) => {
+          setTurnstileToken(typeof token === 'string' ? token : '');
+          setErrors((prev) => {
+            if (!prev.turnstile) return prev;
+            const next = { ...prev };
+            delete next.turnstile;
+            return next;
+          });
+        },
+        'expired-callback': () => {
+          setTurnstileToken('');
+          if (turnstileWidgetIdRef.current !== null && window.turnstile?.reset) {
+            try {
+              window.turnstile.reset(turnstileWidgetIdRef.current);
+            } catch {}
+          }
+          setErrors((prev) => ({
+            ...prev,
+            turnstile: 'Verification expired. Please complete the check again.',
+          }));
+        },
+        'timeout-callback': () => {
+          setTurnstileToken('');
+          if (turnstileWidgetIdRef.current !== null && window.turnstile?.reset) {
+            try {
+              window.turnstile.reset(turnstileWidgetIdRef.current);
+            } catch {}
+          }
+          setErrors((prev) => ({
+            ...prev,
+            turnstile: 'Verification timed out. Please try again.',
+          }));
+        },
+        'error-callback': () => {
+          setTurnstileToken('');
+          setErrors((prev) => ({
+            ...prev,
+            turnstile: 'Verification could not be completed. Please retry.',
+          }));
+        },
+      });
+    };
+
+    const handleScriptError = () => {
+      if (cancelled) return;
+      setTurnstileToken('');
+      setErrors((prev) => ({
+        ...prev,
+        turnstile: 'Verification widget failed to load. Please disable blockers or email directly.',
+      }));
+    };
+
+    if (window.turnstile) {
+      renderWidget();
+    } else {
+      const existingScript = document.querySelector(
+        'script[src^="https://challenges.cloudflare.com/turnstile/v0/api.js"]'
+      );
+      if (existingScript) {
+        existingScript.addEventListener('load', renderWidget, { once: true });
+        existingScript.addEventListener('error', handleScriptError, { once: true });
+      } else {
+        const script = document.createElement('script');
+        script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+        script.async = true;
+        script.defer = true;
+        script.addEventListener('load', renderWidget, { once: true });
+        script.addEventListener('error', handleScriptError, { once: true });
+        document.head.appendChild(script);
+      }
+    }
+
+    return () => {
+      cancelled = true;
+      if (turnstileWidgetIdRef.current !== null && window.turnstile?.remove) {
+        try {
+          window.turnstile.remove(turnstileWidgetIdRef.current);
+        } catch {}
+        turnstileWidgetIdRef.current = null;
+      }
+    };
+  }, []);
+
+  const resetTurnstile = () => {
+    setTurnstileToken('');
+    if (turnstileWidgetIdRef.current !== null && window.turnstile?.reset) {
+      try {
+        window.turnstile.reset(turnstileWidgetIdRef.current);
+      } catch {}
+    }
+  };
 
   const clearFieldError = (field) => {
     if (status === 'success' || status === 'error') {
@@ -61,7 +187,17 @@ export default function Contact() {
       return;
     }
 
-    const validationErrors = validateContactForm({ name, email, message });
+    const cooldownSeconds = getRemainingCooldownSeconds();
+    if (cooldownSeconds > 0) {
+      setSubmitError(`Please wait ${cooldownSeconds}s before sending another message.`);
+      setStatus('error');
+      return;
+    }
+
+    const { errors: validationErrors, sanitized } = validateContactForm({ name, email, message });
+    if (TURNSTILE_SITE_KEY && !turnstileToken) {
+      validationErrors.turnstile = 'Please complete the verification check before sending.';
+    }
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
       setStatus('idle');
@@ -69,9 +205,13 @@ export default function Contact() {
       return;
     }
 
-    const cleanName = name.trim();
-    const cleanEmail = email.trim();
-    const cleanMessage = message.trim();
+    if (!isValidAppsScriptUrl(CONTACT_SCRIPT_URL)) {
+      setSubmitError('Contact service is temporarily unavailable. Please email shahparv100@gmail.com directly.');
+      setStatus('error');
+      return;
+    }
+
+    const { name: cleanName, email: cleanEmail, message: cleanMessage } = sanitized;
 
     setErrors({});
     setSubmitError('');
@@ -80,41 +220,55 @@ export default function Contact() {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
 
+    let safeServerError = '';
     try {
+      const payload = {
+        name: cleanName,
+        email: cleanEmail,
+        message: cleanMessage,
+        company_website: honeypot.trim(),
+      };
+      if (TURNSTILE_SITE_KEY && turnstileToken) {
+        payload.turnstileToken = turnstileToken;
+      }
+
       // Send as text/plain to avoid CORS preflight failures on Google Apps Script Web Apps
       const response = await fetch(CONTACT_SCRIPT_URL, {
         method: 'POST',
+        credentials: 'omit',
+        referrerPolicy: 'strict-origin-when-cross-origin',
         headers: {
           'Content-Type': 'text/plain;charset=utf-8',
         },
-        body: JSON.stringify({
-          name: cleanName,
-          email: cleanEmail,
-          message: cleanMessage,
-          company_website: honeypot.trim(),
-        }),
+        body: JSON.stringify(payload),
         signal: controller.signal,
       });
 
       const result = await response.json().catch(() => null);
       if (!response.ok || !result?.ok) {
-        throw new Error(
-          result?.error || 'Could not send your message right now. Please try again.'
-        );
+        safeServerError = sanitizeServerError(result?.error, GENERIC_SUBMIT_ERROR);
+        throw new Error('SUBMIT_REJECTED');
       }
 
+      recordSuccessfulSubmit();
       trackEvent('contact_form_submit', { method: 'apps_script' });
 
       setName('');
       setEmail('');
       setMessage('');
       setHoneypot('');
+      resetTurnstile();
       setStatus('success');
     } catch (err) {
+      if (TURNSTILE_SITE_KEY) {
+        resetTurnstile();
+      }
       const errorMessage =
         err?.name === 'AbortError'
           ? 'Request timed out. Please try again or email shahparv100@gmail.com directly.'
-          : err?.message || 'Something went wrong. Please try again or email shahparv100@gmail.com directly.';
+          : err?.message === 'SUBMIT_REJECTED' && safeServerError
+            ? safeServerError
+            : GENERIC_SUBMIT_ERROR;
       setSubmitError(errorMessage);
       setStatus('error');
     } finally {
@@ -217,6 +371,7 @@ export default function Contact() {
                   id="contact-name"
                   type="text"
                   name="name"
+                  maxLength={CONTACT_LIMITS.MAX_NAME}
                   placeholder="Rahul Sharma"
                   value={name}
                   disabled={isSubmitting}
@@ -247,6 +402,7 @@ export default function Contact() {
                   id="contact-email"
                   type="email"
                   name="email"
+                  maxLength={CONTACT_LIMITS.MAX_EMAIL}
                   placeholder="rahul.sharma@example.com"
                   value={email}
                   disabled={isSubmitting}
@@ -277,6 +433,7 @@ export default function Contact() {
               <textarea
                 id="contact-message"
                 name="message"
+                maxLength={CONTACT_LIMITS.MAX_MESSAGE}
                 placeholder="Write a message"
                 value={message}
                 disabled={isSubmitting}
@@ -296,6 +453,17 @@ export default function Contact() {
                 </p>
               )}
             </div>
+
+            {TURNSTILE_SITE_KEY && (
+              <div>
+                <div ref={turnstileContainerRef} />
+                {errors.turnstile && (
+                  <p role="alert" className="mt-1.5 text-xs text-red-600 dark:text-red-400">
+                    {errors.turnstile}
+                  </p>
+                )}
+              </div>
+            )}
 
             {status === 'success' && (
               <div
