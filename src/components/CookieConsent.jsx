@@ -13,7 +13,9 @@ export default function CookieConsent() {
 
   useEffect(() => {
     const stored = getStoredConsent();
-    if (stored === 'accepted') {
+    if (window.location.hash === '#cookie-preferences') {
+      setVisible(true);
+    } else if (stored === 'accepted') {
       enableGA4();
     } else if (stored === 'declined') {
       disableGA4();
@@ -26,9 +28,16 @@ export default function CookieConsent() {
     const handleOpenPreferences = () => {
       setVisible(true);
     };
+    const handleHashChange = () => {
+      if (window.location.hash === '#cookie-preferences') {
+        setVisible(true);
+      }
+    };
     window.addEventListener('portfolio:open-cookie-preferences', handleOpenPreferences);
+    window.addEventListener('hashchange', handleHashChange);
     return () => {
       window.removeEventListener('portfolio:open-cookie-preferences', handleOpenPreferences);
+      window.removeEventListener('hashchange', handleHashChange);
     };
   }, []);
 
@@ -70,13 +79,12 @@ export default function CookieConsent() {
 
       <p className="mt-2.5 text-xs sm:text-[13px] leading-relaxed text-zinc-600 dark:text-zinc-400">
         This portfolio uses Google Analytics 4 only if you accept, to measure visits and contact form interactions.{' '}
-        <button
-          type="button"
-          onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-privacy'))}
+        <a
+          href={`${import.meta.env.BASE_URL}privacy.html`}
           className="underline underline-offset-2 text-zinc-900 dark:text-white hover:text-accent dark:hover:text-accent-dark transition-colors"
         >
           Privacy Policy
-        </button>
+        </a>
       </p>
 
       <div className="mt-4 flex items-center gap-2.5">

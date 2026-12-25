@@ -38,13 +38,12 @@ export default function Footer() {
           >
             Email
           </a>
-          <button
-            type="button"
-            onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-privacy'))}
+          <a
+            href={`${import.meta.env.BASE_URL}privacy.html`}
             className="min-h-[44px] sm:min-h-0 px-2 sm:px-0 inline-flex items-center hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-200"
           >
             Privacy
-          </button>
+          </a>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new CustomEvent('portfolio:open-cookie-preferences'))}

@@ -18,7 +18,7 @@ Personal portfolio website of **Parv Shah** (`parvvcodes`), a Computer Science u
 - **02 / Skills (`TechStack.jsx`):** Continuous right-to-left rolling marquee grouped into 6 categories (`Languages`, `Frontend`, `Backend`, `Data Science`, `Database`, `Tools`) with Devicon icons and mobile-optimized pill sizing.
 - **03 / Projects (`Projects.jsx`):** Featured project cards (`RepoLens - GitHub Repository Intelligence Platform`, `CSV DataLens - CSV Analytics Dashboard`) with tech badges, GitHub links, mobile swipe carousel, and `react-modal` detail views with a custom HTML5 video demo player.
 - **04 / Experience (`Experience.jsx`):** Work experience card highlighting Python Developer internship work at Promount Technologies LLP (churn/loan default prediction models, market basket analysis, and end-to-end ML pipelines).
-- **05 / Contact, Footer & Privacy (`Contact.jsx`, `Footer.jsx`, `CookieConsent.jsx`, `PrivacyModal.jsx`):** Direct contact links (email, phone, location), validated `mailto:`-backed inquiry form with honeypot spam guard, quick footer navigation, region-aware GA4 cookie consent banner (`src/utils/analytics.js`), and a Privacy Policy modal.
+- **05 / Contact, Footer & Privacy (`Contact.jsx`, `Footer.jsx`, `CookieConsent.jsx`, `privacy.html`):** Direct contact links (email, phone, location), validated Google Apps Script-backed inquiry form with honeypot spam guard and inline confirmation, quick footer navigation, region-aware GA4 cookie consent banner (`src/utils/analytics.js`), and a dedicated static Privacy Policy page (`public/privacy.html`).
 
 ---
 
@@ -50,7 +50,9 @@ Portfolio/
 │   ├── hero-poster.jpg          # CRT channel fallback poster image
 │   ├── hero-video.mp4           # CRT channel 3 waterfall video
 │   ├── logo-dark.svg            # Dark mode PS monogram SVG (used in 404.html)
+│   ├── og-image.png             # Branded 1200x630 Open Graph / Twitter share image
 │   ├── Parv_Shah_Resume.pdf     # Viewable & downloadable resume PDF
+│   ├── privacy.html             # Static Privacy Policy page
 │   ├── robots.txt               # Search crawler rules
 │   └── sitemap.xml              # Site map for GitHub Pages URL
 ├── src/
@@ -62,12 +64,11 @@ Portfolio/
 │   │   ├── CookieConsent.jsx    # Region-aware GA4 analytics consent banner
 │   │   ├── CustomCursor.jsx     # Custom fine-pointer ring cursor
 │   │   ├── Experience.jsx       # 04 / Experience: work history & ML skills
-│   │   ├── Footer.jsx           # Footer links, privacy/cookie triggers & copyright
+│   │   ├── Footer.jsx           # Footer links, privacy link, cookie trigger & copyright
 │   │   ├── Hero.jsx             # Landing hero, Resume menu & social links
 │   │   ├── Icons.jsx            # Shared inline SVG icons
 │   │   ├── LightDarkToggle.jsx  # Persistent light/dark theme switcher
 │   │   ├── Navbar.jsx           # Fixed header, mobile drawer & search trigger
-│   │   ├── PrivacyModal.jsx     # Privacy Policy modal dialog
 │   │   ├── Projects.jsx         # 03 / Projects: cards & detail/demo modal
 │   │   ├── RetroCRT.jsx         # Interactive SVG + Canvas CRT television
 │   │   ├── SearchModal.jsx      # Command palette search (Ctrl+K or /)
