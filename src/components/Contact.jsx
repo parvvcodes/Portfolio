@@ -1,8 +1,12 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { MailIcon, PhoneIcon, MapPinIcon, ArrowUpRightIcon, CheckIcon, CloseIcon } from './Icons.jsx';
 import { trackEvent } from '../utils/analytics.js';
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const CONTACT_SCRIPT_URL =
+  import.meta.env.VITE_CONTACT_SCRIPT_URL ||
+  'https://script.google.com/macros/s/AKfycbxKj1fN__sLRWQeIDlJ0nOe3EepkC2hkTjvtCEXcP_zGn_Y6lncGds1N-eE7Bei2j8/exec';
+const REQUEST_TIMEOUT_MS = 15000;
 
 function validateContactForm({ name, email, message }) {
   const nextErrors = {};
@@ -10,14 +14,14 @@ function validateContactForm({ name, email, message }) {
   const trimmedEmail = email.trim();
   const trimmedMessage = message.trim();
 
-  if (trimmedName.length < 2) {
-    nextErrors.name = 'Please enter your name (at least 2 characters).';
+  if (trimmedName.length < 2 || trimmedName.length > 120) {
+    nextErrors.name = 'Please enter your name (2–120 characters).';
   }
-  if (!EMAIL_PATTERN.test(trimmedEmail)) {
+  if (!EMAIL_PATTERN.test(trimmedEmail) || trimmedEmail.length > 254) {
     nextErrors.email = 'Please enter a valid email address.';
   }
-  if (trimmedMessage.length < 10) {
-    nextErrors.message = 'Please enter a short message (at least 10 characters).';
+  if (trimmedMessage.length < 10 || trimmedMessage.length > 5000) {
+    nextErrors.message = 'Please enter a short message (10–5000 characters).';
   }
 
   return nextErrors;
@@ -30,16 +34,14 @@ export default function Contact() {
   const [honeypot, setHoneypot] = useState('');
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState('idle');
+  const [submitError, setSubmitError] = useState('');
 
-  useEffect(() => {
-    if (status !== 'success') return undefined;
-    const timer = setTimeout(() => setStatus('idle'), 5000);
-    return () => clearTimeout(timer);
-  }, [status]);
+  const isSubmitting = status === 'submitting';
 
   const clearFieldError = (field) => {
-    if (status === 'success') {
+    if (status === 'success' || status === 'error') {
       setStatus('idle');
+      setSubmitError('');
     }
     if (errors[field]) {
       setErrors((prev) => {
@@ -50,8 +52,9 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
 
     // Silently block automated submissions that fill the hidden honeypot
     if (honeypot.trim() !== '') {
@@ -61,6 +64,8 @@ export default function Contact() {
     const validationErrors = validateContactForm({ name, email, message });
     if (Object.keys(validationErrors).length > 0) {
       setErrors(validationErrors);
+      setStatus('idle');
+      setSubmitError('');
       return;
     }
 
@@ -68,19 +73,53 @@ export default function Contact() {
     const cleanEmail = email.trim();
     const cleanMessage = message.trim();
 
-    const subject = encodeURIComponent(`Portfolio Inquiry from ${cleanName}`);
-    const body = encodeURIComponent(
-      `Name: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMessage}`
-    );
-
-    window.location.href = `mailto:shahparv100@gmail.com?subject=${subject}&body=${body}`;
-    trackEvent('contact_form_submit', { method: 'mailto' });
-
     setErrors({});
-    setName('');
-    setEmail('');
-    setMessage('');
-    setStatus('success');
+    setSubmitError('');
+    setStatus('submitting');
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT_MS);
+
+    try {
+      // Send as text/plain to avoid CORS preflight failures on Google Apps Script Web Apps
+      const response = await fetch(CONTACT_SCRIPT_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8',
+        },
+        body: JSON.stringify({
+          name: cleanName,
+          email: cleanEmail,
+          message: cleanMessage,
+          company_website: honeypot.trim(),
+        }),
+        signal: controller.signal,
+      });
+
+      const result = await response.json().catch(() => null);
+      if (!response.ok || !result?.ok) {
+        throw new Error(
+          result?.error || 'Could not send your message right now. Please try again.'
+        );
+      }
+
+      trackEvent('contact_form_submit', { method: 'apps_script' });
+
+      setName('');
+      setEmail('');
+      setMessage('');
+      setHoneypot('');
+      setStatus('success');
+    } catch (err) {
+      const errorMessage =
+        err?.name === 'AbortError'
+          ? 'Request timed out. Please try again or email shahparv100@gmail.com directly.'
+          : err?.message || 'Something went wrong. Please try again or email shahparv100@gmail.com directly.';
+      setSubmitError(errorMessage);
+      setStatus('error');
+    } finally {
+      clearTimeout(timeoutId);
+    }
   };
 
   return (
@@ -147,6 +186,7 @@ export default function Contact() {
           {/* Right: Contact Form */}
           <form
             onSubmit={handleSubmit}
+            noValidate
             className="lg:col-span-7 p-4 sm:p-6 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border space-y-5"
           >
             {/* Hidden honeypot field to silently trap automated bots */}
@@ -158,6 +198,8 @@ export default function Contact() {
                 name="company_website"
                 tabIndex={-1}
                 autoComplete="off"
+                data-lpignore="true"
+                data-1p-ignore="true"
                 value={honeypot}
                 onChange={(e) => setHoneypot(e.target.value)}
               />
@@ -177,13 +219,14 @@ export default function Contact() {
                   name="name"
                   placeholder="Rahul Sharma"
                   value={name}
+                  disabled={isSubmitting}
                   onChange={(e) => {
                     setName(e.target.value);
                     clearFieldError('name');
                   }}
                   aria-invalid={Boolean(errors.name)}
                   aria-describedby={errors.name ? 'contact-name-error' : undefined}
-                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
+                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
                   required
                 />
                 {errors.name && (
@@ -206,13 +249,14 @@ export default function Contact() {
                   name="email"
                   placeholder="rahul.sharma@example.com"
                   value={email}
+                  disabled={isSubmitting}
                   onChange={(e) => {
                     setEmail(e.target.value);
                     clearFieldError('email');
                   }}
                   aria-invalid={Boolean(errors.email)}
                   aria-describedby={errors.email ? 'contact-email-error' : undefined}
-                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150"
+                  className="w-full h-11 rounded-lg px-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 disabled:opacity-60 disabled:cursor-not-allowed"
                   required
                 />
                 {errors.email && (
@@ -235,6 +279,7 @@ export default function Contact() {
                 name="message"
                 placeholder="Write a message"
                 value={message}
+                disabled={isSubmitting}
                 onChange={(e) => {
                   setMessage(e.target.value);
                   clearFieldError('message');
@@ -242,7 +287,7 @@ export default function Contact() {
                 aria-invalid={Boolean(errors.message)}
                 aria-describedby={errors.message ? 'contact-message-error' : undefined}
                 rows="5"
-                className="w-full h-32 rounded-lg p-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 resize-none"
+                className="w-full h-32 rounded-lg p-3.5 text-base sm:text-sm text-ink-primary dark:text-ink-dark-primary placeholder:text-ink-muted dark:placeholder:text-zinc-400 bg-light-bg/60 dark:bg-black/25 border border-light-border dark:border-dark-border focus:border-accent dark:focus:border-accent-dark focus:outline-none transition-colors duration-150 resize-none disabled:opacity-60 disabled:cursor-not-allowed"
                 required
               />
               {errors.message && (
@@ -264,7 +309,7 @@ export default function Contact() {
                   </span>
                   <div className="min-w-0 flex-1">
                     <p className="text-[13px] sm:text-sm font-medium text-white leading-snug">
-                      Message sent successfully!
+                      Email sent successfully!
                     </p>
                     <p className="text-[11px] sm:text-xs text-zinc-400 leading-snug">
                       Thank you for reaching out. I will get back to you shortly.
@@ -282,15 +327,74 @@ export default function Contact() {
               </div>
             )}
 
+            {status === 'error' && (
+              <div
+                role="alert"
+                aria-live="assertive"
+                className="w-full flex items-center justify-between gap-2.5 sm:gap-4 rounded-xl border border-red-500/35 bg-[#160E0F] px-3 sm:px-4 py-2.5 sm:py-3.5 text-left"
+              >
+                <div className="flex items-center gap-2.5 sm:gap-3.5 min-w-0 flex-1">
+                  <span className="flex h-8 w-8 sm:h-9 sm:w-9 shrink-0 items-center justify-center rounded-full bg-red-500/15 text-red-400">
+                    <CloseIcon className="h-4 w-4" />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[13px] sm:text-sm font-medium text-white leading-snug">
+                      Unable to send message
+                    </p>
+                    <p className="text-[11px] sm:text-xs text-zinc-400 leading-snug">
+                      {submitError}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setStatus('idle');
+                    setSubmitError('');
+                  }}
+                  aria-label="Dismiss error notification"
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-zinc-400 hover:bg-white/5 hover:text-white transition-colors touch-manipulation"
+                >
+                  <CloseIcon className="h-4 w-4" />
+                </button>
+              </div>
+            )}
+
             <button
               type="submit"
-              className={`w-full sm:w-auto h-11 px-6 rounded-lg font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap touch-manipulation shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
+              disabled={isSubmitting}
+              aria-busy={isSubmitting}
+              className={`w-full sm:w-auto h-11 px-6 rounded-lg font-medium text-sm inline-flex items-center justify-center gap-2 whitespace-nowrap touch-manipulation shadow-[inset_0_1px_0_rgba(255,255,255,0.12)] transition-colors duration-150 ease-craft active:scale-[0.98] disabled:opacity-75 disabled:cursor-not-allowed disabled:active:scale-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark ${
                 status === 'success'
                   ? 'bg-[#72B595] hover:bg-[#62a786] text-[#0D100F]'
                   : 'bg-accent hover:bg-accent-hover dark:bg-ink-dark-primary dark:hover:bg-white text-light-surface dark:text-dark-bg'
               }`}
             >
-              {status === 'success' ? (
+              {isSubmitting ? (
+                <>
+                  <svg
+                    className="w-4 h-4 shrink-0 animate-spin"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    aria-hidden="true"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="3"
+                    />
+                    <path
+                      className="opacity-85"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"
+                    />
+                  </svg>
+                  <span>Sending...</span>
+                </>
+              ) : status === 'success' ? (
                 <>
                   <CheckIcon className="w-4 h-4 shrink-0" />
                   <span>Message sent</span>
