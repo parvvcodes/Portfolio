@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a Security Vulnerability
+    url: mailto:shahparv100@gmail.com?subject=Security%20Report%20-%20Portfolio
+    about: Please report security issues privately via email instead of opening a public issue (see SECURITY.md).

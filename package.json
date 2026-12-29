@@ -2,12 +2,23 @@
   "name": "parv-portfolio",
   "private": true,
   "version": "1.0.0",
+  "description": "Personal portfolio website of Parv Shah (parvvcodes) built with React, Vite, and Tailwind CSS.",
   "author": "Parv Shah",
+  "license": "MIT",
+  "homepage": "https://parvvcodes.github.io/Portfolio/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/parvvcodes/Portfolio.git"
+  },
+  "bugs": {
+    "url": "https://github.com/parvvcodes/Portfolio/issues"
+  },
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node --test tests/security.test.mjs"
   },
   "dependencies": {
     "react": "^18.2.0",
