@@ -291,7 +291,7 @@ export default function Contact() {
             Get in touch
           </h2>
           <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary mt-2 max-w-[36rem]">
-            Seeking data analyst, data science, and data engineering internships
+            Seeking data science, machine learning, and full-stack software development internships
           </p>
         </div>
 

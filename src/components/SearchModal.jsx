@@ -230,7 +230,7 @@ export default function SearchModal({ isOpen, onClose }) {
         targetId: 'skills',
         title: 'Technical Skills',
         icon: <LayersIcon className="w-4 h-4" />,
-        keywords: 'skills tech stack python sql react fastapi pandas numpy',
+        keywords: 'skills tech stack python sql javascript react fastapi nodejs expressjs pandas numpy scikitlearn matplotlib postgresql mongodb',
       },
       {
         key: 'section-projects',
@@ -255,9 +255,9 @@ export default function SearchModal({ isOpen, onClose }) {
         group: 'Jump to Section',
         action: 'scroll',
         targetId: 'about',
-        title: 'Education',
+        title: 'About & Education',
         icon: <BookIcon className="w-4 h-4" />,
-        keywords: 'education background about btech cse lj institute spi school',
+        keywords: 'education background about be btech cse cst lj university cgpa 8.04 certifications ibm coursera school',
       },
       {
         key: 'section-contact',

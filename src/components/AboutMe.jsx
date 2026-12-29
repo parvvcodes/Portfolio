@@ -3,11 +3,10 @@ import { GitHubIcon, LinkedInIcon, XIcon, MailIcon, GlobeIcon, MapPinIcon } from
 
 const education = [
   {
-    degree: 'B.Tech in Computer Science & Engineering',
-    institution: 'LJ Institute of Engineering and Technology',
+    degree: 'B.E. in Computer Science and Technology',
+    institution: 'LJ University',
     period: '2024 – 2028',
-    result: 'SPI: 8.04 / 10.0',
-    note: 'Cumulative through Semester 4',
+    result: 'CGPA: 8.04 / 10',
     current: true,
   },
   {
@@ -23,6 +22,17 @@ const education = [
     period: '2022',
     result: 'Grade: B1',
     current: false,
+  },
+];
+
+const certifications = [
+  {
+    title: 'IBM Exploratory Data Analysis for Machine Learning',
+    issuer: 'Coursera',
+  },
+  {
+    title: 'IBM Introduction to HTML, CSS & JavaScript',
+    issuer: 'Coursera',
   },
 ];
 
@@ -114,10 +124,10 @@ export default function AboutMe() {
           <div className="lg:col-span-8 space-y-6">
             <div className="space-y-3">
               <h3 className="text-lg sm:text-xl font-medium text-ink-primary dark:text-ink-dark-primary">
-                Computer Science student building practical software and applied ML
+                Computer Science student focused on Data Science, ML &amp; Full-Stack Software
               </h3>
               <p className="text-sm sm:text-base text-ink-secondary dark:text-ink-dark-secondary leading-relaxed max-w-[40rem]">
-                I specialize in transforming complex datasets and repository histories into clear, practical software. Through my coursework, internships, and personal projects, I have built end-to-end machine learning pipelines in Python, RESTful APIs with FastAPI, and responsive web interfaces in React.
+                Third-year Computer Science student with practical experience in Python, SQL, data analysis, and machine learning through academic projects and a three-month Python Developer internship. I build end-to-end ML pipelines, RESTful APIs with FastAPI and Node.js, and responsive web applications in React.
               </p>
             </div>
 
@@ -155,6 +165,28 @@ export default function AboutMe() {
 
                   <span className="text-xs font-mono tabular-nums text-ink-muted dark:text-zinc-300 whitespace-nowrap shrink-0">
                     {item.period}
+                  </span>
+                </div>
+              ))}
+            </div>
+
+            {/* Certifications List */}
+            <div className="rounded-xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border divide-y divide-light-border dark:divide-dark-border overflow-hidden">
+              <div className="px-5 py-3 bg-light-bg/40 dark:bg-black/25">
+                <p className="text-xs font-mono text-ink-muted dark:text-zinc-300 uppercase tracking-[0.06em]">
+                  Certifications
+                </p>
+              </div>
+              {certifications.map((cert) => (
+                <div
+                  key={cert.title}
+                  className="px-5 py-3.5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 sm:gap-4"
+                >
+                  <p className="text-sm font-medium text-ink-primary dark:text-white">
+                    {cert.title}
+                  </p>
+                  <span className="text-xs font-mono text-ink-muted dark:text-zinc-300 shrink-0">
+                    {cert.issuer}
                   </span>
                 </div>
               ))}

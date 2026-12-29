@@ -100,7 +100,7 @@ export default function Hero() {
             </h1>
 
             <p className="order-3 lg:order-none max-w-md text-[15px] leading-relaxed text-balance text-ink-secondary dark:text-zinc-400 lg:text-[18px] lg:leading-[1.6] lg:max-w-[30rem] lg:mt-5 lg:text-wrap lg:dark:text-ink-dark-secondary">
-              Turning raw data into actionable insights and intelligent solutions using Python, SQL, and machine learning.
+              Building machine learning models, data analytics tools, and full-stack software with Python, SQL, FastAPI, and React.
             </p>
 
             {/* Primary & Secondary Actions */}

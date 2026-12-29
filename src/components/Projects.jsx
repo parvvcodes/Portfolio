@@ -12,44 +12,104 @@ import { lockBodyScroll } from '../utils/scrollLock.js';
 
 export const projects = [
   {
-    title: 'RepoLens - GitHub Repository Intelligence Platform',
+    title: 'RepoLens — AI-Powered GitHub Repository Intelligence Platform',
     shortDesc:
-      'Health scanner for software projects that analyzes Git history for bug hotspots, PR risks, and developer insights.',
+      'Full-stack AI web app that analyzes GitHub repositories for commit quality, bug hotspots, PR risk, and developer skillsets.',
     description:
-      'A health scanner for software projects. RepoLens analyzes Git history to predict bug hotspots, assess PR risks, profile developer skillsets, and audit commit quality—turning repository data into clear, explainable insights through an interactive CLI, FastAPI backend, and React dashboard.',
+      'An AI-powered GitHub repository intelligence platform that analyzes Git history for commit quality, bug hotspots, and pull request risk using the GitHub API and FastAPI. Features developer profiling and skillset analysis that transform repository history into plain-English, explainable insights through a Node.js/Express.js service layer, React + Tailwind CSS frontend, and MongoDB.',
     features: [
-      'Recency-weighted Bug Hotspot Predictor with plain-English risk explanations',
-      'Commit Message Quality Analyzer & per-user Developer Skill Profiler',
-      'PR Review Assistant with diff-similarity engine & GitHub webhook integration',
-      'Pluggable LLM support (LM Studio, Claude, OpenAI, Gemini) with optional offline mode',
-      'FastAPI backend with background jobs, MongoDB/PostgreSQL storage, and React + Recharts UI',
+      'Analyzes GitHub repositories for commit quality, bug hotspots, and pull request risk via the GitHub API and FastAPI',
+      'Developer profiling and skillset analysis transforming Git history into plain-English, explainable insights',
+      'Node.js / Express.js service layer integrated with a React + Tailwind CSS frontend and MongoDB',
+      'REST APIs for repository health analysis, background processing, and interactive visualizations',
     ],
-    tech: ['Python', 'FastAPI', 'React', 'MongoDB', 'XGBoost', 'LLM'],
+    tech: ['Python', 'FastAPI', 'Node.js', 'Express.js', 'React', 'Tailwind CSS', 'MongoDB', 'GitHub API'],
     github: 'https://github.com/parvvcodes/RepoLens',
     video: './videos/repolens.mp4',
     image: './projects/repolens.jpg',
     imageAlt: 'RepoLens dashboard showing Git repository health and bug hotspot analytics',
   },
   {
-    title: 'CSV DataLens - CSV Analytics Dashboard',
+    title: 'CSV-DataLens — CSV Data Analysis & Visualization Tool',
     shortDesc:
-      'Interactive CSV analytics dashboard built with Streamlit for data exploration, visualization, cleaning, and PDF report generation.',
+      'Streamlit application for uploading, previewing, cleaning, and analyzing CSV datasets with automated ReportLab PDF reports.',
     description:
-      'An interactive, dark-themed CSV analytics dashboard built with Streamlit that transforms raw CSV files into actionable insights—featuring dataset preview, summary statistics, live search, one-click data cleaning, interactive Plotly visualizations, a composite data completeness score, and automated ReportLab PDF reports.',
+      'An interactive CSV data analysis and visualization tool built with Streamlit for uploading, previewing, and analyzing CSV datasets with automated summary statistics, live search, data cleaning workflows to detect missing values and assess data completeness, and automated ReportLab PDF report generation.',
     features: [
-      'Dataset preview & summary statistics (row/column counts, missing values, duplicates, memory usage)',
-      'Live dataset search with real-time highlighted results',
-      'One-click data cleaning (drop nulls, remove duplicates, smart imputation, IQR outlier removal)',
-      'Interactive Plotly charts (Line, Scatter, Bar, Histogram, Pie, Correlation Heatmap)',
-      'Composite Data Completeness Score (0–100) & automated ReportLab PDF report export',
+      'Dataset upload, preview, live search, and automated summary statistics (rows, columns, missing values, duplicates)',
+      'Data cleaning workflows to detect missing values, clean outliers, and assess data completeness across diverse datasets',
+      'Interactive charts and exploratory visualizations built with Matplotlib and Plotly',
+      'Automated PDF report generation using ReportLab combining visualizations and statistics into shareable reports',
     ],
-    tech: ['Python', 'Streamlit', 'Pandas', 'Plotly'],
+    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Streamlit', 'ReportLab'],
     github: 'https://github.com/parvvcodes/csv-datalens',
     video: './videos/csv-datalens.mp4',
     image: './projects/csvdatalens.jpg',
-    imageAlt: 'CSV DataLens Streamlit dashboard displaying dataset statistics and Plotly charts',
+    imageAlt: 'CSV-DataLens Streamlit dashboard displaying dataset statistics and visualizations',
+  },
+  {
+    title: 'PyTweet — A Twitter-Style Social Media Platform',
+    shortDesc:
+      'Full-stack responsive social media web application replicating core Twitter/X workflows with FastAPI REST APIs.',
+    description:
+      'A full-stack social media web application replicating core Twitter/X functionalities using HTML, CSS, JavaScript, Python, and FastAPI. Integrates RESTful APIs for user authentication, post management, and client-server data exchange with a mobile-responsive, pixel-accurate interface.',
+    features: [
+      'Responsive social media web application replicating core Twitter/X timelines and interactions',
+      'RESTful APIs built with FastAPI for user authentication, post management, and client-server data exchange',
+      'Mobile-responsive, pixel-accurate UI built with HTML, CSS, and JavaScript using reusable components',
+    ],
+    tech: ['HTML', 'CSS', 'JavaScript', 'Python', 'FastAPI'],
+    github: '',
+    video: 'NONE',
+    image: null,
+    imageAlt: 'PyTweet full-stack social media web application preview',
   },
 ];
+
+function ProjectPreviewFrame({ project, indexLabel }) {
+  if (project.image) {
+    return (
+      <img
+        src={project.image}
+        alt={project.imageAlt}
+        loading="lazy"
+        decoding="async"
+        className="w-full h-full object-cover"
+      />
+    );
+  }
+
+  return (
+    <div className="w-full h-full p-5 flex flex-col justify-between bg-gradient-to-br from-light-elevated via-light-surface to-light-bg dark:from-[#121916] dark:via-[#0D100F] dark:to-[#080A06]">
+      <div className="flex items-center justify-between gap-2">
+        <span className="text-[11px] font-mono uppercase tracking-[0.08em] text-accent dark:text-accent-dark">
+          Project {indexLabel}
+        </span>
+        <span className="px-2 py-0.5 rounded bg-light-bg/70 dark:bg-black/30 border border-light-border dark:border-dark-border text-[11px] font-mono text-ink-muted dark:text-zinc-300">
+          Full-Stack Web App
+        </span>
+      </div>
+      <div className="space-y-2 my-auto py-3">
+        <p className="text-lg font-medium tracking-[-0.015em] text-ink-primary dark:text-white">
+          {project.title.split(' — ')[0]}
+        </p>
+        <p className="text-xs text-ink-secondary dark:text-zinc-300 line-clamp-2 leading-relaxed">
+          {project.shortDesc}
+        </p>
+      </div>
+      <div className="flex flex-wrap gap-1.5">
+        {project.tech.slice(0, 4).map((item) => (
+          <span
+            key={item}
+            className="px-2 py-0.5 rounded bg-light-bg/60 dark:bg-black/30 border border-light-border dark:border-dark-border text-[11px] font-mono text-ink-secondary dark:text-zinc-200"
+          >
+            {item}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 const hasDemo = (video) => Boolean(video && video !== 'NONE');
 
@@ -146,13 +206,7 @@ function ProjectCard({ project, index, onOpenModal }) {
     >
       {/* Preview Frame */}
       <div className="lg:col-span-5 rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10] lg:aspect-auto lg:min-h-[240px]">
-        <img
-          src={project.image}
-          alt={project.imageAlt}
-          loading="lazy"
-          decoding="async"
-          className="w-full h-full object-cover"
-        />
+        <ProjectPreviewFrame project={project} indexLabel={indexLabel} />
       </div>
 
       {/* Project Content */}
@@ -188,33 +242,35 @@ function ProjectCard({ project, index, onOpenModal }) {
           </div>
         </div>
 
-        <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4">
-          {safeGithubUrl && (
-            <a
-              href={safeGithubUrl}
-              onClick={(e) => e.stopPropagation()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group/code inline-flex items-center gap-2 text-sm font-medium text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
-            >
-              <GitHubIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
-              <span>Code</span>
-            </a>
-          )}
+        {(safeGithubUrl || safeVideoUrl) && (
+          <div className="pt-4 border-t border-light-border dark:border-dark-border flex flex-wrap items-center gap-4">
+            {safeGithubUrl && (
+              <a
+                href={safeGithubUrl}
+                onClick={(e) => e.stopPropagation()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group/code inline-flex items-center gap-2 text-sm font-medium text-ink-primary dark:text-ink-dark-primary transition-colors duration-200 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+              >
+                <GitHubIcon className="w-4 h-4 shrink-0 transition-colors duration-200 ease-craft group-hover/code:text-[#181717] dark:group-hover/code:text-[#FFFFFF]" />
+                <span>Code</span>
+              </a>
+            )}
 
-          {safeVideoUrl && (
-            <a
-              href={safeVideoUrl}
-              onClick={(e) => e.stopPropagation()}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 text-sm font-medium text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
-            >
-              <PlayIcon className="w-4 h-4 shrink-0" />
-              <span>Demo</span>
-            </a>
-          )}
-        </div>
+            {safeVideoUrl && (
+              <a
+                href={safeVideoUrl}
+                onClick={(e) => e.stopPropagation()}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm font-medium text-ink-secondary dark:text-ink-dark-secondary hover:text-ink-primary dark:hover:text-ink-dark-primary transition-colors duration-150 py-1 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:focus-visible:ring-accent-dark"
+              >
+                <PlayIcon className="w-4 h-4 shrink-0" />
+                <span>Demo</span>
+              </a>
+            )}
+          </div>
+        )}
       </div>
     </article>
   );
@@ -530,13 +586,7 @@ export default function Projects() {
               >
                 <div className="p-2 rounded-2xl bg-light-surface/65 dark:bg-black/20 backdrop-blur-[2px] border border-light-border dark:border-dark-border h-full flex flex-col">
                   <div className="rounded-xl overflow-hidden bg-light-elevated dark:bg-dark-elevated border border-light-border dark:border-dark-border aspect-[16/10]">
-                    <img
-                      src={project.image}
-                      alt={project.imageAlt}
-                      loading="lazy"
-                      decoding="async"
-                      className="w-full h-full object-cover"
-                    />
+                    <ProjectPreviewFrame project={project} indexLabel={String(idx + 1).padStart(2, '0')} />
                   </div>
 
                   <div className="p-4 flex-1 flex flex-col">
@@ -590,6 +640,12 @@ export default function Projects() {
                           <PlayIcon className="w-4 h-4" />
                           <span>Demo</span>
                         </a>
+                      )}
+                      {!safeGithubUrl && !safeVideoUrl && (
+                        <span className="min-h-[44px] inline-flex items-center gap-1.5 text-ink-secondary dark:text-ink-dark-secondary font-medium">
+                          <span>View details</span>
+                          <ArrowUpRightIcon className="w-3.5 h-3.5" />
+                        </span>
                       )}
                     </div>
                   </div>
